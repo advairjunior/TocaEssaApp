@@ -69,6 +69,7 @@ Future<List<http.Request>> _abrir(
   List<ItemDoSetlist> naSetlist = const [],
   int? duracao,
   Vocabulario vocabulario = Vocabulario.musical,
+  List<Map<String, Object?>> pedidos = const [],
 }) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
@@ -76,6 +77,10 @@ Future<List<http.Request>> _abrir(
     final caminho = requisicao.url.path;
     if (caminho.endsWith('/repertorios')) {
       return http.Response(jsonEncode(_repertorios), 200,
+          headers: {'content-type': 'application/json; charset=utf-8'});
+    }
+    if (requisicao.method == 'GET' && caminho.endsWith('/pedidos')) {
+      return http.Response(jsonEncode(pedidos), 200,
           headers: {'content-type': 'application/json; charset=utf-8'});
     }
     if (caminho.endsWith('/relogio')) {
@@ -106,11 +111,78 @@ Future<List<http.Request>> _abrir(
   return requisicoes;
 }
 
-http.Request _post(List<http.Request> requisicoes, String final_) =>
-    requisicoes.singleWhere(
-        (r) => r.method == 'POST' && r.url.path.endsWith(final_));
+http.Request _post(List<http.Request> requisicoes, String final_) => requisicoes
+    .singleWhere((r) => r.method == 'POST' && r.url.path.endsWith(final_));
+
+Map<String, Object?> _pedido(String id, String musica,
+        {int quantidade = 1,
+        String status = 'Aguardando',
+        String tipo = 'Musica'}) =>
+    {
+      'id': id,
+      'apresentacaoId': _show,
+      'musica': musica,
+      'status': status,
+      'tipo': tipo,
+      'quantidadePedidos': quantidade,
+      'criadoEm': '2026-11-03T20:00:00Z',
+    };
 
 void main() {
+  group('pedidas para este show', () {
+    final pedidos = [
+      _pedido('p1', 'Garçom', quantidade: 2),
+      _pedido('p2', 'Evidências', quantidade: 3),
+      _pedido('p3', 'Para a Carla', tipo: 'Alo'),
+      _pedido('p4', 'Macarena', status: 'CanceladoPeloPublico'),
+    ];
+
+    testWidgets('abrem primeiro, mais pedidas antes, sem alô nem cancelado',
+        (tester) async {
+      await _abrir(tester, pedidos: pedidos);
+
+      expect(find.text('Pedidas para este show (2)'), findsOneWidget);
+      expect(tester.getTopLeft(find.text('Evidências')).dy,
+          lessThan(tester.getTopLeft(find.text('Garçom')).dy));
+      expect(find.text('Chitãozinho · 3 pedidos'), findsOneWidget);
+      expect(find.text('Para a Carla'), findsNothing);
+      expect(find.text('Macarena'), findsNothing);
+      expect(find.text('Tempo Perdido'), findsNothing);
+    });
+
+    testWidgets('a do acervo é marcada e entra com as outras', (tester) async {
+      final requisicoes = await _abrir(tester, pedidos: pedidos);
+
+      await tester.tap(find.text('Evidências'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Adicionar à setlist'));
+      await tester.pumpAndSettle();
+
+      final corpo = jsonDecode(_post(requisicoes, '/setlist/musicas').body)
+          as Map<String, dynamic>;
+      expect(corpo['musicaIds'], ['m1']);
+    });
+
+    testWidgets('a de fora do acervo entra como avulsa', (tester) async {
+      final requisicoes = await _abrir(tester, pedidos: pedidos);
+
+      expect(find.text('2 pedidos · fora do acervo'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Adicionar'));
+      await tester.pumpAndSettle();
+
+      final corpo = jsonDecode(_post(requisicoes, '/setlist/avulsa').body)
+          as Map<String, dynamic>;
+      expect(corpo['titulo'], 'Garçom');
+    });
+
+    testWidgets('sem pedidos, o chip não aparece', (tester) async {
+      await _abrir(tester);
+
+      expect(find.textContaining('Pedidas para este show'), findsNothing);
+      expect(find.text('Tempo Perdido'), findsOneWidget);
+    });
+  });
+
   testWidgets('navega entre os repertórios do acervo', (tester) async {
     await _abrir(tester);
 
@@ -141,13 +213,13 @@ void main() {
     await tester.tap(find.text('Adicionar à setlist'));
     await tester.pumpAndSettle();
 
-    expect(jsonDecode(_post(requisicoes, '/setlist/musicas').body),
-        {'musicaIds': ['m3', 'm2', 'm4']});
+    expect(jsonDecode(_post(requisicoes, '/setlist/musicas').body), {
+      'musicaIds': ['m3', 'm2', 'm4']
+    });
     expect(find.text('Abrir'), findsOneWidget);
   });
 
-  testWidgets('selecionar todas pula o que já está na setlist',
-      (tester) async {
+  testWidgets('selecionar todas pula o que já está na setlist', (tester) async {
     final requisicoes = await _abrir(tester, naSetlist: [
       _item('i1', 'EVIDENCIAS'),
     ]);
@@ -162,8 +234,9 @@ void main() {
     await tester.tap(find.text('Adicionar à setlist'));
     await tester.pumpAndSettle();
 
-    expect(jsonDecode(_post(requisicoes, '/setlist/musicas').body),
-        {'musicaIds': ['m2', 'm3']});
+    expect(jsonDecode(_post(requisicoes, '/setlist/musicas').body), {
+      'musicaIds': ['m2', 'm3']
+    });
   });
 
   testWidgets('busca encontra a música em todo o acervo', (tester) async {
@@ -187,10 +260,9 @@ void main() {
     await tester.tap(find.text('Pense em Mim'));
     await tester.pumpAndSettle();
 
+    expect(find.text('+2 selecionadas · 12 músicas ≈ 36 min'), findsOneWidget);
     expect(
-        find.text('+2 selecionadas · 12 músicas ≈ 36 min'), findsOneWidget);
-    expect(find.text('contratado 4h → faltam ~3h24 de músicas'),
-        findsOneWidget);
+        find.text('contratado 4h → faltam ~3h24 de músicas'), findsOneWidget);
   });
 
   testWidgets('rodapé conta o tempo de cada música do pout-pourri',

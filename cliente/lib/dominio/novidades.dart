@@ -28,6 +28,15 @@ class Novidade {
 /// Da mais nova para a mais velha.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 11, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'QR fixo e pedidos antes do show',
+    texto: 'Em Meu QR fixo, no menu da conta, está um QR que nunca muda: '
+        'imprima uma vez para a plaquinha ou ponha na bio. Ele abre o show '
+        'de hoje ou o próximo, e o público já pode pedir antes. No Montar '
+        'setlist, as "Pedidas para este show" aparecem primeiro.',
+  ),
+  Novidade(
     data: DateTime(2026, 10, 29),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'Aviso quando um músico entra',

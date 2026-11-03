@@ -8,6 +8,7 @@ import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
 
 part 'montar_setlist_acervo.dart';
+part 'montar_setlist_pedidas.dart';
 
 /// Monta a setlist do show escolhendo músicas do acervo: navega pelos
 /// repertórios, marca músicas (ou todas de um repertório), busca em tudo e
@@ -40,8 +41,11 @@ class _MontarSetlistState extends State<MontarSetlist> {
   late List<ItemDoSetlist> _naSetlist = [...widget.naSetlist];
   // Em ordem de escolha, que é a ordem em que entram na setlist.
   final _selecionadas = <MusicaDoRepertorio>[];
+  List<PedidoMusical> _pedidas = const [];
   bool _salvando = false;
   bool _mudou = false;
+
+  void _atualizar(VoidCallback mudanca) => setState(mudanca);
 
   @override
   void initState() {
@@ -69,6 +73,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
       setState(() => _repertorios = const []);
       mostrarErro(context, erro);
     }
+    await _carregarPedidas();
     try {
       final relogio = await widget.api.obterRelogio(widget.apresentacaoId);
       if (mounted) setState(() => _relogio = relogio);
@@ -104,6 +109,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
               (musica, repertorio.nome),
       ];
     }
+    if (_vendoPedidas) return _pedidasNoAcervo();
     final atual = repertorios.where((r) => r.id == _repertorioId).firstOrNull;
     return [for (final musica in atual?.musicas ?? const []) (musica, null)];
   }
@@ -211,24 +217,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
             )
           else ...[
             if (!buscando) ...[
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (final repertorio in repertorios)
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            right: EspacoTocaEssa.pequeno),
-                        child: ChoiceChip(
-                          label: Text(repertorio.nome),
-                          selected: repertorio.id == _repertorioId,
-                          onSelected: (_) =>
-                              setState(() => _repertorioId = repertorio.id),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+              _chipsDoAcervo(repertorios),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -253,7 +242,8 @@ class _MontarSetlistState extends State<MontarSetlist> {
                 selecionada: _selecionada(musica),
                 alternar: () => _alternar(musica),
               ),
-            if (visiveis.isEmpty)
+            if (_vendoPedidas && !buscando) ..._linhasDasPedidasFora(),
+            if (visiveis.isEmpty && !(_vendoPedidas && !buscando))
               Padding(
                 padding: const EdgeInsets.all(EspacoTocaEssa.grande),
                 child: Text(
