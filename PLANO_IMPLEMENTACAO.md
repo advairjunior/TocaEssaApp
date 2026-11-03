@@ -225,6 +225,51 @@ cada uma começa por uma investigação antes de virar plano.
   de conta (exige autorização).
 - **Registrada em:** 2026-10-29.
 
+### Ideias dos concorrentes
+
+- **Status:** aprovadas em 2026-11-03 para implementar depois da análise do
+  Power Tom. Vieram de TocaAí, CrowdCue/NoSongRequests, LOUVOR.APP/LouveApp
+  e Adoração.
+- **Primeiro, juntas:**
+  - **QR permanente do artista:** um código fixo por artista que abre o show
+    de hoje (ou o próximo). Plaquinha, adesivo e link da bio servem para
+    sempre. Rota pública nova: exige autorização e desenho antes.
+  - **Pedidos antes do show:** o artista abre os pedidos com o show ainda
+    agendado (a chave `PedidosAbertos` já é separada do status) e vê
+    "Pedidas para este show" no Montar setlist.
+- **Depois:** escala do louvor para o WhatsApp ("Copiar escala", texto
+  pronto, só no app).
+- **Depois (veio do Power Tom):** "Preparar o show para sem internet" — um
+  botão na setlist guarda todas as cifras do show no aparelho e confirma
+  "Pronto, funciona sem internet". O modo sem internet já existe, mas é
+  invisível: o artista não sabe se a cifra da 20ª música está guardada.
+  Reaproveita o `ClienteHttpComReserva`.
+- **Mais adiante:** aviso de salto de tom brusco na setlist; músicas
+  esquecidas e mais tocadas (completa "Músicas que mais funcionam").
+- **Descartadas:** cartaz com QR (perde sentido com o QR permanente), tom
+  por cantor, contratos, MIDI, confirmação de escala por data.
+- **Registrada em:** 2026-11-03.
+
+### Banda tocando junto (playback próprio, só para o proprietário)
+
+- **Problema:** tocar voz e violão com a banda inteira atrás, sem pagar
+  banda, sem trocar de app no palco.
+- **Ideia:** player de pistas dentro do TocaEssa, liberado só para a conta
+  do proprietário: um botão por pista (liga, desliga, volume), tom de ½ em
+  ½, setlist que emenda as músicas, pedal; a mesma setlist e o mesmo tom da
+  cifra. Pistas feitas no PC com o Demucs (código aberto: voz, bateria,
+  baixo, resto) a partir dos MP3 dele; o áudio fica só no aparelho, nunca
+  no servidor (sem R2, sem distribuir).
+- **Antes de construir:** testar o Power Tom (R$ 47, pagamento único, 30
+  dias de garantia, aceita VS próprios) num show real junto com o
+  TocaEssa. Só construir se a troca entre os dois apps pesar.
+- **Riscos:** mudar o tom sem mudar a velocidade no navegador (SoundTouch ou
+  Rubber Band) — primeiro teste só dessa parte no iPhone; o Safari pausa o
+  som se o app sair da tela.
+- **Descartado:** app aberto a outros artistas com acervo de playbacks
+  (direitos das gravações, armazenamento, motor de áudio: outro produto).
+- **Registrada em:** 2026-11-03.
+
 ### Visual próprio para o Louvor
 
 - **Problema:** o Louvor usa o mesmo visual de show (roxo neon, foto de palco
