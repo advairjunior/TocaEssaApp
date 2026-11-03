@@ -77,7 +77,9 @@ public sealed partial class RepositorioTocaEssa
             (typeof(MusicoDaApresentacaoRegistro),
                 banco => banco.MusicosDaApresentacao.AsNoTracking()),
             (typeof(ConviteDaApresentacaoRegistro),
-                banco => banco.ConvitesDaApresentacao.AsNoTracking())
+                banco => banco.ConvitesDaApresentacao.AsNoTracking()),
+            (typeof(CodigoFixoDoArtistaRegistro),
+                banco => banco.CodigosFixosDosArtistas.AsNoTracking())
         ];
 
     private static Dictionary<Type, Dictionary<string, string>> LerRegistrosGravados(
@@ -193,7 +195,8 @@ public sealed partial class RepositorioTocaEssa
             _acessosAoEvento.Values,
             _telasDaTv.Values,
             _musicosDaApresentacao.Values,
-            _convitesDaApresentacao.Values
+            _convitesDaApresentacao.Values,
+            _codigosFixos.Values
         ];
         return TabelasPersistidas
             .Select((tabela, indice) => (tabela.Tipo, Registros: registrosPorTabela[indice]))

@@ -71,6 +71,7 @@ app.MapearRotasDosStories();
 app.MapearRotasDoKaraoke();
 app.MapearRotasDaTv();
 app.MapearRotasDosMusicosDaNoite();
+app.MapearRotasDoCodigoFixo();
 
 app.MapFallbackToFile("index.html", CacheDosArquivosDoApp.Opcoes());
 

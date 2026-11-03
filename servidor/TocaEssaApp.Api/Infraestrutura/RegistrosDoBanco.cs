@@ -170,6 +170,14 @@ internal sealed class ConviteDaApresentacaoRegistro
     public DateTimeOffset CriadoEm { get; set; }
 }
 
+// Código do QR fixo do artista: nasce uma vez e nunca muda.
+internal sealed class CodigoFixoDoArtistaRegistro
+{
+    public Guid ArtistaId { get; set; }
+    public string Codigo { get; set; } = string.Empty;
+    public DateTimeOffset CriadoEm { get; set; }
+}
+
 // TV que mostra a letra, gravada só depois de presa a uma conta.
 internal sealed class TvDaContaRegistro
 {

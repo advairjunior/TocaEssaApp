@@ -168,3 +168,13 @@ public sealed record EncontroDoPublico(
 
 /// Corpo opcional de quem entra no evento; o nome só vale no louvor.
 public sealed record RegistrarParticipacaoNoEvento(string? Nome);
+
+/// Quem abre o QR fixo do artista: o perfil e o show que o link abre agora
+/// (nulo sem show em andamento nem agendado). Nunca leva o id da conta.
+public sealed record ArtistaPeloCodigoFixo(
+    string NomeArtistico,
+    string? FotoUrl,
+    string? Instagram,
+    string? Whatsapp,
+    string? CodigoDoShow,
+    DateOnly? DataDoShow);

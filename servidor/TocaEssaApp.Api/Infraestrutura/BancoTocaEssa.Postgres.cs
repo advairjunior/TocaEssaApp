@@ -136,6 +136,14 @@ internal sealed partial class BancoTocaEssa
             );
             CREATE UNIQUE INDEX IF NOT EXISTS "IX_ConvitesDaApresentacao_Codigo"
                 ON "ConvitesDaApresentacao" ("Codigo");
+            CREATE TABLE IF NOT EXISTS "CodigosFixosDosArtistas" (
+                "ArtistaId" uuid NOT NULL,
+                "Codigo" character varying(16) NOT NULL,
+                "CriadoEm" timestamp with time zone NOT NULL,
+                CONSTRAINT "PK_CodigosFixosDosArtistas" PRIMARY KEY ("ArtistaId")
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS "IX_CodigosFixosDosArtistas_Codigo"
+                ON "CodigosFixosDosArtistas" ("Codigo");
             CREATE TABLE IF NOT EXISTS "EnviosDoPublico" (
                 "Id" uuid NOT NULL,
                 "ApresentacaoId" uuid NOT NULL,

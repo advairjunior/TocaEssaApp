@@ -154,6 +154,8 @@ public sealed partial class RepositorioTocaEssa
             _musicosDaApresentacao[(musico.ApresentacaoId, musico.ArtistaId)] = musico;
         foreach (var convite in banco.ConvitesDaApresentacao.AsNoTracking())
             _convitesDaApresentacao[convite.ApresentacaoId] = convite;
+        foreach (var fixo in banco.CodigosFixosDosArtistas.AsNoTracking())
+            _codigosFixos[fixo.ArtistaId] = fixo;
         foreach (var i in banco.ItensDoSetlist.AsNoTracking())
             _itensDoSetlist[i.Id] = i;
 
