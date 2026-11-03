@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+
+import '../infraestrutura/abrir_url_externa.dart';
+import '../infraestrutura/api_toca_essa.dart';
+import '../tema/tema_toca_essa.dart';
+import 'area_do_publico.dart';
+import 'componentes.dart';
+import 'fundo_toca_essa.dart';
+
+/// O link `#/a/<código>` do QR fixo do artista (plaquinha, adesivo, bio).
+/// Com show em andamento ou agendado, vira a área do público daquele show;
+/// sem show, mostra o artista e como encontrá-lo.
+class ArtistaPeloQr extends StatefulWidget {
+  const ArtistaPeloQr({super.key, required this.api, required this.codigo});
+
+  final ApiTocaEssa api;
+  final String codigo;
+
+  @override
+  State<ArtistaPeloQr> createState() => _ArtistaPeloQrState();
+}
+
+class _ArtistaPeloQrState extends State<ArtistaPeloQr> {
+  bool _carregando = true;
+  PerfilPeloQr? _artista;
+  String? _aviso;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.api.acordar();
+    _carregar();
+  }
+
+  Future<void> _carregar() async {
+    try {
+      _artista = await widget.api.consultarPerfilPeloQr(widget.codigo);
+      if (_artista == null) {
+        _aviso = 'QR não encontrado. Confira o código com o artista.';
+      }
+    } catch (_) {
+      _aviso = 'Não deu para abrir. Confira a internet e tente de novo.';
+    }
+    if (mounted) setState(() => _carregando = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final codigoDoShow = _artista?.codigoDoShow;
+    if (codigoDoShow != null) {
+      return AreaDoPublico(api: widget.api, codigoInicial: codigoDoShow);
+    }
+    return Scaffold(
+      body: FundoTocaEssa(
+        variante: VarianteFundoTocaEssa.bastidores,
+        intensidade: IntensidadeFundoTocaEssa.imersiva,
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(EspacoTocaEssa.grande),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: _conteudo(context),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _conteudo(BuildContext context) {
+    if (_carregando) {
+      return const Column(mainAxisSize: MainAxisSize.min, children: [
+        CircularProgressIndicator(),
+        AvisoDeDemora(),
+      ]);
+    }
+    final artista = _artista;
+    if (artista == null) return _Texto(_aviso ?? '');
+    return _SemShow(
+      artista: artista,
+      foto: widget.api.enderecoArquivo(artista.fotoUrl),
+    );
+  }
+}
+
+class _SemShow extends StatelessWidget {
+  const _SemShow({required this.artista, required this.foto});
+
+  final PerfilPeloQr artista;
+  final String? foto;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context).textTheme;
+    final instagram = artista.instagram;
+    final whatsapp = artista.whatsapp;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: CircleAvatar(
+            radius: 48,
+            backgroundColor: CoresTocaEssa.superficieElevada,
+            foregroundImage: foto == null ? null : NetworkImage(foto!),
+            child: const Icon(Icons.mic_rounded,
+                size: 40, color: CoresTocaEssa.roxoClaro),
+          ),
+        ),
+        const SizedBox(height: EspacoTocaEssa.medio),
+        Text(artista.nomeArtistico,
+            textAlign: TextAlign.center, style: tema.headlineSmall),
+        const SizedBox(height: EspacoTocaEssa.pequeno),
+        Text('Nenhum show agendado agora',
+            textAlign: TextAlign.center,
+            style: tema.bodyMedium
+                ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+        const SizedBox(height: EspacoTocaEssa.grande),
+        if (instagram != null)
+          OutlinedButton.icon(
+            onPressed: () => abrirUrlExterna(Uri.https(
+                'instagram.com', '/${usuarioDoInstagram(instagram)}')),
+            icon: const Icon(Icons.camera_alt_outlined),
+            label: const Text('Instagram'),
+          ),
+        if (instagram != null && whatsapp != null)
+          const SizedBox(height: EspacoTocaEssa.pequeno),
+        if (whatsapp != null)
+          OutlinedButton.icon(
+            onPressed: () => abrirUrlExterna(Uri.https(
+                'wa.me', '/${whatsapp.replaceAll(RegExp(r'\D'), '')}')),
+            icon: const Icon(Icons.chat_outlined),
+            label: const Text('WhatsApp'),
+          ),
+      ],
+    );
+  }
+}
+
+class _Texto extends StatelessWidget {
+  const _Texto(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) => Text(texto,
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.bodyLarge);
+}
+
+/// "@advair" ou o link do perfil viram só "advair".
+String usuarioDoInstagram(String valor) => valor
+    .trim()
+    .replaceFirst(RegExp(r'^https?://(www\.)?instagram\.com/'), '')
+    .replaceAll('@', '')
+    .split('/')
+    .first;

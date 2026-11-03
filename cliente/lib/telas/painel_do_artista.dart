@@ -20,6 +20,7 @@ import 'instalar_app.dart';
 import 'aviso_de_musico_novo.dart';
 import 'convites_do_musico.dart';
 import 'letra_na_tv_do_artista.dart';
+import 'meu_qr_fixo.dart';
 import 'musicos_da_noite_do_dono.dart';
 import 'novidades_do_app.dart';
 import 'stories_do_show.dart';

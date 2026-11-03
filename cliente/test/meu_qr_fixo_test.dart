@@ -1,0 +1,65 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/infraestrutura/link_publico.dart';
+import 'package:toca_essa_app/telas/meu_qr_fixo.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+
+const _json = {'content-type': 'application/json; charset=utf-8'};
+
+void main() {
+  late List<http.Request> pedidos;
+  String? compartilhado;
+
+  Future<void> abrir(WidgetTester tester) async {
+    pedidos = [];
+    compartilhado = null;
+    final api = ApiTocaEssa(
+      enderecoBase: 'http://teste',
+      cliente: MockClient((pedido) async {
+        pedidos.add(pedido);
+        return http.Response(jsonEncode({'codigo': 'ABC234'}), 200,
+            headers: _json);
+      }),
+    )..definirTokenArtista('tk');
+    await tester.pumpWidget(MaterialApp(
+      theme: TemaTocaEssa.escuro,
+      home: MeuQrFixo(
+        api: api,
+        compartilhar: (titulo, link) async {
+          compartilhado = link;
+          return true;
+        },
+      ),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  test('o link curto do QR fixo usa /a/', () {
+    expect(linkDoArtista('ABC234'), endsWith('/a/ABC234'));
+    expect(linkDoArtista('ABC234'), isNot(contains('#')));
+  });
+
+  testWidgets('mostra o QR e o link do código fixo da conta', (tester) async {
+    await abrir(tester);
+
+    expect(pedidos.single.url.path, '/api/artista/codigo-fixo');
+    expect(pedidos.single.headers['Authorization'], 'Bearer tk');
+    expect(find.byType(QrImageView), findsOneWidget);
+    expect(find.text(linkDoArtista('ABC234')), findsOneWidget);
+  });
+
+  testWidgets('compartilhar manda o link do QR fixo', (tester) async {
+    await abrir(tester);
+
+    await tester.tap(find.text('Compartilhar'));
+    await tester.pumpAndSettle();
+
+    expect(compartilhado, linkDoArtista('ABC234'));
+  });
+}

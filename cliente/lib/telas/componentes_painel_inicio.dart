@@ -5,6 +5,7 @@ class _MenuDaConta extends StatelessWidget {
     required this.enderecoFoto,
     required this.abrirPerfil,
     required this.abrirRepertorios,
+    required this.abrirQrFixo,
     required this.abrirNovidades,
     required this.irParaTelaInicial,
     required this.sair,
@@ -13,6 +14,7 @@ class _MenuDaConta extends StatelessWidget {
   final String? enderecoFoto;
   final VoidCallback abrirPerfil;
   final VoidCallback abrirRepertorios;
+  final VoidCallback abrirQrFixo;
   final VoidCallback abrirNovidades;
   // Tela de entrada do app, por exemplo para entrar num show como público.
   final VoidCallback irParaTelaInicial;
@@ -36,6 +38,10 @@ class _MenuDaConta extends StatelessWidget {
           PopupMenuItem(
             value: abrirRepertorios,
             child: const _ItemMenu(Icons.queue_music_rounded, 'Repertórios'),
+          ),
+          PopupMenuItem(
+            value: abrirQrFixo,
+            child: const _ItemMenu(Icons.qr_code_2_rounded, 'Meu QR fixo'),
           ),
           PopupMenuItem(
             value: abrirNovidades,

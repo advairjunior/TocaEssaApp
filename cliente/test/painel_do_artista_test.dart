@@ -16,6 +16,7 @@ import 'package:toca_essa_app/telas/instalar_app.dart';
 import 'package:toca_essa_app/telas/aviso_de_musico_novo.dart';
 import 'package:toca_essa_app/telas/convites_do_musico.dart';
 import 'package:toca_essa_app/telas/letra_na_tv_do_artista.dart';
+import 'package:toca_essa_app/telas/meu_qr_fixo.dart';
 import 'package:toca_essa_app/telas/musicos_da_noite_do_dono.dart';
 import 'package:toca_essa_app/telas/novidades_do_app.dart';
 import 'package:toca_essa_app/telas/tocar_musicas.dart';
@@ -604,6 +605,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NovidadesDoApp), findsOneWidget);
+  });
+
+  testWidgets('o menu da conta abre o QR fixo', (tester) async {
+    await _abrirPainel(tester);
+
+    await tester.tap(find.byTooltip('Minha conta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Meu QR fixo'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MeuQrFixo), findsOneWidget);
   });
 
   testWidgets(

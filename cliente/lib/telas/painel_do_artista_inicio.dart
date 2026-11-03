@@ -12,6 +12,9 @@ extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
               enderecoFoto: _api.enderecoArquivo(_perfil?.fotoUrl),
               abrirPerfil: () => _selecionarAba(_AbaPainel.perfil),
               abrirRepertorios: _abrirRepertorios,
+              abrirQrFixo: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => MeuQrFixo(api: _api))),
               abrirNovidades: () => abrirNovidades(context),
               irParaTelaInicial: () => Navigator.of(context)
                   .pushNamedAndRemoveUntil('/', (_) => false),

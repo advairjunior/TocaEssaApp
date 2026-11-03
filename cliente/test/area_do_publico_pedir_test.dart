@@ -72,6 +72,19 @@ void main() {
     }
   });
 
+  testWidgets('show agendado convida a pedir antes, com a data',
+      (tester) async {
+    await _abrirArea(tester, status: 'Agendada');
+
+    expect(find.text('O show é em 03/09 · peça já a sua'), findsOneWidget);
+    expect(find.text('O que você quer ouvir?'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await _abrirArea(tester);
+
+    expect(find.textContaining('peça já a sua'), findsNothing);
+  });
+
   testWidgets('pedir usa pergunta direta, campos leves e sem card',
       (tester) async {
     await _abrirArea(tester);

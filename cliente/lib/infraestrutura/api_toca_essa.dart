@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../dominio/perfil_pelo_qr.dart';
 import '../dominio/modelos.dart';
 import '../dominio/musicos_da_noite.dart';
 import '../dominio/stories.dart';
 import '../dominio/tela_da_tv.dart';
 import 'cliente_http_com_reserva.dart';
 
+export '../dominio/perfil_pelo_qr.dart';
 export '../dominio/stories.dart';
 
 part 'api_toca_essa_cifras_perfil.dart';
@@ -22,6 +24,7 @@ part 'api_toca_essa_louvor.dart';
 part 'api_toca_essa_karaoke.dart';
 part 'api_toca_essa_telas.dart';
 part 'api_toca_essa_musicos.dart';
+part 'api_toca_essa_codigo_fixo.dart';
 
 abstract class _ApiTocaEssaBase {
   _ApiTocaEssaBase({http.Client? cliente, String? enderecoBase})
@@ -111,7 +114,8 @@ class ApiTocaEssa extends _ApiTocaEssaBase
         _ApiKaraoke,
         _ApiTelas,
         _ApiMusicos,
-        _ApiComandoDaTv {
+        _ApiComandoDaTv,
+        _ApiCodigoFixo {
   ApiTocaEssa({super.cliente, super.enderecoBase});
 }
 

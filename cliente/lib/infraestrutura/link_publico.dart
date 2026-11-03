@@ -14,6 +14,10 @@ String linkDoComando(String token) => '${_origem()}/#/comando/$token';
 /// artista para entrar).
 String linkDoConvite(String codigo) => '${_origem()}/#/convite/$codigo';
 
+/// Link curto do QR fixo do artista (plaquinha, adesivo, bio): o servidor
+/// leva "/a/CODIGO" a "/#/a/CODIGO" e o QR fica pequeno.
+String linkDoArtista(String codigo) => '${_origem()}/a/$codigo';
+
 /// Endereço para abrir no navegador da TV da Letra na TV, sem o "https://"
 /// e sem o "#/", para digitar no controle: o servidor leva "/tv" a "/#/tv".
 String enderecoDaTv() =>

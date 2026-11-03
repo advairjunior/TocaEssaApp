@@ -11,6 +11,7 @@ import 'telas/componentes.dart';
 import 'telas/inicio.dart';
 import 'telas/comando_do_ajudante.dart';
 import 'telas/conta_do_publico.dart';
+import 'telas/artista_pelo_qr.dart';
 import 'telas/convite_do_musico.dart';
 import 'telas/tela_da_tv.dart';
 
@@ -41,8 +42,14 @@ class TocaEssaApp extends StatelessWidget {
       // pessoa dos hinos e ela tinha que abrir o link de novo.
       onGenerateInitialRoutes: (nome) {
         final rota = _rota(servico, RouteSettings(name: nome));
-        final doLink = const {'publico', 'cifra', 'tv', 'convite', 'comando'}
-            .contains(Uri.parse(nome).pathSegments.firstOrNull);
+        final doLink = const {
+          'publico',
+          'a',
+          'cifra',
+          'tv',
+          'convite',
+          'comando'
+        }.contains(Uri.parse(nome).pathSegments.firstOrNull);
         return [
           if (!doLink && nome != '/')
             _rota(servico, const RouteSettings(name: '/')),
@@ -73,6 +80,7 @@ class TocaEssaApp extends StatelessWidget {
       'cifra' => CifraCompartilhadaTela(api: servico, codigo: valor),
       'convite' => ConviteDoMusico(api: servico, codigo: valor),
       'comando' => ComandoDoAjudante(api: servico, token: valor),
+      'a' => ArtistaPeloQr(api: servico, codigo: valor),
       _ => null,
     };
   }

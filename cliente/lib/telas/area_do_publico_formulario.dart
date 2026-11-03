@@ -20,7 +20,7 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
         Text(
           ehAlo
               ? 'O artista anuncia seu recado no palco.'
-              : 'Seu pedido chega na hora para o artista.',
+              : _subtituloDoPedido(apresentacao),
           style:
               texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario),
         ),
@@ -214,3 +214,11 @@ class _InterruptorEuCanto extends StatelessWidget {
         onChanged: alterar,
       );
 }
+
+/// Antes do show (aberto pelo QR fixo, por exemplo), o pedido fica para o
+/// dia: o artista vê ao montar a setlist.
+String _subtituloDoPedido(Apresentacao apresentacao) =>
+    apresentacao.status == StatusApresentacao.agendada
+        ? 'O show é em ${formatarData(apresentacao.data).substring(0, 5)} · '
+            'peça já a sua'
+        : 'Seu pedido chega na hora para o artista.';
