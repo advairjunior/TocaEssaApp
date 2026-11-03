@@ -413,6 +413,23 @@ Duas portas: músicos pelo link de convite, público pelo código como sempre.
   aparece mesmo sem perfil) e a noite do músico (`noite_do_musico.dart`) com
   `SequenciaDoConvidado` (lê a cifra pelo evento, `colaCifra` falso).
 
+### QR fixo do artista e pedidos antes do show (2026-11-03)
+
+Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md`.
+- Código fixo de 6 letras por conta, criado na primeira vez que o artista abre
+  "Meu QR fixo" (menu da conta, `meu_qr_fixo.dart`) e que nunca muda. Tabela
+  `CodigosFixosDosArtistas`. Rota privada `GET /api/artista/codigo-fixo`.
+- Rotas públicas novas (autorizadas): `/a/{codigo}` redireciona para
+  `/#/a/{codigo}` (`artista_pelo_qr.dart`) e `GET /api/publico/artistas/{codigo}`
+  devolve perfil e `codigoDoShow`/`dataDoShow`: o show Público em andamento,
+  senão o agendado mais próximo de hoje (São Paulo) em diante. Resenha, louvor
+  e karaokê nunca. Sem show, a tela mostra o artista e "Nenhum show agendado
+  agora".
+- Pedido com show agendado já era aceito pelo servidor; a área do público diz
+  "O show é em dd/mm · peça já a sua". No Montar setlist, o chip "Pedidas para
+  este show (N)" abre primeiro (`montar_setlist_pedidas.dart`): as do acervo
+  se marcam, as de fora entram como avulsa.
+
 ### Lições do iPhone/Safari
 
 O proprietário testa e usa no iPhone. Testes de widget não pegam:
