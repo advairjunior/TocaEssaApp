@@ -26,6 +26,7 @@ import 'noite_de_karaoke_galera.dart';
 import 'roteiro_do_louvor.dart';
 import 'stories_do_show.dart';
 import 'perfil_participante.dart';
+import 'progresso_da_musica.dart';
 
 part 'area_do_publico_estado.dart';
 part 'area_do_publico_sessao.dart';

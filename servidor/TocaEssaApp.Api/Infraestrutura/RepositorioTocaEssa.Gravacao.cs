@@ -198,7 +198,8 @@ public sealed partial class RepositorioTocaEssa
                 TomPreferido = item.TomPreferido,
                 Recado = item.Recado,
                 Tipo = item.Tipo,
-                DestinatarioAlo = item.DestinatarioAlo
+                DestinatarioAlo = item.DestinatarioAlo,
+                TocandoDesde = item.TocandoDesde
             });
 
         var agora = DateTimeOffset.UtcNow;

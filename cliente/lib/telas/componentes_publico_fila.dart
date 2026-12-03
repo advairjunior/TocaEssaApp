@@ -42,6 +42,10 @@ class _MusicaTocandoAgora extends StatelessWidget {
           ),
           const SizedBox(height: EspacoTocaEssa.medio),
           Text(pedido.musica, style: texto.headlineSmall),
+          if (pedido.tocandoDesde case final desde?) ...[
+            const SizedBox(height: EspacoTocaEssa.pequeno),
+            ProgressoDaMusica(desde: desde),
+          ],
           if (pedido.artista?.isNotEmpty == true)
             Text(
               pedido.artista!,

@@ -103,7 +103,8 @@ public sealed partial class RepositorioTocaEssa
                     pedido.TomPreferido,
                     pedido.Recado,
                     Enum.IsDefined(pedido.Tipo) ? pedido.Tipo : TipoPedido.Musica,
-                    pedido.DestinatarioAlo);
+                    pedido.DestinatarioAlo,
+                    TocandoDesde: pedido.TocandoDesde);
 
         foreach (var avaliacao in banco.Avaliacoes.AsNoTracking())
             _avaliacoes[(avaliacao.PedidoId, avaliacao.IdentificadorAvaliador)] = avaliacao;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../dominio/modelos.dart';
 import '../tema/tema_toca_essa.dart';
+import 'progresso_da_musica.dart';
 part 'cartao_pedido_artista_partes.dart';
 
 class CartaoGrupoPedidoArtista extends StatelessWidget {
@@ -152,6 +153,12 @@ class CartaoPedidoArtista extends StatelessWidget {
                 const SizedBox(height: 10),
               ],
               _cabecalho(context),
+              if (pedido.tocandoDesde case final desde?
+                  when destaque &&
+                      pedido.status == StatusPedidoMusical.tocandoAgora) ...[
+                const SizedBox(height: EspacoTocaEssa.pequeno),
+                ProgressoDaMusica(desde: desde),
+              ],
               if (_textoDosSolicitantes != null) ...[
                 const SizedBox(height: EspacoTocaEssa.mini),
                 Text(

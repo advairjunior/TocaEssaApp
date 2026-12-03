@@ -69,6 +69,7 @@ internal sealed class PedidoMusicalRegistro
     public string? Recado { get; set; }
     public TipoPedido Tipo { get; set; }
     public string? DestinatarioAlo { get; set; }
+    public DateTimeOffset? TocandoDesde { get; set; }
 }
 
 internal sealed class AvaliacaoPedidoRegistro

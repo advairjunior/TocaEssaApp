@@ -40,6 +40,8 @@ internal sealed partial class BancoTocaEssa
                 ADD COLUMN IF NOT EXISTS "Tipo" integer NOT NULL DEFAULT 0;
             ALTER TABLE "PedidosMusicais"
                 ADD COLUMN IF NOT EXISTS "DestinatarioAlo" character varying(120) NULL;
+            ALTER TABLE "PedidosMusicais"
+                ADD COLUMN IF NOT EXISTS "TocandoDesde" timestamp with time zone NULL;
             ALTER TABLE "Apresentacoes"
                 ADD COLUMN IF NOT EXISTS "PedidosASeguir" text NULL;
             ALTER TABLE "Apresentacoes"

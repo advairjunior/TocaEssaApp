@@ -58,6 +58,7 @@ public sealed partial class RepositorioTocaEssa
                 _pedidos[membro.Id] = membro with
                 {
                     Status = status,
+                    TocandoDesde = ComecoDaMusica(membro, status),
                     Posicao = status == StatusPedidoMusical.Aceito
                         ? membro.Posicao
                         : null
@@ -169,8 +170,16 @@ public sealed partial class RepositorioTocaEssa
             primeiro.TomPreferido, primeiro.Recado, primeiro.Tipo,
             primeiro.DestinatarioAlo, pedidos.Length, solicitantes,
             avaliacoes.Length,
-            avaliacoes.Length == 0 ? null : Math.Round(avaliacoes.Average(), 1));
+            avaliacoes.Length == 0 ? null : Math.Round(avaliacoes.Average(), 1),
+            pedidos.Max(item => item.TocandoDesde));
     }
+
+    /// A hora em que a música começou: marcada ao passar a Tocando agora e
+    /// mantida enquanto continua tocando.
+    private DateTimeOffset? ComecoDaMusica(PedidoMusical pedido, StatusPedidoMusical status) =>
+        status != StatusPedidoMusical.TocandoAgora ? pedido.TocandoDesde
+        : pedido.Status == StatusPedidoMusical.TocandoAgora ? pedido.TocandoDesde ?? Agora()
+        : Agora();
 
     private static StatusPedidoMusical DerivarStatusDoGrupo(
         IReadOnlyCollection<PedidoMusical> pedidos)

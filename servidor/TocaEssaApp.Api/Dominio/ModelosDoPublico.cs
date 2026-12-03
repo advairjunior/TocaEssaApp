@@ -45,7 +45,9 @@ public sealed record PedidoMusical(
     double? MediaAvaliacoes = null,
     int? MinhaAvaliacao = null,
     IReadOnlyCollection<string>? Solicitantes = null,
-    int QuantidadePedidos = 1);
+    int QuantidadePedidos = 1,
+    // Quando passou a Tocando agora: o app mostra quanto da música já foi.
+    DateTimeOffset? TocandoDesde = null);
 
 public sealed record GrupoPedidoMusical(
     Guid PedidoRepresentativoId,
@@ -64,7 +66,8 @@ public sealed record GrupoPedidoMusical(
     int QuantidadePedidos,
     IReadOnlyList<string> Solicitantes,
     int QuantidadeAvaliacoes = 0,
-    double? MediaAvaliacoes = null);
+    double? MediaAvaliacoes = null,
+    DateTimeOffset? TocandoDesde = null);
 
 public sealed record CriarPedidoMusical(
     string Musica,

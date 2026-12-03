@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/progresso_da_musica.dart';
 
 const _apresentacaoJson =
     '{"id":"22222222-2222-2222-2222-222222222222","nome":"Noite Acústica","data":"2026-09-03","local":"Café Central","codigo":"A1B2C3","perfilArtistico":{"id":"11111111-1111-1111-1111-111111111111","nomeArtistico":"Duo Aurora","bio":null},"pedidosAbertos":true,"status":"EmAndamento","tipo":"Publica"}';
@@ -118,6 +119,18 @@ void main() {
     await tester.tap(find.text('Fazer um pedido'));
     await tester.pumpAndSettle();
     expect(find.text('O que você quer ouvir?'), findsOneWidget);
+  });
+
+  testWidgets('a música tocando mostra quanto já foi', (tester) async {
+    final desde = DateTime.now().toUtc().subtract(const Duration(minutes: 1));
+    await _abrirFila(
+        tester,
+        '[${_pedido('1', 'Agora', 'TocandoAgora').replaceFirst(
+          '"status"',
+          '"tocandoDesde":"${desde.toIso8601String()}","status"',
+        )}]');
+
+    expect(find.byType(ProgressoDaMusica), findsOneWidget);
   });
 
   testWidgets('só a música tocando convida a pedir a próxima', (tester) async {

@@ -90,6 +90,7 @@ class PedidoMusical {
     this.minhaAvaliacao,
     this.solicitantes = const [],
     this.quantidadePedidos = 1,
+    this.tocandoDesde,
   });
 
   final String id;
@@ -111,6 +112,9 @@ class PedidoMusical {
   final List<String> solicitantes;
   final int quantidadePedidos;
   final DateTime criadoEm;
+
+  /// Quando passou a Tocando agora.
+  final DateTime? tocandoDesde;
 
   factory PedidoMusical.deJson(Map<String, dynamic> json) => PedidoMusical(
         id: json['id'] as String,
@@ -135,6 +139,7 @@ class PedidoMusical {
             .toList(),
         quantidadePedidos: json['quantidadePedidos'] as int? ?? 1,
         criadoEm: DateTime.parse(json['criadoEm'] as String),
+        tocandoDesde: _dataOpcional(json['tocandoDesde']),
       );
 }
 
@@ -157,6 +162,7 @@ class GrupoPedidoMusical {
     this.destinatarioAlo,
     this.quantidadeAvaliacoes = 0,
     this.mediaAvaliacoes,
+    this.tocandoDesde,
   });
 
   final String pedidoRepresentativoId;
@@ -176,6 +182,7 @@ class GrupoPedidoMusical {
   final List<String> solicitantes;
   final int quantidadeAvaliacoes;
   final double? mediaAvaliacoes;
+  final DateTime? tocandoDesde;
 
   factory GrupoPedidoMusical.deJson(Map<String, dynamic> json) =>
       GrupoPedidoMusical(
@@ -201,6 +208,7 @@ class GrupoPedidoMusical {
             .toList(),
         quantidadeAvaliacoes: json['quantidadeAvaliacoes'] as int? ?? 0,
         mediaAvaliacoes: (json['mediaAvaliacoes'] as num?)?.toDouble(),
+        tocandoDesde: _dataOpcional(json['tocandoDesde']),
       );
 
   PedidoMusical comoPedidoMusical() => PedidoMusical(
@@ -221,5 +229,9 @@ class GrupoPedidoMusical {
         solicitantes: solicitantes,
         nomeSolicitante: solicitantes.length == 1 ? solicitantes.first : null,
         quantidadePedidos: quantidadePedidos,
+        tocandoDesde: tocandoDesde,
       );
 }
+
+DateTime? _dataOpcional(Object? valor) =>
+    valor is String ? DateTime.parse(valor) : null;

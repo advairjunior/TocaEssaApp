@@ -209,7 +209,12 @@ public sealed partial class RepositorioTocaEssa
                     };
             }
 
-            var atualizado = pedido with { Status = status, Posicao = posicao };
+            var atualizado = pedido with
+            {
+                Status = status,
+                Posicao = posicao,
+                TocandoDesde = ComecoDaMusica(pedido, status),
+            };
             _pedidos[pedidoId] = atualizado;
             NormalizarFila(apresentacaoId);
             SalvarEstado();

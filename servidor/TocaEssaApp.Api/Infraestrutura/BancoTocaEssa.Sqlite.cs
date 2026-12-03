@@ -232,6 +232,8 @@ internal sealed partial class BancoTocaEssa
         AdicionarColunaSqliteSeNecessario(
             comando, "PedidosMusicais", "DestinatarioAlo", "TEXT NULL");
         AdicionarColunaSqliteSeNecessario(
+            comando, "PedidosMusicais", "TocandoDesde", "TEXT NULL");
+        AdicionarColunaSqliteSeNecessario(
             comando, "PerfisArtisticos", "Instagram", "TEXT NULL");
         AdicionarColunaSqliteSeNecessario(
             comando, "PerfisArtisticos", "ExibirInstagram", "INTEGER NOT NULL DEFAULT 0");
