@@ -44,54 +44,56 @@ extension _ApresentacaoDoPainelDoArtista on _PainelDoArtistaState {
                 ),
         ),
         bottomNavigationBar: OcultoComTecladoAberto(
-          child: NavigationBar(
-            selectedIndex: _abasDe(apresentacao).indexOf(_aba),
-            onDestinationSelected: (indice) =>
-                _selecionarAba(_abasDe(apresentacao)[indice]),
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            destinations: [
-              for (final aba in _abasDe(apresentacao))
-                switch (aba) {
-                  _AbaPainel.fila => const NavigationDestination(
-                      icon: Icon(Icons.queue_music_outlined),
-                      selectedIcon: Icon(Icons.queue_music_rounded),
-                      label: 'Fila',
-                    ),
-                  _AbaPainel.escala => const NavigationDestination(
-                      icon: Icon(Icons.record_voice_over_outlined),
-                      selectedIcon: Icon(Icons.record_voice_over_rounded),
-                      label: 'Escala',
-                    ),
-                  _AbaPainel.karaoke => const NavigationDestination(
-                      icon: Icon(Icons.mic_external_on_outlined),
-                      selectedIcon: Icon(Icons.mic_external_on_rounded),
-                      label: 'Noite',
-                    ),
-                  _AbaPainel.setlist => NavigationDestination(
-                      icon: const Icon(Icons.playlist_play_rounded),
-                      label: apresentacao.tipo == TipoApresentacao.louvor
-                          ? 'Hinos'
-                          : 'Setlist',
-                    ),
-                  _AbaPainel.estatisticas => NavigationDestination(
-                      icon: const Icon(Icons.insights_outlined),
-                      selectedIcon: const Icon(Icons.insights_rounded),
-                      label: apresentacao.tipo == TipoApresentacao.louvor
-                          ? 'Retrospectiva'
-                          : 'Estatísticas',
-                    ),
-                  // Os stories ficam na aba Mais: o selo conta os novos.
-                  _ => NavigationDestination(
-                      icon: IconeDosStoriesNovos(
-                        key: ValueKey('stories-novos-${apresentacao.id}'),
-                        api: _api,
-                        apresentacaoId: apresentacao.id,
-                        icone: const Icon(Icons.more_horiz_rounded),
+          child: NavegacaoFlutuante(
+            child: NavigationBar(
+              selectedIndex: _abasDe(apresentacao).indexOf(_aba),
+              onDestinationSelected: (indice) =>
+                  _selecionarAba(_abasDe(apresentacao)[indice]),
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              destinations: [
+                for (final aba in _abasDe(apresentacao))
+                  switch (aba) {
+                    _AbaPainel.fila => const NavigationDestination(
+                        icon: Icon(Icons.queue_music_outlined),
+                        selectedIcon: Icon(Icons.queue_music_rounded),
+                        label: 'Fila',
                       ),
-                      label: 'Mais',
-                    ),
-                },
-            ],
+                    _AbaPainel.escala => const NavigationDestination(
+                        icon: Icon(Icons.record_voice_over_outlined),
+                        selectedIcon: Icon(Icons.record_voice_over_rounded),
+                        label: 'Escala',
+                      ),
+                    _AbaPainel.karaoke => const NavigationDestination(
+                        icon: Icon(Icons.mic_external_on_outlined),
+                        selectedIcon: Icon(Icons.mic_external_on_rounded),
+                        label: 'Noite',
+                      ),
+                    _AbaPainel.setlist => NavigationDestination(
+                        icon: const Icon(Icons.playlist_play_rounded),
+                        label: apresentacao.tipo == TipoApresentacao.louvor
+                            ? 'Hinos'
+                            : 'Setlist',
+                      ),
+                    _AbaPainel.estatisticas => NavigationDestination(
+                        icon: const Icon(Icons.insights_outlined),
+                        selectedIcon: const Icon(Icons.insights_rounded),
+                        label: apresentacao.tipo == TipoApresentacao.louvor
+                            ? 'Retrospectiva'
+                            : 'Estatísticas',
+                      ),
+                    // Os stories ficam na aba Mais: o selo conta os novos.
+                    _ => NavigationDestination(
+                        icon: IconeDosStoriesNovos(
+                          key: ValueKey('stories-novos-${apresentacao.id}'),
+                          api: _api,
+                          apresentacaoId: apresentacao.id,
+                          icone: const Icon(Icons.more_horiz_rounded),
+                        ),
+                        label: 'Mais',
+                      ),
+                  },
+              ],
+            ),
           ),
         ),
         body: FundoTocaEssa(

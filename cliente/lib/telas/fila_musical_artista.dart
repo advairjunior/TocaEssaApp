@@ -15,6 +15,7 @@ import 'componentes_trilho.dart';
 import 'escolher_para_repertorio.dart';
 import 'estatisticas_da_apresentacao.dart';
 import 'lista_reordenavel.dart';
+import 'navegacao_flutuante.dart';
 import 'palco_do_show.dart';
 import 'pilha_de_pendentes.dart';
 import 'publico_no_app.dart';
@@ -264,22 +265,24 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
         ],
       ),
       bottomNavigationBar: OcultoComTecladoAberto(
-        child: NavigationBar(
-          selectedIndex: _abaSelecionada,
-          onDestinationSelected: (indice) =>
-              setState(() => _abaSelecionada = indice),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.queue_music_outlined),
-              selectedIcon: Icon(Icons.queue_music_rounded),
-              label: 'Fila',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.insights_outlined),
-              selectedIcon: Icon(Icons.insights_rounded),
-              label: 'Estatísticas',
-            ),
-          ],
+        child: NavegacaoFlutuante(
+          child: NavigationBar(
+            selectedIndex: _abaSelecionada,
+            onDestinationSelected: (indice) =>
+                setState(() => _abaSelecionada = indice),
+            destinations: const [
+              NavigationDestination(
+                icon: Icon(Icons.queue_music_outlined),
+                selectedIcon: Icon(Icons.queue_music_rounded),
+                label: 'Fila',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.insights_outlined),
+                selectedIcon: Icon(Icons.insights_rounded),
+                label: 'Estatísticas',
+              ),
+            ],
+          ),
         ),
       ),
       body: _abaSelecionada == 1

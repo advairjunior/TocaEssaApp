@@ -10,6 +10,7 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/chip_de_pedidos.dart';
+import 'package:toca_essa_app/telas/navegacao_flutuante.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
@@ -261,6 +262,11 @@ void main() {
 
     final barra = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(barra.destinations, hasLength(4));
+    expect(
+        find.ancestor(
+            of: find.byType(NavigationBar),
+            matching: find.byType(NavegacaoFlutuante)),
+        findsOneWidget);
     expect(find.text('Setlist'), findsOneWidget);
     expect(find.text('Mais'), findsOneWidget);
     expect(barra.selectedIndex, 0);

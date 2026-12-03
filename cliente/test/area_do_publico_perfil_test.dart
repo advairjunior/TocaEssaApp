@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/navegacao_flutuante.dart';
 import 'package:toca_essa_app/telas/instalar_app.dart';
 
 const _apresentacaoJson =
@@ -51,6 +52,11 @@ void main() {
 
     final barra = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(barra.destinations, hasLength(3));
+    expect(
+        find.ancestor(
+            of: find.byType(NavigationBar),
+            matching: find.byType(NavegacaoFlutuante)),
+        findsOneWidget);
     expect(find.text('Perfil'), findsNothing);
 
     await tester.tap(find.byTooltip('Meu perfil'));
