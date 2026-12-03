@@ -56,8 +56,8 @@ public sealed partial class RepositorioTocaEssa
         Guid apresentacaoId, EstadoDoRelogio estado, DateTimeOffset inicio)
     {
         var ultima = Maior(inicio, estado.EmIntervaloDesde ?? inicio);
-        foreach (var pedido in _pedidos.Values)
-            if (pedido.ApresentacaoId == apresentacaoId) ultima = Maior(ultima, pedido.CriadoEm);
+        foreach (var pedido in _pedidos.DoShow(apresentacaoId))
+            ultima = Maior(ultima, pedido.CriadoEm);
         return ultima;
     }
 

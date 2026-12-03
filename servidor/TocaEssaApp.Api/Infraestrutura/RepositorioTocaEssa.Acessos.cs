@@ -34,8 +34,8 @@ public sealed partial class RepositorioTocaEssa
     private (int PessoasNoEvento, int PessoasQuePediram) ContarPublicoDoEvento(
         Guid apresentacaoId)
     {
-        var quemPediu = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var quemPediu = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Status != StatusPedidoMusical.CanceladoPeloPublico)
             .Select(IdentificarSolicitante)
             .ToHashSet();

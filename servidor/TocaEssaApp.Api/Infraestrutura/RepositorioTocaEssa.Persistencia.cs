@@ -11,8 +11,8 @@ public sealed partial class RepositorioTocaEssa
 {
     private void NormalizarFila(Guid apresentacaoId)
     {
-        var fila = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var fila = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Status == StatusPedidoMusical.Aceito)
             .OrderBy(item => item.Posicao ?? int.MaxValue)
             .ThenBy(item => item.CriadoEm)

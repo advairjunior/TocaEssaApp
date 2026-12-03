@@ -199,70 +199,77 @@ class _MontarSetlistState extends State<MontarSetlist> {
 
   Widget _construirCorpo(BuildContext context) {
     final repertorios = _repertorios!;
-    final visiveis = _visiveis();
+    final visiveis = repertorios.isEmpty
+        ? const <(MusicaDoRepertorio, String?)>[]
+        : _visiveis();
     final buscando = _busca.text.trim().isNotEmpty;
-    return ConteudoMobile(
-      filho: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          CampoDeBusca(controlador: _busca, dica: 'Buscar no acervo'),
+    // O acervo pode ter centenas de músicas: as linhas só são montadas
+    // quando aparecem na tela.
+    return ConteudoMobileEmLista(
+      cabecalho: [
+        CampoDeBusca(controlador: _busca, dica: 'Buscar no acervo'),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: _adicionarAvulsa,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(_v.avulsa),
+          ),
+        ),
+        if (repertorios.isEmpty)
+          const EstadoVazio(
+            icone: Icons.library_music_outlined,
+            titulo: 'Nenhum repertório no acervo',
+            descricao: 'Crie repertórios em Repertórios, no menu da sua '
+                'conta, ou adicione músicas avulsas.',
+          )
+        else if (!buscando) ...[
+          _chipsDoAcervo(repertorios),
           Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: _adicionarAvulsa,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(_v.avulsa),
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () =>
+                  _selecionarTodas([for (final (m, _) in visiveis) m]),
+              child: Text(visiveis
+                          .map((v) => v.$1)
+                          .where((m) => !_estaNaSetlist(m))
+                          .every(_selecionada) &&
+                      visiveis.isNotEmpty
+                  ? 'Desmarcar todas'
+                  : 'Selecionar todas'),
             ),
           ),
-          if (repertorios.isEmpty)
-            const EstadoVazio(
-              icone: Icons.library_music_outlined,
-              titulo: 'Nenhum repertório no acervo',
-              descricao: 'Crie repertórios em Repertórios, no menu da sua '
-                  'conta, ou adicione músicas avulsas.',
-            )
-          else ...[
-            if (!buscando) ...[
-              _chipsDoAcervo(repertorios),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () =>
-                      _selecionarTodas([for (final (m, _) in visiveis) m]),
-                  child: Text(visiveis
-                              .map((v) => v.$1)
-                              .where((m) => !_estaNaSetlist(m))
-                              .every(_selecionada) &&
-                          visiveis.isNotEmpty
-                      ? 'Desmarcar todas'
-                      : 'Selecionar todas'),
-                ),
-              ),
-            ],
-            for (final (musica, repertorio) in visiveis)
-              _LinhaDoAcervo(
-                musica: musica,
-                repertorio: repertorio,
-                naSetlist: _estaNaSetlist(musica),
-                setlist: _v.setlist,
-                selecionada: _selecionada(musica),
-                alternar: () => _alternar(musica),
-              ),
-            if (_vendoPedidas && !buscando) ..._linhasDasPedidasFora(),
-            if (visiveis.isEmpty && !(_vendoPedidas && !buscando))
-              Padding(
-                padding: const EdgeInsets.all(EspacoTocaEssa.grande),
-                child: Text(
-                  buscando
-                      ? 'Nenhuma música encontrada no acervo.'
-                      : 'Este repertório ainda não tem músicas.',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: CoresTocaEssa.textoSecundario),
-                ),
-              ),
-          ],
         ],
-      ),
+      ],
+      quantidade: visiveis.length,
+      construir: (context, indice) {
+        final (musica, repertorio) = visiveis[indice];
+        return _LinhaDoAcervo(
+          musica: musica,
+          repertorio: repertorio,
+          naSetlist: _estaNaSetlist(musica),
+          setlist: _v.setlist,
+          selecionada: _selecionada(musica),
+          alternar: () => _alternar(musica),
+        );
+      },
+      rodape: [
+        if (repertorios.isNotEmpty && _vendoPedidas && !buscando)
+          ..._linhasDasPedidasFora(),
+        if (repertorios.isNotEmpty &&
+            visiveis.isEmpty &&
+            !(_vendoPedidas && !buscando))
+          Padding(
+            padding: const EdgeInsets.all(EspacoTocaEssa.grande),
+            child: Text(
+              buscando
+                  ? 'Nenhuma música encontrada no acervo.'
+                  : 'Este repertório ainda não tem músicas.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: CoresTocaEssa.textoSecundario),
+            ),
+          ),
+      ],
     );
   }
 

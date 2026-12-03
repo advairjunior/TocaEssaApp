@@ -11,7 +11,7 @@ public sealed partial class RepositorioTocaEssa
 {
     private const string CaracteresCodigo = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private readonly ConcurrentDictionary<string, Apresentacao> _apresentacoes = new();
-    private readonly ConcurrentDictionary<Guid, PedidoMusical> _pedidos = new();
+    private readonly TabelaDePedidos _pedidos = new();
     private readonly ConcurrentDictionary<(Guid PedidoId, string Avaliador),
         AvaliacaoPedidoRegistro> _avaliacoes = new();
     private readonly ConcurrentDictionary<Guid, PerfilPublicoRegistro> _perfisPublicos = new();

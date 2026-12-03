@@ -130,8 +130,8 @@ public sealed partial class RepositorioTocaEssa
         var titulo = Normalizar(musica);
         return _itensDoSetlist.Values.Any(item =>
                    item.ApresentacaoId == apresentacaoId && Normalizar(item.Titulo) == titulo) ||
-               _pedidos.Values.Any(pedido =>
-                   pedido.ApresentacaoId == apresentacaoId && Normalizar(pedido.Musica) == titulo);
+               _pedidos.DoShow(apresentacaoId).Any(pedido =>
+                   Normalizar(pedido.Musica) == titulo);
     }
 
     private bool TocaNaNoite(Guid contaId, Apresentacao evento) =>

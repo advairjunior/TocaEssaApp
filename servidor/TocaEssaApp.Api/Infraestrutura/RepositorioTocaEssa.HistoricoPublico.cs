@@ -36,8 +36,8 @@ public sealed partial class RepositorioTocaEssa
 
     private EncontroDoPublico ResumirEncontro(Apresentacao apresentacao, Guid publicoId)
     {
-        var pedidosDaNoite = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacao.Id &&
+        var pedidosDaNoite = _pedidos.DoShow(apresentacao.Id)
+            .Where(item =>
                            item.Tipo == TipoPedido.Musica &&
                            item.PublicoId.HasValue &&
                            item.Status != StatusPedidoMusical.CanceladoPeloPublico)

@@ -15,8 +15,8 @@ public sealed partial class RepositorioTocaEssa
     {
         if (!_apresentacoes.Values.Any(item => item.Id == apresentacaoId))
             throw new ApresentacaoNaoEncontradaException();
-        var pedidos = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var pedidos = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Tipo == TipoPedido.Musica &&
                            item.Status != StatusPedidoMusical.CanceladoPeloPublico)
             .ToArray();

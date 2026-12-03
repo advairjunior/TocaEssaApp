@@ -16,8 +16,8 @@ public sealed partial class RepositorioTocaEssa
 
     private DadosDaRetrospectiva MontarRetrospectiva(Guid apresentacaoId)
     {
-        var validos = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var validos = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Status != StatusPedidoMusical.CanceladoPeloPublico)
             .ToArray();
         var musicas = validos.Where(item => item.Tipo == TipoPedido.Musica).ToArray();

@@ -63,8 +63,8 @@ public sealed partial class RepositorioTocaEssa
         if (apresentacao.Tipo != TipoApresentacao.ResenhaEntreAmigos)
             throw new RecursoDisponivelSomenteNaResenhaException();
 
-        var pedidos = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var pedidos = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Tipo == TipoPedido.Musica &&
                            item.PublicoId.HasValue &&
                            item.Status is not StatusPedidoMusical.NaoConhecemos and
@@ -72,8 +72,8 @@ public sealed partial class RepositorioTocaEssa
                                not StatusPedidoMusical.CanceladoPeloPublico)
             .GroupBy(item => item.PublicoId!.Value)
             .ToDictionary(grupo => grupo.Key, grupo => grupo.ToArray());
-        var recusas = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var recusas = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Tipo == TipoPedido.Musica &&
                            item.PublicoId.HasValue &&
                            item.Status is StatusPedidoMusical.NaoConhecemos or

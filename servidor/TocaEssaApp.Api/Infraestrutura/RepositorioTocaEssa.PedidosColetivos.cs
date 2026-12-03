@@ -17,8 +17,7 @@ public sealed partial class RepositorioTocaEssa
         if (!_apresentacoes.Values.Any(item => item.Id == apresentacaoId))
             throw new ApresentacaoNaoEncontradaException();
 
-        return _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId)
+        return _pedidos.DoShow(apresentacaoId)
             .GroupBy(ChaveDoGrupo)
             .Select(CriarGrupo)
             .OrderBy(item => item.Posicao ?? int.MaxValue)
@@ -45,8 +44,7 @@ public sealed partial class RepositorioTocaEssa
             if (status == StatusPedidoMusical.TocandoAgora)
             {
                 var idsDoGrupo = membros.Select(item => item.Id).ToHashSet();
-                foreach (var tocando in _pedidos.Values.Where(item =>
-                             item.ApresentacaoId == apresentacaoId &&
+                foreach (var tocando in _pedidos.DoShow(apresentacaoId).Where(item =>
                              item.Status == StatusPedidoMusical.TocandoAgora &&
                              !idsDoGrupo.Contains(item.Id)))
                     _pedidos[tocando.Id] = tocando with
@@ -134,8 +132,8 @@ public sealed partial class RepositorioTocaEssa
             throw new PedidoMusicalNaoEncontradoException();
 
         var chave = ChaveDoGrupo(representante);
-        return _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        return _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            ChaveDoGrupo(item) == chave)
             .OrderBy(item => item.Posicao ?? int.MaxValue)
             .ThenBy(item => item.CriadoEm)
@@ -213,8 +211,8 @@ public sealed partial class RepositorioTocaEssa
             .Select(item => item.Posicao!.Value)
             .DefaultIfEmpty(int.MaxValue)
             .Min();
-        var demais = _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        var demais = _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Status == StatusPedidoMusical.Aceito &&
                            !idsDoGrupo.Contains(item.Id))
             .OrderBy(item => item.Posicao ?? int.MaxValue)

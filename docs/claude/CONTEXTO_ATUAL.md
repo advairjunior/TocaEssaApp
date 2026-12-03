@@ -478,6 +478,16 @@ Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md
 - O pedido grava `CriadoEm` com `UtcNow`, não `Agora()`: testes com relógio
   fixo empatariam pedidos e a retrospectiva escolhe pelo mais antigo.
 
+### Pedidos por show e listas longas (2026-12-03)
+
+- `_pedidos` é uma `TabelaDePedidos`: por id e também por show, com o
+  índice mantido em toda gravação e remoção. Para os pedidos de um show,
+  use `_pedidos.DoShow(id)`, não `_pedidos.Values.Where(...ApresentacaoId)`.
+- Lista que pode ter centenas de linhas usa `ConteudoMobileEmLista`
+  (`componentes_conteudo.dart`, exportado por `componentes.dart`): monta só
+  o que aparece. Já no acervo do Montar setlist. A `ListaReordenavel`
+  (repertório, setlist) ficou como está, pelo arrastar no Safari.
+
 ### Lições do iPhone/Safari
 
 O proprietário testa e usa no iPhone. Testes de widget não pegam:

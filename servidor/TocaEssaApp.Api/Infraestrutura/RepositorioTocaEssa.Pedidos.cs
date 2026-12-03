@@ -50,8 +50,7 @@ public sealed partial class RepositorioTocaEssa
                 tomPreferido = null;
             }
             var equivalentesAtivos = tipo == TipoPedido.Musica
-                ? _pedidos.Values.Where(item =>
-                    item.ApresentacaoId == apresentacao.Id &&
+                ? _pedidos.DoShow(apresentacao.Id).Where(item =>
                     item.Tipo == TipoPedido.Musica &&
                     StatusAtivos.Contains(item.Status) &&
                     NormalizarParaAgrupamento(item.Musica) ==
@@ -92,8 +91,7 @@ public sealed partial class RepositorioTocaEssa
     }
 
     internal IReadOnlyCollection<PedidoMusical> ListarPedidosDoArtista(Guid apresentacaoId) =>
-        _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId)
+        _pedidos.DoShow(apresentacaoId)
             .OrderBy(item => item.Posicao ?? int.MaxValue)
             .ThenBy(item => item.CriadoEm)
             .Select(item => ComAvaliacoes(item, null))
@@ -129,8 +127,8 @@ public sealed partial class RepositorioTocaEssa
             ?? throw new ApresentacaoNaoEncontradaException();
         var publico = ObterRegistroPublico(token)
             ?? throw new SessaoPublicaInvalidaException();
-        return _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacao.Id &&
+        return _pedidos.DoShow(apresentacao.Id)
+            .Where(item =>
                            item.PublicoId == publico.Id)
             .OrderByDescending(item => item.CriadoEm)
             .ToArray();
@@ -187,8 +185,8 @@ public sealed partial class RepositorioTocaEssa
             var posicao = pedido.Posicao;
             if (status == StatusPedidoMusical.Aceito && posicao is null)
             {
-                posicao = _pedidos.Values
-                    .Where(item => item.ApresentacaoId == apresentacaoId &&
+                posicao = _pedidos.DoShow(apresentacaoId)
+                    .Where(item =>
                                    item.Status == StatusPedidoMusical.Aceito && item.Posicao.HasValue)
                     .Select(item => item.Posicao!.Value)
                     .DefaultIfEmpty(0)
@@ -201,8 +199,7 @@ public sealed partial class RepositorioTocaEssa
 
             if (status == StatusPedidoMusical.TocandoAgora)
             {
-                foreach (var tocando in _pedidos.Values.Where(item =>
-                             item.ApresentacaoId == apresentacaoId &&
+                foreach (var tocando in _pedidos.DoShow(apresentacaoId).Where(item =>
                              item.Id != pedidoId &&
                              item.Status == StatusPedidoMusical.TocandoAgora))
                     _pedidos[tocando.Id] = tocando with
@@ -257,8 +254,8 @@ public sealed partial class RepositorioTocaEssa
     {
         lock (_sincronizacao)
         {
-            var filaAtual = _pedidos.Values
-                .Where(item => item.ApresentacaoId == apresentacaoId && item.Status == StatusPedidoMusical.Aceito)
+            var filaAtual = _pedidos.DoShow(apresentacaoId)
+                .Where(item => item.Status == StatusPedidoMusical.Aceito)
                 .ToDictionary(item => item.Id);
             if (pedidos.Count != filaAtual.Count || pedidos.Distinct().Count() != pedidos.Count ||
                 pedidos.Any(id => !filaAtual.ContainsKey(id)))

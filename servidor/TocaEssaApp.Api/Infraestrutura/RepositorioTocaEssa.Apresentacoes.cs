@@ -157,8 +157,7 @@ public sealed partial class RepositorioTocaEssa
             _apresentacoes.TryRemove(item.Key, out _);
             _pedidosASeguir.TryRemove(apresentacaoId, out _);
             _relogios.TryRemove(apresentacaoId, out _);
-            foreach (var pedido in _pedidos.Values
-                         .Where(pedido => pedido.ApresentacaoId == apresentacaoId)
+            foreach (var pedido in _pedidos.DoShow(apresentacaoId)
                          .ToArray())
             {
                 foreach (var chaveAvaliacao in _avaliacoes.Keys

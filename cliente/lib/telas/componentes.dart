@@ -4,24 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../tema/tema_toca_essa.dart';
 
-class ConteudoMobile extends StatelessWidget {
-  const ConteudoMobile({super.key, required this.filho});
-  final Widget filho;
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: filho,
-            ),
-          ),
-        ),
-      );
-}
+export 'componentes_conteudo.dart';
 
 /// Esconde [child] enquanto o teclado virtual estiver aberto, para que barras
 /// e botões fixos no rodapé não subam junto com o teclado e cubram os campos.

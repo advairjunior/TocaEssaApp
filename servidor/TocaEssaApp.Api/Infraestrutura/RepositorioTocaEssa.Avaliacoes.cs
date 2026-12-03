@@ -83,8 +83,8 @@ public sealed partial class RepositorioTocaEssa
         IReadOnlyCollection<StatusPedidoMusical> statusVisiveis,
         (string Chave, Guid? PublicoId)? avaliador)
     {
-        return _pedidos.Values
-            .Where(item => item.ApresentacaoId == apresentacaoId &&
+        return _pedidos.DoShow(apresentacaoId)
+            .Where(item =>
                            item.Tipo == TipoPedido.Musica &&
                            statusVisiveis.Contains(item.Status))
             .OrderBy(item => item.Posicao ?? int.MaxValue)
