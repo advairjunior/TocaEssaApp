@@ -120,6 +120,10 @@ public sealed class RetrospectivaDoArtistaApiTestes
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.ConfigureLogging(logging => logging.ClearProviders());
+            // UseSetting chega antes de o Program ler o caminho: as fotos vão
+            // para o banco deste teste, não para o padrão.
+            builder.UseSetting("Aplicacao:ArquivoBanco", banco);
+            builder.UseSetting("Aplicacao:ArquivoDados", $"{banco}.json");
             builder.ConfigureAppConfiguration((_, configuracao) =>
                 configuracao.AddInMemoryCollection(
                     new Dictionary<string, string?>
