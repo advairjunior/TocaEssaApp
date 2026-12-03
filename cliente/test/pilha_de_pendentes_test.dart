@@ -46,6 +46,18 @@ void main() {
         greaterThan(ultimaCamada));
   });
 
+  testWidgets('o topo é opaco: as camadas não aparecem através do vidro',
+      (tester) async {
+    await _mostrar(tester, naPilha: 2);
+
+    final fundos = tester
+        .widgetList<DecoratedBox>(find.ancestor(
+            of: find.byKey(const Key('topo')),
+            matching: find.byType(DecoratedBox)))
+        .map((caixa) => (caixa.decoration as BoxDecoration).color);
+    expect(fundos, contains(CoresTocaEssa.fundo));
+  });
+
   testWidgets('com um pedido a mais, uma camada só', (tester) async {
     await _mostrar(tester, naPilha: 1);
 

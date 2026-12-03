@@ -37,7 +37,15 @@ class PilhaDePendentes extends StatelessWidget {
                   bottom: -nivel * _degrau,
                   child: _Camada(nivel: nivel),
                 ),
-              topo,
+              // O cartão é de vidro: sem este fundo, as camadas de trás
+              // apareceriam através dele.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: CoresTocaEssa.fundo,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: topo,
+              ),
             ],
           ),
         ),
