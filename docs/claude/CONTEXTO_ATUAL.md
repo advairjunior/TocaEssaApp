@@ -467,6 +467,19 @@ Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md
   service worker pelo CDP (Chromium com `channel: 'chromium'`); a inscrição
   real num serviço de push só se testa no celular.
 
+### Acabamento visual "ao vivo" (2026-12-03)
+
+- Revisão com capturas (Playwright, roteiro `telas_visual.js` na pasta de
+  capturas): 9 itens, um commit cada (065a184..2e74279).
+- `PedidoMusical.TocandoDesde` (coluna nova, nula) marcado ao passar a
+  Tocando agora; `ProgressoDaMusica` contra 3 min, parando em 95%.
+- `componentes_ao_vivo.dart`: `PontoAoVivo` e `EqualizadorAoVivo` pulsam a
+  cada 3 s (não animação sem fim: bateria e `pumpAndSettle`); respeitam
+  "reduzir movimento". O ponto ocupa só o próprio tamanho.
+- `NumeroQueSobe` nas estatísticas; relógio com algarismos de mesma largura.
+- Pendentes com `compacto: true` (recusas em Mais opções); Encerrar do topo
+  é botão de texto; aba Pedir: faixa Tocando agora no topo, stories no fim.
+
 ### Tarefas periódicas do servidor (2026-12-03)
 
 - `TarefaPeriodica` (BackgroundService): roda ao subir e a cada intervalo.

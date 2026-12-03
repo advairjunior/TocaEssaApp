@@ -29,6 +29,16 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Show com mais cara de ao vivo',
+    texto: 'A música tocando ganha barra de progresso e equalizador, para '
+        'você e para o público, e o Ao vivo pulsa. Os pedidos pendentes '
+        'ficam compactos (as recusas estão no ⋯), os números das '
+        'estatísticas sobem ao abrir e, na aba Pedir, o público vê o que '
+        'está tocando antes de pedir.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.novo,
     titulo: 'Resumo no fim do show',
     texto: 'Ao encerrar o show, o celular avisa como foi a noite: músicas '
