@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/rendering.dart';
 
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
@@ -406,6 +407,9 @@ void main() {
 
   testWidgets('barra de status mostra controles da apresentação ao vivo',
       (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = const Size(390, 844) * 2;
     var pedidosAlterados = false;
     await _abrirPainel(
       tester,
@@ -442,6 +446,15 @@ void main() {
     // O chip diz o estado, no lugar do interruptor.
     expect(find.byType(ChipDePedidos), findsOneWidget);
     expect(find.text('Pedidos abertos'), findsOneWidget);
+    // O chip só corta o rótulo quando não sobra espaço até o Encerrar:
+    // antes, um Spacer dividia a linha e deixava meia faixa vazia.
+    final cortado = tester
+        .renderObject<RenderParagraph>(find.text('Pedidos abertos'))
+        .didExceedMaxLines;
+    final folga = tester.getRect(find.byIcon(Icons.stop_circle_outlined)).left -
+        tester.getRect(find.byType(ChipDePedidos)).right;
+    expect(!cortado || folga < 40, isTrue,
+        reason: 'cortado com ${folga}px sobrando');
     expect(find.byType(Switch), findsNothing);
     // Encerrar discreto no meio do show: botão de texto, sem contorno.
     expect(find.widgetWithText(OutlinedButton, 'Encerrar'), findsNothing);

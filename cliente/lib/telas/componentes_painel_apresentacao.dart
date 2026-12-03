@@ -28,6 +28,8 @@ class _BarraStatusApresentacao extends StatelessWidget
         EspacoTocaEssa.pequeno,
       ),
       child: Row(
+        // O chip ocupa o que precisa; o Encerrar fica na outra ponta.
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Flexible(
             child: ChipDePedidos(
@@ -35,7 +37,6 @@ class _BarraStatusApresentacao extends StatelessWidget
               alternar: salvando ? null : alterarPedidos,
             ),
           ),
-          const Spacer(),
           const SizedBox(width: EspacoTocaEssa.pequeno),
           _BotaoDoShow(
             apresentacao: apresentacao,
