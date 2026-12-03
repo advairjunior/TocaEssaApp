@@ -37,6 +37,11 @@ builder.Services.AddHostedService(servicos => new EncerradorDeShowsEsquecidos(
     servicos.GetRequiredService<RepositorioTocaEssa>(),
     TimeSpan.FromMinutes(15),
     servicos.GetRequiredService<ILogger<EncerradorDeShowsEsquecidos>>()));
+// Relógio do show avisa no celular: faltam 30 min, 10 min e fim do contrato.
+builder.Services.AddHostedService(servicos => new AvisadorDoRelogio(
+    servicos.GetRequiredService<RepositorioTocaEssa>(),
+    TimeSpan.FromMinutes(1),
+    servicos.GetRequiredService<ILogger<AvisadorDoRelogio>>()));
 builder.Services.AddSingleton(new ArmazenamentoDeImagens(
     builder.Configuration, conexaoPostgres ?? arquivoBanco));
 builder.Services.AddSingleton(new ArmazenamentoDeStories(

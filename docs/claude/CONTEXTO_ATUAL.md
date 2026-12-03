@@ -467,6 +467,15 @@ Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md
   service worker pelo CDP (Chromium com `channel: 'chromium'`); a inscrição
   real num serviço de push só se testa no celular.
 
+### Tarefas periódicas do servidor (2026-12-03)
+
+- `TarefaPeriodica` (BackgroundService): roda ao subir e a cada intervalo.
+  `EncerradorDeShowsEsquecidos` (15 min) e `AvisadorDoRelogio` (1 min).
+- `AvisarMarcosDoRelogio`: faltam 30 min, 10 min e fim do contrato, como o
+  relógio do app (intervalo que pausa não conta). Cada marco uma vez por
+  show (na memória); marco que passou há mais de 5 min não avisa atrasado.
+  Vai para os mesmos celulares do pedido novo (dono e músicos da noite).
+
 ### Show esquecido aberto (2026-12-03)
 
 - `EncerradorDeShowsEsquecidos` (BackgroundService) confere ao subir e a

@@ -140,8 +140,10 @@ public sealed class AvisosNoCelularApiTestes : IAsyncLifetime
             builder.UseSetting("Aplicacao:ArquivoDados", $"{_banco}.json");
         });
 
-        Assert.Contains(fabrica.Services.GetServices<IHostedService>(),
-            servico => servico is EnviadorDeAvisos);
+        var servicos = fabrica.Services.GetServices<IHostedService>().ToArray();
+        Assert.Contains(servicos, servico => servico is EnviadorDeAvisos);
+        Assert.Contains(servicos, servico => servico is AvisadorDoRelogio);
+        Assert.Contains(servicos, servico => servico is EncerradorDeShowsEsquecidos);
     }
 
     private async Task<HttpClient> CriarArtista()

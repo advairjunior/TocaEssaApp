@@ -173,19 +173,26 @@ public sealed partial class RepositorioTocaEssa
     {
         var apresentacao = _apresentacoes.Values.FirstOrDefault(item => item.Id == pedido.ApresentacaoId);
         if (apresentacao is null) return;
+        var titulo = pedido.Tipo == TipoPedido.Alo ? "Alô novo" : "Pedido novo";
+        var texto = pedido.NomeSolicitante is { Length: > 0 } nome
+            ? $"{pedido.Musica} · {nome}"
+            : pedido.Musica;
+        Enfileirar(InscricoesDosArtistasDaNoite(apresentacao),
+            new { titulo = $"{titulo} · {apresentacao.Nome}", texto, abrir = "./#/artista",
+                marca = $"pedidos-{apresentacao.Codigo}" });
+    }
+
+    /// Celulares do dono do show e dos músicos convidados daquela noite.
+    private IEnumerable<InscricaoNosAvisosRegistro> InscricoesDosArtistasDaNoite(
+        Apresentacao apresentacao)
+    {
         var artistas = _musicosDaApresentacao.Keys
             .Where(chave => chave.ApresentacaoId == apresentacao.Id)
             .Select(chave => chave.ArtistaId)
             .Append(apresentacao.ArtistaId)
             .ToHashSet();
-        var titulo = pedido.Tipo == TipoPedido.Alo ? "Alô novo" : "Pedido novo";
-        var texto = pedido.NomeSolicitante is { Length: > 0 } nome
-            ? $"{pedido.Musica} · {nome}"
-            : pedido.Musica;
-        Enfileirar(_inscricoesNosAvisos.Values.Where(item =>
-                item.ArtistaId is Guid id && artistas.Contains(id)),
-            new { titulo = $"{titulo} · {apresentacao.Nome}", texto, abrir = "./#/artista",
-                marca = $"pedidos-{apresentacao.Codigo}" });
+        return _inscricoesNosAvisos.Values.Where(item =>
+            item.ArtistaId is Guid id && artistas.Contains(id));
     }
 
     private void AvisarQueEstaTocando(PedidoMusical pedido)
