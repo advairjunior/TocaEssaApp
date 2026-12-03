@@ -190,8 +190,12 @@ class _FaixaDoRelogioState extends State<FaixaDoRelogio> {
               children: [
                 Text(
                   principal,
-                  style: texto.titleMedium
-                      ?.copyWith(color: cor, fontWeight: FontWeight.w700),
+                  style: texto.titleMedium?.copyWith(
+                    color: cor,
+                    fontWeight: FontWeight.w700,
+                    // Mesma largura: o tempo não sacode quando muda.
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
                 Text(
                   detalhe,

@@ -12,7 +12,7 @@ class _NumeroDaFaixa extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          Text('$valor', style: texto.titleLarge),
+          NumeroQueSobe(valor, estilo: texto.titleLarge),
           const SizedBox(height: 2),
           Text(
             rotulo,

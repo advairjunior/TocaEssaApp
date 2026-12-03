@@ -91,6 +91,9 @@ void main() {
     await _abrir(tester, passado: const Duration(hours: 2, minutes: 18));
 
     expect(find.text('Restam 1h42'), findsOneWidget);
+    // Números da mesma largura: o tempo não sacode quando muda.
+    expect(tester.widget<Text>(find.text('Restam 1h42')).style?.fontFeatures,
+        contains(const FontFeature.tabularFigures()));
     // Tolera a virada de um minuto entre a tela e o teste.
     final termino = DateTime.now().add(const Duration(hours: 1, minutes: 42));
     final aceitas = {

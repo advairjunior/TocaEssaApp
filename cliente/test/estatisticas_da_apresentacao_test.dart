@@ -5,6 +5,7 @@ import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/estatisticas_da_apresentacao.dart';
+import 'package:toca_essa_app/telas/numero_que_sobe.dart';
 
 Future<void> _abrir(
   WidgetTester tester, {
@@ -62,6 +63,7 @@ void main() {
     for (final rotulo in ['pedidos', 'tocados', 'aguardando', 'recusados']) {
       expect(find.text(rotulo), findsOneWidget);
     }
+    expect(find.byType(NumeroQueSobe), findsNWidgets(4));
     expect(find.text('Músicas mais pedidas'), findsOneWidget);
     expect(find.text('3 pedidos'), findsOneWidget);
     expect(find.text('1 pedido'), findsOneWidget);
