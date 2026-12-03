@@ -90,8 +90,8 @@ void main() {
     expect(find.text('3 pessoas no app · 1 pediu música'), findsOneWidget);
 
     pessoas = 5;
-    // A fila se atualiza sozinha a cada 30 segundos (e por aviso em tempo real).
-    await tester.pump(const Duration(seconds: 31));
+    // A fila se atualiza sozinha a cada minuto (e por aviso em tempo real).
+    await tester.pump(const Duration(seconds: 61));
     await tester.pumpAndSettle();
 
     expect(find.text('5 pessoas no app · 1 pediu música'), findsOneWidget);
