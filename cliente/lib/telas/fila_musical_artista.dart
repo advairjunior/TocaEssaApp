@@ -15,6 +15,7 @@ import 'componentes_movimento.dart';
 import 'escolher_para_repertorio.dart';
 import 'estatisticas_da_apresentacao.dart';
 import 'lista_reordenavel.dart';
+import 'palco_do_show.dart';
 import 'publico_no_app.dart';
 import 'escolher_cifra.dart';
 

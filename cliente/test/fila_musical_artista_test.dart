@@ -5,6 +5,7 @@ import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/fila_musical_artista.dart';
+import 'package:toca_essa_app/telas/palco_do_show.dart';
 
 import 'apoio/pedidos_a_seguir_falsos.dart';
 
@@ -29,6 +30,39 @@ Future<void> _abrirComSequencia(
 }
 
 void main() {
+  testWidgets('a música tocando vira o palco, com a próxima da fila',
+      (tester) async {
+    final alteracoes = <String>[];
+    final json = _pedidosJson
+        .replaceAll('Música finalizada', 'No palco agora')
+        .replaceAll('"status":"Finalizado"', '"status":"TocandoAgora"');
+    final api = ApiTocaEssa(
+      enderecoBase: 'https://tocaessa.test',
+      cliente: MockClient((requisicao) async {
+        if (requisicao.method == 'PATCH') {
+          alteracoes.add(requisicao.body);
+          return http.Response('{}', 200);
+        }
+        return http.Response(json, 200);
+      }),
+    )..definirTokenArtista('token-artista');
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: FilaMusicalArtista(
+            api: api, apresentacao: _apresentacao(), incorporada: true),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PalcoDoShow), findsOneWidget);
+    expect(find.text('No palco agora'), findsOneWidget);
+    expect(find.text('Próxima: Música na fila'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Finalizar música'));
+    await tester.pumpAndSettle();
+    expect(alteracoes.single, contains('Finalizado'));
+  });
+
   testWidgets('separa pendentes fila e historico sem empilhar os pedidos',
       (tester) async {
     final api = ApiTocaEssa(

@@ -21,18 +21,20 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
               pediram: publico.pessoasQuePediram,
             ),
           ],
-          if (_tocando.isNotEmpty) ...[
-            const SizedBox(height: EspacoTocaEssa.pequeno),
-            const TituloGrupo('Tocando agora'),
-            for (final pedido in _tocando)
-              CartaoGrupoPedidoArtista(
-                grupo: pedido,
-                foraDoAcervo: _foraDoAcervo(pedido),
-                destaque: true,
-                abrirCifra: () => _abrirCifra(pedido),
-                escolherCifra: () => _escolherCifra(pedido),
-                alterar: (status) => _alterar(pedido, status),
-              ),
+          // A música tocando é o palco: um player com o botão de finalizar.
+          for (final pedido in _tocando) ...[
+            const SizedBox(height: EspacoTocaEssa.medio),
+            PalcoDoShow(
+              grupo: pedido,
+              proxima: _fila.firstOrNull?.musica,
+              finalizar: () => _alterar(pedido, StatusPedidoMusical.finalizado),
+              abrirCifra: pedido.tipo == TipoPedido.musica
+                  ? () => _abrirCifra(pedido)
+                  : null,
+              escolherCifra: pedido.tipo == TipoPedido.musica
+                  ? () => _escolherCifra(pedido)
+                  : null,
+            ),
           ],
           const SizedBox(height: 20),
           _seletorDaFila(),
