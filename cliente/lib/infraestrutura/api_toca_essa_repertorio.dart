@@ -1,6 +1,28 @@
 part of 'api_toca_essa.dart';
 
+/// Música do acervo sem tocar há mais de 90 dias; sem [ultimaVez], nunca
+/// tocada no app.
+typedef MusicaEsquecida = ({String musicaId, DateTime? ultimaVez});
+
 mixin _ApiRepertorio on _ApiTocaEssaBase {
+  Future<List<MusicaEsquecida>> listarMusicasEsquecidas() async {
+    final resposta = await _cliente.get(
+      Uri.parse('$_enderecoBase/api/artista/musicas-esquecidas'),
+      headers: _cabecalhos(token: _tokenArtista),
+    );
+    _validar(resposta);
+    return [
+      for (final json in jsonDecode(resposta.body) as List<dynamic>)
+        (
+          musicaId: (json as Map<String, dynamic>)['musicaId'] as String,
+          ultimaVez: switch (json['ultimaVez']) {
+            final String data => DateTime.parse(data),
+            _ => null,
+          },
+        ),
+    ];
+  }
+
   Future<List<Repertorio>> listarRepertorios() async {
     final resposta = await _cliente.get(
       Uri.parse('$_enderecoBase/api/artista/repertorios'),

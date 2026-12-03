@@ -80,6 +80,10 @@ public static class RotasDeCifrasERepertorios
             HttpRequest http, RepositorioTocaEssa repositorio) =>
             Results.Ok(repositorio.ListarRepertorios(ObterToken(http) ?? string.Empty)));
 
+        app.MapGet("/api/artista/musicas-esquecidas", (
+            HttpRequest http, RepositorioTocaEssa repositorio) =>
+            Results.Ok(repositorio.ListarMusicasEsquecidas(ObterToken(http) ?? string.Empty)));
+
         app.MapPost("/api/artista/repertorios", (
             CriarRepertorio requisicao, HttpRequest http, RepositorioTocaEssa repositorio) =>
         {

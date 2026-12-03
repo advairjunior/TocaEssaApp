@@ -70,6 +70,7 @@ Future<List<http.Request>> _abrir(
   int? duracao,
   Vocabulario vocabulario = Vocabulario.musical,
   List<Map<String, Object?>> pedidos = const [],
+  List<Map<String, Object?>> esquecidas = const [],
 }) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
@@ -81,6 +82,10 @@ Future<List<http.Request>> _abrir(
     }
     if (requisicao.method == 'GET' && caminho.endsWith('/pedidos')) {
       return http.Response(jsonEncode(pedidos), 200,
+          headers: {'content-type': 'application/json; charset=utf-8'});
+    }
+    if (caminho.endsWith('/musicas-esquecidas')) {
+      return http.Response(jsonEncode(esquecidas), 200,
           headers: {'content-type': 'application/json; charset=utf-8'});
     }
     if (caminho.endsWith('/relogio')) {
@@ -129,6 +134,8 @@ Map<String, Object?> _pedido(String id, String musica,
     };
 
 void main() {
+  group('músicas esquecidas', esquecidasNoMontar);
+
   group('pedidas para este show', () {
     final pedidos = [
       _pedido('p1', 'Garçom', quantidade: 2),
@@ -313,8 +320,8 @@ void main() {
   });
 
   group('completar até as horas contratadas', () {
-    Future<List<Object?>> completarEAdicionar(WidgetTester tester,
-        List<http.Request> requisicoes) async {
+    Future<List<Object?>> completarEAdicionar(
+        WidgetTester tester, List<http.Request> requisicoes) async {
       await tester.tap(find.text('Completar até 9 min'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Adicionar à setlist'));
@@ -329,8 +336,8 @@ void main() {
       final requisicoes = await _abrir(tester,
           duracao: 9, pedidos: [_pedido('p1', 'Macarena')]);
 
-      expect(await completarEAdicionar(tester, requisicoes),
-          ['m4', 'm1', 'm2']);
+      expect(
+          await completarEAdicionar(tester, requisicoes), ['m4', 'm1', 'm2']);
     });
 
     testWidgets('não repete o que já está na setlist', (tester) async {
@@ -365,5 +372,46 @@ void main() {
 
     expect(find.text('Hino avulso'), findsNWidgets(2));
     expect(find.text('Só nesta lista de hinos'), findsOneWidget);
+  });
+}
+
+void esquecidasNoMontar() {
+  test('quando tocou: meses ou nunca', () {
+    final hoje = DateTime(2026, 12, 3);
+    expect(quandoTocou(DateTime(2026, 8, 1), hoje), 'tocada há 4 meses');
+    expect(quandoTocou(DateTime(2025, 11, 1), hoje), 'tocada há 1 ano');
+    expect(quandoTocou(DateTime(2024, 1, 1), hoje), 'tocada há 2 anos');
+    expect(quandoTocou(null, hoje), 'nunca tocada no app');
+  });
+
+  testWidgets('sem esquecidas, não há chip', (tester) async {
+    await _abrir(tester);
+
+    expect(find.textContaining('Esquecidas'), findsNothing);
+  });
+
+  testWidgets('chip mostra as esquecidas do acervo para marcar',
+      (tester) async {
+    final requisicoes = await _abrir(tester, esquecidas: [
+      {'musicaId': 'm4', 'titulo': 'Macarena', 'ultimaVez': null},
+      {'musicaId': 'm2', 'titulo': 'Tempo Perdido', 'ultimaVez': '2026-06-01'},
+    ]);
+
+    await tester.tap(find.text('Esquecidas (2)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Macarena'), findsOneWidget);
+    expect(find.text('nunca tocada no app'), findsOneWidget);
+    expect(find.text('Tempo Perdido'), findsOneWidget);
+    expect(find.textContaining('tocada há'), findsOneWidget);
+    expect(find.text('Evidências'), findsNothing);
+
+    await tester.tap(find.text('Macarena'));
+    await tester.pump();
+    await tester.tap(find.text('Adicionar à setlist'));
+    await tester.pumpAndSettle();
+    expect(jsonDecode(_post(requisicoes, '/setlist/musicas').body), {
+      'musicaIds': ['m4'],
+    });
   });
 }

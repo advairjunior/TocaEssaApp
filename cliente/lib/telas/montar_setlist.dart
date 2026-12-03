@@ -10,6 +10,7 @@ import 'componentes_movimento.dart';
 
 part 'montar_setlist_acervo.dart';
 part 'montar_setlist_completar.dart';
+part 'montar_setlist_esquecidas.dart';
 part 'montar_setlist_pedidas.dart';
 
 /// Monta a setlist do show escolhendo músicas do acervo: navega pelos
@@ -44,6 +45,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
   // Em ordem de escolha, que é a ordem em que entram na setlist.
   final _selecionadas = <MusicaDoRepertorio>[];
   List<PedidoMusical> _pedidas = const [];
+  List<MusicaEsquecida> _esquecidas = const [];
   bool _salvando = false;
   bool _mudou = false;
 
@@ -76,6 +78,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
       mostrarErro(context, erro);
     }
     await _carregarPedidas();
+    await _carregarEsquecidas();
     try {
       final relogio = await widget.api.obterRelogio(widget.apresentacaoId);
       if (mounted) setState(() => _relogio = relogio);
@@ -112,6 +115,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
       ];
     }
     if (_vendoPedidas) return _pedidasNoAcervo();
+    if (_vendoEsquecidas) return _esquecidasNoAcervo();
     final atual = repertorios.where((r) => r.id == _repertorioId).firstOrNull;
     return [for (final musica in atual?.musicas ?? const []) (musica, null)];
   }

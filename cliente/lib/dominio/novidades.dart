@@ -30,6 +30,14 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.novo,
+    titulo: 'Músicas esquecidas',
+    texto: 'No Montar setlist, o chip "Esquecidas" junta as músicas do seu '
+        'acervo que você não toca há mais de 3 meses, com quando foi a '
+        'última vez. Bom para variar o show.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
     titulo: 'Aviso de salto de tom',
     texto: 'Ao editar a setlist, a música cujo tom fica longe do da anterior '
         '(como G e depois C#) mostra "Salto de tom". Arraste para uma ordem '

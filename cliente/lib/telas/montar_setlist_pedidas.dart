@@ -77,8 +77,10 @@ extension _PedidasDoShow on _MontarSetlistState {
     }
   }
 
-  /// Chips do acervo: as pedidas (se houver) e os repertórios.
+  /// Chips do acervo: as pedidas e as esquecidas (se houver) e os
+  /// repertórios.
   Widget _chipsDoAcervo(List<Repertorio> repertorios) {
+    final esquecidas = _esquecidasNoAcervo().length;
     Widget chip(String id, String rotulo) => Padding(
           padding: const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
           child: ChoiceChip(
@@ -92,6 +94,7 @@ extension _PedidasDoShow on _MontarSetlistState {
       child: Row(children: [
         if (_pedidas.isNotEmpty)
           chip(_idDasPedidas, 'Pedidas para este show (${_pedidas.length})'),
+        if (esquecidas > 0) chip(_idDasEsquecidas, 'Esquecidas ($esquecidas)'),
         for (final repertorio in repertorios)
           chip(repertorio.id, repertorio.nome),
       ]),
