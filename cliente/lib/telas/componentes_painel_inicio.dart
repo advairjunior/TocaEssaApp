@@ -172,7 +172,7 @@ class _CartaoAoVivo extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const _PontoAoVivo(),
+                  const PontoAoVivo(tamanho: 10),
                   const SizedBox(width: EspacoTocaEssa.pequeno),
                   Expanded(
                     child: Text(

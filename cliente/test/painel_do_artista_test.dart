@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/fundo_toca_essa.dart';
 import 'package:toca_essa_app/telas/gerenciar_repertorios.dart';
@@ -246,9 +247,12 @@ void main() {
     );
 
     expect(find.text('Ao vivo agora'), findsOneWidget);
+    expect(find.byType(PontoAoVivo), findsOneWidget);
     expect(find.text('Show de hoje'), findsOneWidget);
     await tester.tap(find.text('Abrir fila'));
     await tester.pumpAndSettle();
+    // No topo do show, o ponto do Ao vivo também pulsa.
+    expect(find.byType(PontoAoVivo), findsOneWidget);
 
     final barra = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(barra.destinations, hasLength(4));

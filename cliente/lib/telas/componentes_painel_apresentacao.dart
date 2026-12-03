@@ -117,11 +117,14 @@ class _TituloApresentacao extends StatelessWidget {
         Text(apresentacao.nome, overflow: TextOverflow.ellipsis),
         Row(
           children: [
-            Container(
-              width: 7,
-              height: 7,
-              decoration: BoxDecoration(color: cor, shape: BoxShape.circle),
-            ),
+            if (apresentacao.status == StatusApresentacao.emAndamento)
+              const PontoAoVivo(tamanho: 7)
+            else
+              Container(
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(color: cor, shape: BoxShape.circle),
+              ),
             const SizedBox(width: EspacoTocaEssa.pequeno - 2),
             Flexible(
               child: Text(

@@ -19,14 +19,7 @@ class _TituloDoShow extends StatelessWidget {
         Row(
           children: [
             if (aoVivo) ...[
-              Container(
-                width: 7,
-                height: 7,
-                decoration: const BoxDecoration(
-                  color: CoresTocaEssa.rosa,
-                  shape: BoxShape.circle,
-                ),
-              ),
+              const PontoAoVivo(tamanho: 7),
               const SizedBox(width: EspacoTocaEssa.pequeno - 2),
             ],
             Flexible(

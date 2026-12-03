@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/progresso_da_musica.dart';
 
 const _apresentacaoJson =
@@ -119,6 +120,14 @@ void main() {
     await tester.tap(find.text('Fazer um pedido'));
     await tester.pumpAndSettle();
     expect(find.text('O que você quer ouvir?'), findsOneWidget);
+  });
+
+  testWidgets('ao vivo pulsa no topo e a música tocando tem equalizador',
+      (tester) async {
+    await _abrirFila(tester, _filaCompleta);
+
+    expect(find.byType(PontoAoVivo), findsOneWidget);
+    expect(find.byType(EqualizadorAoVivo), findsOneWidget);
   });
 
   testWidgets('a música tocando mostra quanto já foi', (tester) async {

@@ -1,20 +1,5 @@
 part of 'painel_do_artista.dart';
 
-class _PontoAoVivo extends StatelessWidget {
-  const _PontoAoVivo();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: 10,
-        height: 10,
-        decoration: const BoxDecoration(
-          color: CoresTocaEssa.rosa,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Color(0x99FF4D9D), blurRadius: 8)],
-        ),
-      );
-}
-
 class _AbasApresentacoes extends StatelessWidget {
   const _AbasApresentacoes({
     required this.selecionada,

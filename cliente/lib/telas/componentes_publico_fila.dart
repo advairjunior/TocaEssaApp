@@ -31,8 +31,7 @@ class _MusicaTocandoAgora extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.graphic_eq_rounded,
-                  size: 20, color: CoresTocaEssa.rosa),
+              const EqualizadorAoVivo(),
               const SizedBox(width: EspacoTocaEssa.pequeno),
               Text(
                 'Tocando agora',

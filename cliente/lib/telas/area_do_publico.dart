@@ -15,6 +15,7 @@ import '../infraestrutura/abrir_url_externa.dart';
 import '../infraestrutura/rastros_locais_do_publico.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
+import 'componentes_ao_vivo.dart';
 import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
