@@ -3,6 +3,8 @@ part of 'area_do_publico.dart';
 class _AreaDoPublicoState extends State<AreaDoPublico> {
   late Future<Apresentacao?> _consulta;
   late Future<List<PedidoMusical>> _fila;
+  late final AvisosDoNavegador _avisos =
+      widget.avisos ?? avisosDoNavegador();
   final _musica = TextEditingController();
   final _artista = TextEditingController();
   final _nome = TextEditingController();

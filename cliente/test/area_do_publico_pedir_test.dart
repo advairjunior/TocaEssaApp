@@ -7,6 +7,8 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 
+import 'apoio/avisos_falsos.dart';
+
 const _apresentacaoJson =
     '{"id":"22222222-2222-2222-2222-222222222222","nome":"Noite Acústica","data":"2026-09-03","local":"Café Central","codigo":"A1B2C3","perfilArtistico":{"id":"11111111-1111-1111-1111-111111111111","nomeArtistico":"Duo Aurora","bio":null},"pedidosAbertos":true,"status":"EmAndamento","tipo":"Publica"}';
 
@@ -16,10 +18,16 @@ Finder campo(String rotulo) => find.descendant(
     );
 
 Future<List<http.Request>> _abrirArea(WidgetTester tester,
-    {String status = 'EmAndamento'}) async {
+    {String status = 'EmAndamento', AvisosFalsos? avisos}) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
     requisicoes.add(requisicao);
+    if (requisicao.url.path.endsWith('/avisos/chave')) {
+      return http.Response('{"chave":"CHAVE"}', 200);
+    }
+    if (requisicao.url.path.endsWith('/avisos')) {
+      return http.Response('', 204);
+    }
     if (requisicao.url.path.endsWith('/fila')) {
       return http.Response('[]', 200);
     }
@@ -37,6 +45,7 @@ Future<List<http.Request>> _abrirArea(WidgetTester tester,
     home: AreaDoPublico(
       api: ApiTocaEssa(cliente: cliente, enderecoBase: 'http://teste'),
       codigoInicial: 'A1B2C3',
+      avisos: avisos ?? AvisosFalsos(suportado: false),
     ),
   ));
   await tester.pumpAndSettle();
@@ -118,6 +127,38 @@ void main() {
     expect(envio.url.path, '/api/publico/apresentacoes/A1B2C3/pedidos');
     expect(envio.body, contains('"musica":"Evidências"'));
     expect(envio.body, contains('"nomeSolicitante":"Rui"'));
+  });
+
+  Future<void> enviarPedido(WidgetTester tester) async {
+    await tester.enterText(campo('Música'), 'Evidências');
+    await tester.enterText(campo('Seu nome'), 'Rui');
+    final enviar = find.text('Enviar pedido');
+    await tester.ensureVisible(enviar);
+    await tester.tap(enviar);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('depois do pedido, oferece avisar quando tocar', (tester) async {
+    final avisos = AvisosFalsos();
+    final requisicoes = await _abrirArea(tester, avisos: avisos);
+    await enviarPedido(tester);
+
+    await tester.tap(find.text('Me avisar quando tocar'));
+    await tester.pumpAndSettle();
+
+    expect(avisos.chaveUsada, 'CHAVE');
+    final inscricao = requisicoes.singleWhere(
+        (r) => r.method == 'POST' && r.url.path.endsWith('/avisos'));
+    expect(inscricao.url.path,
+        '/api/publico/pedidos/33333333-3333-3333-3333-333333333333/avisos');
+    expect(find.text('Combinado: avisamos quando tocar.'), findsOneWidget);
+  });
+
+  testWidgets('navegador sem avisos não oferece avisar', (tester) async {
+    await _abrirArea(tester);
+    await enviarPedido(tester);
+
+    expect(find.text('Me avisar quando tocar'), findsNothing);
   });
 
   testWidgets('sem nome o pedido não sai', (tester) async {

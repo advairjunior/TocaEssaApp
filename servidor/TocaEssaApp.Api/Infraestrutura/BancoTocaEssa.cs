@@ -30,6 +30,9 @@ internal sealed partial class BancoTocaEssa(string destinoBanco) : DbContext
         Set<ConviteDaApresentacaoRegistro>();
     internal DbSet<CodigoFixoDoArtistaRegistro> CodigosFixosDosArtistas =>
         Set<CodigoFixoDoArtistaRegistro>();
+    internal DbSet<InscricaoNosAvisosRegistro> InscricoesNosAvisos =>
+        Set<InscricaoNosAvisosRegistro>();
+    internal DbSet<ChaveDoServidorRegistro> ChavesDoServidor => Set<ChaveDoServidorRegistro>();
     internal DbSet<EnvioDoPublicoRegistro> EnviosDoPublico => Set<EnvioDoPublicoRegistro>();
     internal DbSet<RepertorioRegistro> Repertorios => Set<RepertorioRegistro>();
     internal DbSet<MusicaDoRepertorioRegistro> MusicasDoRepertorio => Set<MusicaDoRepertorioRegistro>();
@@ -197,6 +200,18 @@ internal sealed partial class BancoTocaEssa(string destinoBanco) : DbContext
             entidade.HasKey(item => item.ArtistaId);
             entidade.Property(item => item.Codigo).HasMaxLength(16);
             entidade.HasIndex(item => item.Codigo).IsUnique();
+        });
+
+        modelo.Entity<InscricaoNosAvisosRegistro>(entidade =>
+        {
+            entidade.ToTable("InscricoesNosAvisos");
+            entidade.HasKey(item => item.Id);
+        });
+
+        modelo.Entity<ChaveDoServidorRegistro>(entidade =>
+        {
+            entidade.ToTable("ChavesDoServidor");
+            entidade.HasKey(item => item.Nome);
         });
 
         modelo.Entity<CifraEmTextoRegistro>(entidade =>

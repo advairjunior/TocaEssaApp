@@ -257,3 +257,23 @@ internal sealed class EnvioDoPublicoRegistro
     // Postado pelo artista dono: destaque para o público e sem denúncia.
     public bool DoArtista { get; set; }
 }
+
+// Celular que pediu aviso: do artista (pedidos novos dos shows dele) ou de
+// quem pediu (quando o pedido começar a tocar).
+internal sealed class InscricaoNosAvisosRegistro
+{
+    public Guid Id { get; set; }
+    public string Endereco { get; set; } = string.Empty;
+    public string ChavePublica { get; set; } = string.Empty;
+    public string Autenticacao { get; set; } = string.Empty;
+    public Guid? ArtistaId { get; set; }
+    public Guid? PedidoId { get; set; }
+    public DateTimeOffset CriadaEm { get; set; }
+}
+
+// Chaves que o servidor cria sozinho e guarda, como a dos avisos (VAPID).
+internal sealed class ChaveDoServidorRegistro
+{
+    public string Nome { get; set; } = string.Empty;
+    public string Valor { get; set; } = string.Empty;
+}

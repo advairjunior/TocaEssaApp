@@ -8,10 +8,12 @@ import '../dominio/modelos.dart';
 import '../dominio/musicos_da_noite.dart';
 import '../dominio/stories.dart';
 import '../dominio/tela_da_tv.dart';
+import 'avisos_no_celular.dart';
 import 'cliente_http_com_reserva.dart';
 
 export '../dominio/perfil_pelo_qr.dart';
 export '../dominio/stories.dart';
+export 'avisos_no_celular.dart' show InscricaoNoCelular;
 
 part 'api_toca_essa_cifras_perfil.dart';
 part 'api_toca_essa_apresentacoes.dart';
@@ -25,6 +27,7 @@ part 'api_toca_essa_karaoke.dart';
 part 'api_toca_essa_telas.dart';
 part 'api_toca_essa_musicos.dart';
 part 'api_toca_essa_codigo_fixo.dart';
+part 'api_toca_essa_avisos.dart';
 
 abstract class _ApiTocaEssaBase {
   _ApiTocaEssaBase({http.Client? cliente, String? enderecoBase})
@@ -115,7 +118,8 @@ class ApiTocaEssa extends _ApiTocaEssaBase
         _ApiTelas,
         _ApiMusicos,
         _ApiComandoDaTv,
-        _ApiCodigoFixo {
+        _ApiCodigoFixo,
+        _ApiAvisos {
   ApiTocaEssa({super.cliente, super.enderecoBase});
 }
 

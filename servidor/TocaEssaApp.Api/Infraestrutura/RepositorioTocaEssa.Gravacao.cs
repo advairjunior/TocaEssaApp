@@ -19,7 +19,7 @@ public sealed partial class RepositorioTocaEssa
         using var banco = new BancoTocaEssa(_caminhoBanco);
         var gravados = _registrosGravados ?? LerRegistrosGravados(banco);
         var atuais = MontarRegistrosAtuais(banco);
-        var mudados = new List<object>();
+        var mudados = new List<(object Registro, string? Antes)>();
         try
         {
             using var transacao = banco.Database.BeginTransaction();
@@ -39,14 +39,15 @@ public sealed partial class RepositorioTocaEssa
             tabela => tabela.Key,
             tabela => tabela.Value.ToDictionary(
                 registro => registro.Key, registro => registro.Value.Json));
-        _notificador?.Publicar(CodigosAfetados(mudados));
+        _notificador?.Publicar(CodigosAfetados(mudados.Select(mudado => mudado.Registro)));
+        AvisarMudancasDosPedidos(mudados);
     }
 
     private static void RemoverOsQueSairam(
         BancoTocaEssa banco,
         Dictionary<Type, Dictionary<string, string>> gravados,
         Dictionary<Type, Dictionary<string, (object Registro, string Json)>> atuais,
-        List<object> mudados)
+        List<(object Registro, string? Antes)> mudados)
     {
         foreach (var (tipo, registros) in atuais)
             foreach (var (chave, json) in gravados[tipo])
@@ -54,7 +55,7 @@ public sealed partial class RepositorioTocaEssa
                 if (registros.ContainsKey(chave)) continue;
                 var removido = JsonSerializer.Deserialize(json, tipo)!;
                 banco.Remove(removido);
-                mudados.Add(removido);
+                mudados.Add((removido, json));
             }
     }
 
@@ -62,7 +63,7 @@ public sealed partial class RepositorioTocaEssa
         BancoTocaEssa banco,
         Dictionary<Type, Dictionary<string, string>> gravados,
         Dictionary<Type, Dictionary<string, (object Registro, string Json)>> atuais,
-        List<object> mudados)
+        List<(object Registro, string? Antes)> mudados)
     {
         foreach (var (tipo, registros) in atuais)
             foreach (var (chave, (registro, json)) in registros)
@@ -72,7 +73,7 @@ public sealed partial class RepositorioTocaEssa
                 else if (jsonGravado != json)
                     banco.Update(registro);
                 else continue;
-                mudados.Add(registro);
+                mudados.Add((registro, jsonGravado));
             }
     }
 
@@ -103,7 +104,9 @@ public sealed partial class RepositorioTocaEssa
             (typeof(ConviteDaApresentacaoRegistro),
                 banco => banco.ConvitesDaApresentacao.AsNoTracking()),
             (typeof(CodigoFixoDoArtistaRegistro),
-                banco => banco.CodigosFixosDosArtistas.AsNoTracking())
+                banco => banco.CodigosFixosDosArtistas.AsNoTracking()),
+            (typeof(InscricaoNosAvisosRegistro), banco => banco.InscricoesNosAvisos.AsNoTracking()),
+            (typeof(ChaveDoServidorRegistro), banco => banco.ChavesDoServidor.AsNoTracking())
         ];
 
     private static Dictionary<Type, Dictionary<string, string>> LerRegistrosGravados(
@@ -220,7 +223,9 @@ public sealed partial class RepositorioTocaEssa
             _telasDaTv.Values,
             _musicosDaApresentacao.Values,
             _convitesDaApresentacao.Values,
-            _codigosFixos.Values
+            _codigosFixos.Values,
+            _inscricoesNosAvisos.Values,
+            _chavesDoServidor.Values
         ];
         return TabelasPersistidas
             .Select((tabela, indice) => (tabela.Tipo, Registros: registrosPorTabela[indice]))

@@ -57,6 +57,8 @@ public sealed partial class RepositorioTocaEssa
                 new(PublicoId: ((PerfilPublicoRegistro)registro).Id),
             [typeof(SessaoPublicoRegistro)] = _ => new(Nenhuma: true),
             [typeof(SessaoArtistaRegistro)] = _ => new(Nenhuma: true),
+            [typeof(InscricaoNosAvisosRegistro)] = _ => new(Nenhuma: true),
+            [typeof(ChaveDoServidorRegistro)] = _ => new(Nenhuma: true),
         };
 
     internal IReadOnlyCollection<string> CodigosAfetados(IEnumerable<object> mudados)

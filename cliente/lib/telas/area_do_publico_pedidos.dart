@@ -64,12 +64,38 @@ extension _PedidosAreaDoPublico on _AreaDoPublicoState {
           content: Text(_tipoPedido == TipoPedido.alo
               ? 'Alô enviado! O artista vai anunciar no palco.'
               : 'Pedido enviado! Acompanhe logo abaixo.'),
+          action: pedido.tipo == TipoPedido.musica && _avisos.suportado
+              ? SnackBarAction(
+                  label: 'Me avisar quando tocar',
+                  onPressed: () => _avisarQuandoTocar(pedido.id))
+              : null,
         ),
       );
     } catch (erro) {
       if (_montado) mostrarErro(_contexto, erro);
     } finally {
       if (_montado) _mudarEstado(() => _enviando = false);
+    }
+  }
+
+  /// O celular avisa quando o pedido começar a tocar (Web Push).
+  Future<void> _avisarQuandoTocar(String pedidoId) async {
+    try {
+      final inscricao =
+          await _avisos.inscrever(await _api.obterChaveDosAvisos());
+      if (inscricao == null) {
+        if (_montado) {
+          mostrarErro(_contexto,
+              'Os avisos estão bloqueados. Libere nas configurações do navegador.');
+        }
+        return;
+      }
+      await _api.pedirAvisoQuandoTocar(pedidoId, inscricao);
+      if (!_montado) return;
+      ScaffoldMessenger.of(_contexto).showSnackBar(const SnackBar(
+          content: Text('Combinado: avisamos quando tocar.')));
+    } catch (erro) {
+      if (_montado) mostrarErro(_contexto, erro);
     }
   }
 

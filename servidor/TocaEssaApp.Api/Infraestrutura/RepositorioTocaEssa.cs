@@ -46,8 +46,10 @@ public sealed partial class RepositorioTocaEssa
     public RepositorioTocaEssa(
         string? caminhoBanco = null,
         string? caminhoJsonLegado = null,
-        NotificadorTempoReal? notificador = null)
+        NotificadorTempoReal? notificador = null,
+        FilaDeAvisos? avisos = null)
     {
+        _avisos = avisos;
         _caminhoBanco = caminhoBanco;
         _usaPostgres = caminhoBanco?.Contains("Host=", StringComparison.OrdinalIgnoreCase) == true
             || caminhoBanco?.StartsWith("postgres", StringComparison.OrdinalIgnoreCase) == true;

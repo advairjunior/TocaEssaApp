@@ -16,6 +16,7 @@ import 'componentes.dart';
 import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
+import 'avisos_de_pedidos.dart';
 import 'instalar_app.dart';
 import 'aviso_de_musico_novo.dart';
 import 'convites_do_musico.dart';

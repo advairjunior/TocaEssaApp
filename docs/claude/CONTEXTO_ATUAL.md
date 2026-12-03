@@ -444,6 +444,29 @@ Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md
   este show (N)" abre primeiro (`montar_setlist_pedidas.dart`): as do acervo
   se marcam, as de fora entram como avulsa.
 
+### Avisos no celular (2026-12-03)
+
+- Web Push sem biblioteca: `CriptografiaDoPush` (RFC 8291 aes128gcm,
+  conferida com o Apêndice A; VAPID RFC 8292). Chave VAPID criada na
+  primeira vez e guardada na tabela `ChavesDoServidor` (nada no Render).
+- Tabela `InscricoesNosAvisos` (artista: `ArtistaId`; quem pediu:
+  `PedidoId`). Só endereços https dos serviços de push (Google, Apple,
+  Mozilla, Microsoft): o servidor faz POST no endereço.
+- O gancho é o `SalvarEstado`: pedido novo avisa o dono e os músicos da
+  noite; pedido que passou a Tocando agora avisa quem pediu, uma vez só. O
+  repositório só enfileira (`FilaDeAvisos`); o `EnviadorDeAvisos`
+  (BackgroundService) manda e apaga a inscrição que responde 404/410.
+- Rotas públicas novas (autorizadas): `GET /api/publico/avisos/chave` e
+  `POST /api/publico/pedidos/{id}/avisos`; privadas `PUT` e `DELETE
+  /api/artista/avisos`.
+- App: `AvisosDoNavegador` (web/stub); "Avisar pedidos novos" no grupo
+  Conta do perfil (`avisos_de_pedidos.dart`; já inscrito, confirma com o
+  servidor ao abrir); "Me avisar quando tocar" no aviso de pedido enviado.
+  O `sw_toca_essa.js` mostra o aviso e, ao tocar, volta ao app aberto.
+- Teste no navegador: `aviso_no_celular.js` nas capturas entrega um push ao
+  service worker pelo CDP (Chromium com `channel: 'chromium'`); a inscrição
+  real num serviço de push só se testa no celular.
+
 ### Lições do iPhone/Safari
 
 O proprietário testa e usa no iPhone. Testes de widget não pegam:

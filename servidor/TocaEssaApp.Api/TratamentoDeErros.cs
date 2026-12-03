@@ -26,6 +26,11 @@ public sealed class TratamentoDeErros(RequestDelegate proximo)
             contexto.Response.StatusCode = StatusCodes.Status404NotFound;
             await contexto.Response.WriteAsJsonAsync(new { mensagem = "Pedido Musical não encontrado." });
         }
+        catch (InscricaoNosAvisosInvalidaException)
+        {
+            contexto.Response.StatusCode = StatusCodes.Status400BadRequest;
+            await contexto.Response.WriteAsJsonAsync(new { mensagem = "Este celular não aceita avisos." });
+        }
         catch (PedidoMusicalNaoPodeSerCanceladoException)
         {
             contexto.Response.StatusCode = StatusCodes.Status409Conflict;

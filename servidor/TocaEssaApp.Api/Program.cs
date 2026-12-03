@@ -20,8 +20,16 @@ var pastaFotos = Path.Combine(Path.GetDirectoryName(arquivoBanco)!, "fotos");
 Directory.CreateDirectory(pastaFotos);
 var notificadorTempoReal = new NotificadorTempoReal();
 builder.Services.AddSingleton(notificadorTempoReal);
+var filaDeAvisos = new FilaDeAvisos();
+builder.Services.AddSingleton(filaDeAvisos);
 builder.Services.AddSingleton(new RepositorioTocaEssa(
-    conexaoPostgres ?? arquivoBanco, arquivoJsonLegado, notificadorTempoReal));
+    conexaoPostgres ?? arquivoBanco, arquivoJsonLegado, notificadorTempoReal, filaDeAvisos));
+// Avisos no celular saem em segundo plano, fora do caminho do pedido.
+builder.Services.AddHostedService(servicos => new EnviadorDeAvisos(
+    filaDeAvisos,
+    servicos.GetRequiredService<RepositorioTocaEssa>(),
+    new HttpClient { Timeout = TimeSpan.FromSeconds(15) },
+    servicos.GetRequiredService<ILogger<EnviadorDeAvisos>>()));
 builder.Services.AddSingleton(new ArmazenamentoDeImagens(
     builder.Configuration, conexaoPostgres ?? arquivoBanco));
 builder.Services.AddSingleton(new ArmazenamentoDeStories(
@@ -72,6 +80,7 @@ app.MapearRotasDoKaraoke();
 app.MapearRotasDaTv();
 app.MapearRotasDosMusicosDaNoite();
 app.MapearRotasDoCodigoFixo();
+app.MapearRotasDosAvisos();
 
 app.MapFallbackToFile("index.html", CacheDosArquivosDoApp.Opcoes());
 

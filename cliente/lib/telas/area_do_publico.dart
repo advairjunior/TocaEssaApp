@@ -10,6 +10,7 @@ import '../dominio/modelos.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/assinatura_tempo_real.dart';
 import '../infraestrutura/atualizacao_espalhada.dart';
+import '../infraestrutura/avisos_no_celular.dart';
 import '../infraestrutura/abrir_url_externa.dart';
 import '../infraestrutura/rastros_locais_do_publico.dart';
 import '../tema/tema_toca_essa.dart';
@@ -49,13 +50,16 @@ class AreaDoPublico extends StatefulWidget {
       required this.api,
       required this.codigoInicial,
       this.hinoInicial,
-      this.revisitar = false});
+      this.revisitar = false,
+      this.avisos});
 
   final ApiTocaEssa api;
   final String codigoInicial;
   // No louvor, o hino do link compartilhado.
   final String? hinoInicial;
   final bool revisitar;
+  // "Me avisar quando tocar"; nos testes, um navegador de mentira.
+  final AvisosDoNavegador? avisos;
 
   @override
   State<AreaDoPublico> createState() => _AreaDoPublicoState();

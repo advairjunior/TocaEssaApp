@@ -96,3 +96,37 @@ async function guardadoPrimeiro(pedido) {
   if (resposta.ok) await guardados.put(pedido, resposta.clone());
   return resposta;
 }
+
+// Aviso no celular (Web Push): pedido novo para o artista, "Tocando agora"
+// para quem pediu. O servidor manda { titulo, texto, abrir, marca }.
+self.addEventListener('push', (evento) => {
+  let aviso = {};
+  try {
+    aviso = evento.data ? evento.data.json() : {};
+  } catch (_) {
+    // Aviso sem JSON: mostra o genérico.
+  }
+  evento.waitUntil(self.registration.showNotification(aviso.titulo || 'TocaEssa', {
+    body: aviso.texto || '',
+    icon: 'icons/Icon-192.png',
+    badge: 'icons/Icon-192.png',
+    // Avisos do mesmo show se substituem, mas tocam de novo.
+    tag: aviso.marca,
+    renotify: Boolean(aviso.marca),
+    data: { abrir: aviso.abrir || './' },
+  }));
+});
+
+// Tocar no aviso: volta ao app aberto ou abre um novo no lugar certo.
+self.addEventListener('notificationclick', (evento) => {
+  evento.notification.close();
+  const destino = new URL(
+    (evento.notification.data && evento.notification.data.abrir) || './',
+    self.registration.scope).href;
+  evento.waitUntil((async () => {
+    const janelas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const aberta = janelas.find((janela) => janela.url.startsWith(self.registration.scope));
+    if (aberta) return aberta.focus();
+    return self.clients.openWindow(destino);
+  })());
+});

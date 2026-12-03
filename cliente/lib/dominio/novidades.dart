@@ -30,6 +30,15 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.novo,
+    titulo: 'Aviso de pedido novo no celular',
+    texto: 'Em Perfil, ligue "Avisar pedidos novos": o celular avisa cada '
+        'pedido mesmo com o app fechado. No iPhone, o app precisa estar '
+        'instalado na Tela de Início. E quem pede pode tocar em "Me avisar '
+        'quando tocar".',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
     titulo: 'Completar a setlist até as horas contratadas',
     texto: 'No Montar setlist de um show com horas contratadas, "Completar '
         'até 3h" marca as músicas que faltam: primeiro as pedidas para este '

@@ -29,4 +29,11 @@ void main() {
     expect(texto, contains("'/api/'"));
     expect(texto, contains("'/arquivos/'"));
   });
+
+  test('o service worker mostra o aviso que chega e abre o app', () {
+    final texto = trabalhador.readAsStringSync();
+    expect(texto, contains("addEventListener('push'"));
+    expect(texto, contains('showNotification'));
+    expect(texto, contains("addEventListener('notificationclick'"));
+  });
 }
