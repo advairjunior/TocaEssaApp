@@ -663,6 +663,21 @@ void main() {
     expect(status.body, contains('"status":"Finalizado"'));
   });
 
+  testWidgets('na edição, a música depois de um salto de tom avisa',
+      (tester) async {
+    await _abrir(tester, itens: [
+      _item('1', 'Garota de Ipanema', 1, tom: 'C'),
+      _item('2', 'Velha Infância', 2, tom: 'G'),
+      _item('3', 'Evidências', 3, tom: 'C#'),
+    ]);
+    expect(find.textContaining('Salto de tom'), findsNothing);
+
+    await tester.tap(find.text('Editar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Salto de tom: G → C#'), findsOneWidget);
+  });
+
   testWidgets('topo limpo: sem modo palco nem botão de leitor', (tester) async {
     await _abrir(tester);
 

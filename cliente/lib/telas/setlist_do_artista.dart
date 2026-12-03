@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../dominio/modelos.dart';
+import '../dominio/salto_de_tom.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/abrir_url_externa.dart';
 import '../tema/tema_toca_essa.dart';

@@ -122,6 +122,9 @@ extension _ConstrucaoDaSetlist on _SetlistDoArtistaState {
         aoReordenar: _reordenar,
         construirItem: (context, indice, alca) => _LinhaEmEdicao(
           item: itens[indice],
+          salto: indice == 0
+              ? null
+              : saltoDeTom(itens[indice - 1].tom, itens[indice].tom),
           vocabulario: _v,
           remover: () => _remover(itens[indice]),
           alca: alca,

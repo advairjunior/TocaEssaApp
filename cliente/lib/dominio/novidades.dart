@@ -29,6 +29,14 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Aviso de salto de tom',
+    texto: 'Ao editar a setlist, a música cujo tom fica longe do da anterior '
+        '(como G e depois C#) mostra "Salto de tom". Arraste para uma ordem '
+        'mais suave, se quiser.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'Show esquecido aberto encerra sozinho',
     texto: 'Se o show ficar aberto 3 horas depois das horas contratadas (ou '

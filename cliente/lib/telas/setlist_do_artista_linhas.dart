@@ -4,12 +4,15 @@ part of 'setlist_do_artista.dart';
 class _LinhaEmEdicao extends StatelessWidget {
   const _LinhaEmEdicao({
     required this.item,
+    this.salto,
     required this.vocabulario,
     required this.remover,
     required this.alca,
   });
 
   final ItemDoSetlist item;
+  // "G → C#": o tom pula muito desde a música de cima.
+  final String? salto;
   final Vocabulario vocabulario;
   final VoidCallback remover;
   final ConstrutorDaAlca alca;
@@ -47,6 +50,10 @@ class _LinhaEmEdicao extends StatelessWidget {
                     Text(detalhes,
                         style: texto.bodySmall
                             ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+                  if (salto case final salto?)
+                    Text('Salto de tom: $salto',
+                        style: texto.bodySmall
+                            ?.copyWith(color: CoresTocaEssa.atencao)),
                 ],
               ),
             ),
