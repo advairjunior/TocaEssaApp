@@ -428,6 +428,13 @@ void main() {
 
     expect(find.text('Ao vivo'), findsOneWidget);
     expect(find.text('Encerrar'), findsOneWidget);
+    // Encerrar discreto no meio do show: botão de texto, sem contorno.
+    expect(find.widgetWithText(OutlinedButton, 'Encerrar'), findsNothing);
+    expect(find.widgetWithIcon(TextButton, Icons.stop_circle_outlined),
+        findsOneWidget);
+    expect(tester.getSize(find.widgetWithText(TextButton, 'Encerrar')).height,
+        greaterThanOrEqualTo(44),
+        reason: 'área de toque');
     expect(tester.getSize(find.byTooltip('Receber pedidos')).height,
         greaterThanOrEqualTo(44),
         reason: 'área de toque');

@@ -77,21 +77,32 @@ class _BotaoDoShow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final agendada = apresentacao.status == StatusApresentacao.agendada;
-    final estilo =
-        (agendada ? FilledButton.styleFrom : OutlinedButton.styleFrom)(
-      minimumSize: const Size(0, 40),
-      padding: const EdgeInsets.symmetric(horizontal: EspacoTocaEssa.base),
-    );
     final acao = salvando
         ? null
         : () => alterarStatus(agendada
             ? StatusApresentacao.emAndamento
             : StatusApresentacao.encerrada);
-    return agendada
-        ? FilledButton(
-            style: estilo, onPressed: acao, child: const Text('Iniciar'))
-        : OutlinedButton(
-            style: estilo, onPressed: acao, child: const Text('Encerrar'));
+    if (agendada) {
+      return FilledButton(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 40),
+          padding: const EdgeInsets.symmetric(horizontal: EspacoTocaEssa.base),
+        ),
+        onPressed: acao,
+        child: const Text('Iniciar'),
+      );
+    }
+    // No meio do show, discreto: não chama o olho a cada aba (e ainda pede
+    // confirmação), como no cartão Ao vivo do início.
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+        foregroundColor: CoresTocaEssa.textoSecundario,
+        minimumSize: const Size(0, 44),
+      ),
+      onPressed: acao,
+      icon: const Icon(Icons.stop_circle_outlined, size: 20),
+      label: const Text('Encerrar'),
+    );
   }
 }
 
