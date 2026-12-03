@@ -5,6 +5,7 @@ import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/fila_musical_artista.dart';
+import 'package:toca_essa_app/telas/componentes_trilho.dart';
 import 'package:toca_essa_app/telas/palco_do_show.dart';
 
 import 'apoio/pedidos_a_seguir_falsos.dart';
@@ -175,6 +176,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+    expect(find.byType(TrilhoDeAbas), findsOneWidget);
     // Uma linha só: antes "Pendentes 1" virava "Pendent / es 1".
     final altura = tester.getSize(find.text('Pendentes')).height;
     final linha = tester.getSize(find.text('Fila')).height;

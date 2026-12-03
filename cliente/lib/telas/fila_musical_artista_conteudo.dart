@@ -106,28 +106,17 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
         ),
       );
 
-  Widget _seletorDaFila() {
-    // O espaço máximo de cada aba acompanha o tamanho do rótulo: com partes
-    // iguais, "Pendentes" era cortado mesmo sobrando espaço ao lado de "Fila".
-    Widget aba(int visao, String rotulo, int quantidade) => Flexible(
-          flex: rotulo.length + 2,
-          child: AbaDeTexto(
-            rotulo: rotulo,
-            quantidade: quantidade,
-            selecionada: _visaoFila == visao,
-            tocar: () => _selecionarVisaoFila(visao),
-          ),
-        );
-    return Row(
-      children: [
-        aba(0, 'Pendentes', _aguardando.length + _alosPendentes.length),
-        const SizedBox(width: EspacoTocaEssa.base),
-        aba(1, 'Fila', _fila.length),
-        const SizedBox(width: EspacoTocaEssa.base),
-        aba(2, 'Histórico', _historico.length),
-      ],
-    );
-  }
+  Widget _seletorDaFila() => TrilhoDeAbas(
+        abas: [
+          AbaDoTrilho('Pendentes',
+              quantidade: _aguardando.length + _alosPendentes.length,
+              chamativa: true),
+          AbaDoTrilho('Fila', quantidade: _fila.length),
+          AbaDoTrilho('Histórico', quantidade: _historico.length),
+        ],
+        selecionada: _visaoFila,
+        selecionar: _selecionarVisaoFila,
+      );
 
   Widget _secaoSelecionada() => switch (_visaoFila) {
         0 => _secaoPendentes(),
