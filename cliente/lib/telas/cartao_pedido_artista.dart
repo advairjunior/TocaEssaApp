@@ -20,6 +20,7 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
     this.aSeguir = false,
     this.alternarASeguir,
     this.foraDoAcervo,
+    this.compacto = false,
   });
 
   final GrupoPedidoMusical grupo;
@@ -41,6 +42,9 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
   /// Música que não está em nenhum repertório: o selo leva a um deles.
   final VoidCallback? foraDoAcervo;
 
+  /// Pendentes: uma linha de ações, com as recusas em Mais opções.
+  final bool compacto;
+
   @override
   Widget build(BuildContext context) => CartaoPedidoArtista(
         pedido: grupo.comoPedidoMusical(),
@@ -55,6 +59,7 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
         aSeguir: aSeguir,
         alternarASeguir: alternarASeguir,
         foraDoAcervo: foraDoAcervo,
+        compacto: compacto,
       );
 }
 
@@ -73,6 +78,7 @@ class CartaoPedidoArtista extends StatelessWidget {
     this.aSeguir = false,
     this.alternarASeguir,
     this.foraDoAcervo,
+    this.compacto = false,
   });
 
   final PedidoMusical pedido;
@@ -93,6 +99,9 @@ class CartaoPedidoArtista extends StatelessWidget {
 
   /// Música que não está em nenhum repertório: o selo leva a um deles.
   final VoidCallback? foraDoAcervo;
+
+  /// Pendentes: uma linha de ações, com as recusas em Mais opções.
+  final bool compacto;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -122,7 +131,8 @@ class CartaoPedidoArtista extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(EspacoTocaEssa.base),
+          padding: EdgeInsets.all(
+              compacto ? EspacoTocaEssa.medio : EspacoTocaEssa.base),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -159,7 +169,7 @@ class CartaoPedidoArtista extends StatelessWidget {
                 const SizedBox(height: EspacoTocaEssa.pequeno),
                 ProgressoDaMusica(desde: desde),
               ],
-              if (_textoDosSolicitantes != null) ...[
+              if (_textoDosSolicitantes != null && !compacto) ...[
                 const SizedBox(height: EspacoTocaEssa.mini),
                 Text(
                   _textoDosSolicitantes!,
@@ -210,7 +220,7 @@ class CartaoPedidoArtista extends StatelessWidget {
                 _avaliacao(),
               ],
               if (_temRodape) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: compacto ? EspacoTocaEssa.pequeno : 12),
                 _rodape(),
               ],
             ],

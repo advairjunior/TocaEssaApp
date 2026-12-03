@@ -167,6 +167,7 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
                 _removerPendente(pedido.pedidoRepresentativoId),
             child: CartaoGrupoPedidoArtista(
               grupo: pedido,
+              compacto: true,
               foraDoAcervo: _foraDoAcervo(pedido),
               abrirCifra: () => _abrirCifra(pedido),
               escolherCifra: () => _escolherCifra(pedido),

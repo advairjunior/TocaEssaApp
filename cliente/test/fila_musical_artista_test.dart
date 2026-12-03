@@ -64,6 +64,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Pedido pendente'), findsOneWidget);
     expect(find.text('Música na fila'), findsNothing);
+    // Pendentes em cartão compacto: as recusas ficam em Mais opções.
+    expect(find.byTooltip('Mais opções'), findsOneWidget);
 
     await tester.tap(find.text('Histórico'));
     await tester.pumpAndSettle();

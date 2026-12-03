@@ -15,6 +15,15 @@ extension _PartesDoCartao on CartaoPedidoArtista {
     return 'Pedido por ${nomes[0]}, ${nomes[1]} e mais ${nomes.length - 2}';
   }
 
+  /// O artista; no compacto, junto com quem pediu, numa linha só.
+  String? get _linhaDoArtista {
+    final partes = [
+      if (pedido.artista?.isNotEmpty == true) pedido.artista!,
+      if (compacto && _textoDosSolicitantes != null) _textoDosSolicitantes!,
+    ];
+    return partes.isEmpty ? null : partes.join(' · ');
+  }
+
   bool get _temRodape => _temCifra || (!somenteLeitura && _acoes().isNotEmpty);
 
   /// Ação principal e atalhos da cifra numa linha; as alternativas (recusas)
@@ -23,6 +32,7 @@ extension _PartesDoCartao on CartaoPedidoArtista {
     final acoes = somenteLeitura ? <Widget>[] : _acoes();
     final principal = acoes.isEmpty ? null : acoes.first;
     final alternativas = acoes.skip(1).toList();
+    if (compacto && alternativas.isNotEmpty) return _rodapeCompacto(principal);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -46,6 +56,36 @@ extension _PartesDoCartao on CartaoPedidoArtista {
       ],
     );
   }
+
+  /// Tudo numa linha: a ação principal, a cifra e as recusas num menu.
+  Widget _rodapeCompacto(Widget? principal) => Row(
+        children: [
+          if (principal != null) Expanded(child: principal) else const Spacer(),
+          if (_temCifra) ...[
+            const SizedBox(width: EspacoTocaEssa.pequeno),
+            ..._atalhosDaCifra(),
+          ],
+          PopupMenuButton<StatusPedidoMusical>(
+            tooltip: 'Mais opções',
+            icon: const Icon(Icons.more_horiz_rounded),
+            onSelected: alterar,
+            itemBuilder: (_) => [
+              for (final (rotulo, status) in _recusas)
+                PopupMenuItem(value: status, child: Text(rotulo)),
+            ],
+          ),
+        ],
+      );
+
+  /// Como recusar um pendente: rótulo e o status que ele ganha.
+  List<(String, StatusPedidoMusical)> get _recusas => [
+        (
+          pedido.tipo == TipoPedido.alo ? 'Não enviar' : 'Não conhecemos',
+          StatusPedidoMusical.naoConhecemos
+        ),
+        if (pedido.tipo == TipoPedido.musica)
+          ('Ainda não tocamos', StatusPedidoMusical.aindaNaoSabemosTocar),
+      ];
 
   List<Widget> _atalhosDaCifra() => [
         IconButton.filledTonal(
@@ -74,10 +114,14 @@ extension _PartesDoCartao on CartaoPedidoArtista {
                     pedido.tipo == TipoPedido.alo
                         ? 'Alô para ${pedido.destinatarioAlo}'
                         : pedido.musica,
-                    style: Theme.of(context).textTheme.titleLarge),
-                if (pedido.artista?.isNotEmpty == true)
+                    style: compacto
+                        ? Theme.of(context).textTheme.titleMedium
+                        : Theme.of(context).textTheme.titleLarge),
+                if (_linhaDoArtista case final linha?)
                   Text(
-                    pedido.artista!,
+                    linha,
+                    maxLines: compacto ? 1 : null,
+                    overflow: compacto ? TextOverflow.ellipsis : null,
                     style: const TextStyle(
                       color: CoresTocaEssa.textoSecundario,
                     ),
@@ -157,17 +201,10 @@ extension _PartesDoCartao on CartaoPedidoArtista {
               child: Text(
                   pedido.tipo == TipoPedido.alo ? 'Aceitar Alô' : 'Aceitar'),
             ),
-            TextButton(
-              onPressed: () => alterar(StatusPedidoMusical.naoConhecemos),
-              child: Text(pedido.tipo == TipoPedido.alo
-                  ? 'Não enviar'
-                  : 'Não conhecemos'),
-            ),
-            if (pedido.tipo == TipoPedido.musica)
+            for (final (rotulo, status) in _recusas)
               TextButton(
-                onPressed: () =>
-                    alterar(StatusPedidoMusical.aindaNaoSabemosTocar),
-                child: const Text('Ainda não tocamos'),
+                onPressed: () => alterar(status),
+                child: Text(rotulo),
               ),
           ],
         StatusPedidoMusical.aceito => [
