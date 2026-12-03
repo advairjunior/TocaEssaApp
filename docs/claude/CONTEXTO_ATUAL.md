@@ -75,7 +75,12 @@ arquivo.
   na tela Montar setlist (`montar_setlist.dart`): chips dos repertórios,
   marcar músicas ou todas, busca no acervo, rodapé com duração estimada e
   horas contratadas, música avulsa (pode ficar no acervo). Adiciona no fim,
-  sem repetir a mesma música (sem acento nem maiúscula). Editar: arrastar e
+  sem repetir a mesma música (sem acento nem maiúscula). Com horas
+  contratadas, "Completar até 3h" no rodapé (2026-12-03,
+  `dominio/completar_setlist.dart` e `montar_setlist_completar.dart`) só
+  marca o que cabe no ritmo médio: pedidas para este show do acervo, depois
+  os repertórios na ordem; pout-pourri conta cada música; some quando nada
+  cabe. Editar: arrastar e
   remover só as que faltam; Limpar setlist com confirmação. Depois de
   montada a setlist é independente: só correções de título, cantor e tom do
   acervo são repassadas (decisão de 2026-10-13). Rotas privadas

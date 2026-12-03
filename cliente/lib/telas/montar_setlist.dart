@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../dominio/completar_setlist.dart';
 import '../dominio/modelos.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../tema/tema_toca_essa.dart';
@@ -8,6 +9,7 @@ import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
 
 part 'montar_setlist_acervo.dart';
+part 'montar_setlist_completar.dart';
 part 'montar_setlist_pedidas.dart';
 
 /// Monta a setlist do show escolhendo músicas do acervo: navega pelos
@@ -297,6 +299,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
               Text(contrato,
                   style: texto.bodySmall
                       ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+            if (_botaoDeCompletar(musicas) case final completar?) completar,
             const SizedBox(height: EspacoTocaEssa.pequeno),
             FilledButton.icon(
               onPressed: _selecionadas.isEmpty || _salvando ? null : _adicionar,

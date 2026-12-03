@@ -312,6 +312,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  group('completar até as horas contratadas', () {
+    Future<List<Object?>> completarEAdicionar(WidgetTester tester,
+        List<http.Request> requisicoes) async {
+      await tester.tap(find.text('Completar até 9 min'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Adicionar à setlist'));
+      await tester.pumpAndSettle();
+      final corpo = jsonDecode(_post(requisicoes, '/setlist/musicas').body)
+          as Map<String, dynamic>;
+      return corpo['musicaIds'] as List<Object?>;
+    }
+
+    testWidgets('marca as pedidas primeiro e depois os repertórios',
+        (tester) async {
+      final requisicoes = await _abrir(tester,
+          duracao: 9, pedidos: [_pedido('p1', 'Macarena')]);
+
+      expect(await completarEAdicionar(tester, requisicoes),
+          ['m4', 'm1', 'm2']);
+    });
+
+    testWidgets('não repete o que já está na setlist', (tester) async {
+      final requisicoes = await _abrir(tester,
+          duracao: 9, naSetlist: [_item('i1', 'Evidências')]);
+
+      expect(await completarEAdicionar(tester, requisicoes), ['m2', 'm3']);
+    });
+
+    testWidgets('some sem horas contratadas ou com a setlist cheia',
+        (tester) async {
+      await _abrir(tester);
+      expect(find.textContaining('Completar até'), findsNothing);
+    });
+
+    testWidgets('some com a setlist que já fecha o contrato', (tester) async {
+      await _abrir(tester, duracao: 6, naSetlist: [
+        _item('i1', 'Evidências'),
+        _item('i2', 'Tempo Perdido'),
+      ]);
+      expect(find.textContaining('Completar até'), findsNothing);
+    });
+  });
+
   testWidgets('no louvor monta a lista de hinos', (tester) async {
     await _abrir(tester, vocabulario: Vocabulario.louvor);
 

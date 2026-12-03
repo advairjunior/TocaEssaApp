@@ -29,6 +29,15 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Completar a setlist até as horas contratadas',
+    texto: 'No Montar setlist de um show com horas contratadas, "Completar '
+        'até 3h" marca as músicas que faltam: primeiro as pedidas para este '
+        'show, depois os seus repertórios na ordem, no seu ritmo médio. '
+        'Confira e toque em Adicionar.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'O app abre mesmo sem internet',
     texto: 'Depois de abrir o TocaEssa uma vez com internet, ele abre de novo '
