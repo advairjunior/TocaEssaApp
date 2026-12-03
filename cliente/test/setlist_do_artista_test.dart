@@ -708,10 +708,26 @@ void main() {
   });
 
   group('com a banda em vários aparelhos', () {
+    // O tempo real avisa na hora; a conferência de reserva é por minuto.
     Future<void> atualizar(WidgetTester tester) async {
-      await tester.pump(const Duration(seconds: 30));
+      await tester.pump(const Duration(seconds: 60));
       await tester.pumpAndSettle();
     }
+
+    testWidgets('a conferência de reserva espera um minuto', (tester) async {
+      final requisicoes = await _abrir(tester);
+      int setlists() =>
+          requisicoes.where((r) => r.url.path.endsWith('/setlist')).length;
+      final antes = setlists();
+
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pumpAndSettle();
+      expect(setlists(), antes);
+
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pumpAndSettle();
+      expect(setlists(), greaterThan(antes));
+    });
 
     testWidgets('música marcada no outro celular atualiza a setlist',
         (tester) async {

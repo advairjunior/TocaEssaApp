@@ -112,8 +112,9 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
     _carregar();
     _lerASeguir();
     _carregarRepertorios();
+    // Reserva do tempo real (que avisa na hora): confere a cada minuto.
     _atualizacaoAutomatica = Timer.periodic(
-      const Duration(seconds: 30),
+      const Duration(seconds: 60),
       (_) => _carregarSilenciosamente(),
     );
     _tempoReal = AssinaturaTempoReal(

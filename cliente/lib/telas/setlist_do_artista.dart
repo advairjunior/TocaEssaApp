@@ -92,8 +92,9 @@ class _SetlistDoArtistaState extends State<SetlistDoArtista>
       widget.api.enderecoTempoReal(widget.apresentacao.codigo),
       _sequencia.recarregar,
     );
+    // Reserva do tempo real (que avisa na hora): confere a cada minuto.
     _atualizacaoAutomatica = Timer.periodic(
-      const Duration(seconds: 30),
+      const Duration(seconds: 60),
       (_) => _sequencia.recarregar(),
     );
   }
