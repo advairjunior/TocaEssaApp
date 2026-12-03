@@ -19,23 +19,13 @@ public sealed partial class RepositorioTocaEssa
         using var banco = new BancoTocaEssa(_caminhoBanco);
         var gravados = _registrosGravados ?? LerRegistrosGravados(banco);
         var atuais = MontarRegistrosAtuais(banco);
+        var mudados = new List<object>();
         try
         {
             using var transacao = banco.Database.BeginTransaction();
-            foreach (var (tipo, registros) in atuais)
-                foreach (var (chave, json) in gravados[tipo])
-                    if (!registros.ContainsKey(chave))
-                        banco.Remove(JsonSerializer.Deserialize(json, tipo)!);
+            RemoverOsQueSairam(banco, gravados, atuais, mudados);
             banco.SaveChanges();
-
-            foreach (var (tipo, registros) in atuais)
-                foreach (var (chave, (registro, json)) in registros)
-                {
-                    if (!gravados[tipo].TryGetValue(chave, out var jsonGravado))
-                        banco.Add(registro);
-                    else if (jsonGravado != json)
-                        banco.Update(registro);
-                }
+            GravarNovosEAlterados(banco, gravados, atuais, mudados);
             banco.SaveChanges();
             transacao.Commit();
         }
@@ -49,7 +39,41 @@ public sealed partial class RepositorioTocaEssa
             tabela => tabela.Key,
             tabela => tabela.Value.ToDictionary(
                 registro => registro.Key, registro => registro.Value.Json));
-        _notificador?.Publicar(_apresentacoes.Keys);
+        _notificador?.Publicar(CodigosAfetados(mudados));
+    }
+
+    private static void RemoverOsQueSairam(
+        BancoTocaEssa banco,
+        Dictionary<Type, Dictionary<string, string>> gravados,
+        Dictionary<Type, Dictionary<string, (object Registro, string Json)>> atuais,
+        List<object> mudados)
+    {
+        foreach (var (tipo, registros) in atuais)
+            foreach (var (chave, json) in gravados[tipo])
+            {
+                if (registros.ContainsKey(chave)) continue;
+                var removido = JsonSerializer.Deserialize(json, tipo)!;
+                banco.Remove(removido);
+                mudados.Add(removido);
+            }
+    }
+
+    private static void GravarNovosEAlterados(
+        BancoTocaEssa banco,
+        Dictionary<Type, Dictionary<string, string>> gravados,
+        Dictionary<Type, Dictionary<string, (object Registro, string Json)>> atuais,
+        List<object> mudados)
+    {
+        foreach (var (tipo, registros) in atuais)
+            foreach (var (chave, (registro, json)) in registros)
+            {
+                if (!gravados[tipo].TryGetValue(chave, out var jsonGravado))
+                    banco.Add(registro);
+                else if (jsonGravado != json)
+                    banco.Update(registro);
+                else continue;
+                mudados.Add(registro);
+            }
     }
 
     private static readonly IReadOnlyList<(Type Tipo, Func<BancoTocaEssa, IEnumerable<object>> Ler)>
