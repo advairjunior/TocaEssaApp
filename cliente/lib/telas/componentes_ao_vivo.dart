@@ -61,22 +61,29 @@ class _PontoAoVivoState extends State<PontoAoVivo>
   @override
   Widget build(BuildContext context) {
     final lado = widget.tamanho * 2.4;
+    // Ocupa só o ponto: o halo vaza por cima, sem afastar o texto ao lado.
     return SizedBox.square(
-      dimension: lado,
+      dimension: widget.tamanho,
       child: AnimatedBuilder(
         animation: controlador,
         builder: (context, _) {
           final t = Curves.easeOut.transform(controlador.value);
           return Stack(
             alignment: Alignment.center,
+            clipBehavior: Clip.none,
             children: [
               if (controlador.isAnimating)
-                Container(
-                  width: widget.tamanho + (lado - widget.tamanho) * t,
-                  height: widget.tamanho + (lado - widget.tamanho) * t,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: CoresTocaEssa.rosa.withValues(alpha: .45 * (1 - t)),
+                OverflowBox(
+                  maxWidth: lado,
+                  maxHeight: lado,
+                  child: Container(
+                    width: widget.tamanho + (lado - widget.tamanho) * t,
+                    height: widget.tamanho + (lado - widget.tamanho) * t,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color:
+                          CoresTocaEssa.rosa.withValues(alpha: .45 * (1 - t)),
+                    ),
                   ),
                 ),
               Container(

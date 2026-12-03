@@ -46,4 +46,13 @@ void main() {
       expect(tester.hasRunningAnimations, isFalse);
     });
   }
+
+  testWidgets('o ponto ocupa só o próprio tamanho: o halo não afasta o texto',
+      (tester) async {
+    await _mostrar(tester, const PontoAoVivo(tamanho: 7));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(tester.getSize(find.byType(PontoAoVivo)), const Size(7, 7));
+    await tester.pumpAndSettle();
+  });
 }
