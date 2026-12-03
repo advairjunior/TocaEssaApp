@@ -467,6 +467,17 @@ Desenho em `docs/superpowers/specs/2026-11-03-qr-permanente-do-artista-design.md
   service worker pelo CDP (Chromium com `channel: 'chromium'`); a inscrição
   real num serviço de push só se testa no celular.
 
+### Show esquecido aberto (2026-12-03)
+
+- `EncerradorDeShowsEsquecidos` (BackgroundService) confere ao subir e a
+  cada 15 min: show em andamento 3 h depois do que vier por último entre o
+  fim previsto (contrato, ou 4 h sem contrato) e a última atividade
+  (pedido, intervalo) é encerrado (`RepositorioTocaEssa.ShowsEsquecidos.cs`).
+- `EncerradaEm` grava o fim provável (contrato ou último pedido), não a hora
+  em que percebeu; intervalo aberto fecha nesse fim.
+- O pedido grava `CriadoEm` com `UtcNow`, não `Agora()`: testes com relógio
+  fixo empatariam pedidos e a retrospectiva escolhe pelo mais antigo.
+
 ### Lições do iPhone/Safari
 
 O proprietário testa e usa no iPhone. Testes de widget não pegam:

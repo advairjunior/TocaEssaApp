@@ -30,6 +30,14 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Show esquecido aberto encerra sozinho',
+    texto: 'Se o show ficar aberto 3 horas depois das horas contratadas (ou '
+        'de 4 horas, sem contrato) sem nenhum pedido, ele encerra sozinho. '
+        'O fim fica na hora do contrato, para não estragar o seu ritmo médio.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Rolagem no ritmo da música',
     texto: 'Na música em que você ainda não escolheu velocidade, a rolagem '
         'automática mostra "auto" e passa a cifra inteira no tempo que as '

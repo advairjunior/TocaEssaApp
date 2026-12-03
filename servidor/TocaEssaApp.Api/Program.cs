@@ -30,6 +30,11 @@ builder.Services.AddHostedService(servicos => new EnviadorDeAvisos(
     servicos.GetRequiredService<RepositorioTocaEssa>(),
     new HttpClient { Timeout = TimeSpan.FromSeconds(15) },
     servicos.GetRequiredService<ILogger<EnviadorDeAvisos>>()));
+// Show esquecido aberto encerra sozinho, 3 h depois do fim previsto.
+builder.Services.AddHostedService(servicos => new EncerradorDeShowsEsquecidos(
+    servicos.GetRequiredService<RepositorioTocaEssa>(),
+    TimeSpan.FromMinutes(15),
+    servicos.GetRequiredService<ILogger<EncerradorDeShowsEsquecidos>>()));
 builder.Services.AddSingleton(new ArmazenamentoDeImagens(
     builder.Configuration, conexaoPostgres ?? arquivoBanco));
 builder.Services.AddSingleton(new ArmazenamentoDeStories(
