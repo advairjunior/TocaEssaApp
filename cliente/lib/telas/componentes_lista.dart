@@ -18,14 +18,14 @@ class TituloGrupo extends StatelessWidget {
         child: Text(
           texto,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: CoresTocaEssa.roxoClaro,
-                letterSpacing: .4,
+                color: CoresTocaEssa.textoSecundario,
+                letterSpacing: .2,
               ),
         ),
       );
 }
 
-/// Lista agrupada em uma única superfície, com divisórias finas.
+/// Lista agrupada numa superfície de vidro, com divisórias finas.
 class GrupoDeLinhas extends StatelessWidget {
   const GrupoDeLinhas({
     super.key,
@@ -41,9 +41,13 @@ class GrupoDeLinhas extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: CoresTocaEssa.superficie,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF16161A), Color(0xFF111114)],
+          ),
           borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
-          border: Border.all(color: CoresTocaEssa.borda),
+          border: Border.all(color: CoresTocaEssa.bordaVidro),
         ),
         child: Material(
           color: Colors.transparent,
@@ -157,8 +161,8 @@ class AbaDeTexto extends StatelessWidget {
                     const SizedBox(width: EspacoTocaEssa.pequeno - 2),
                     Text(
                       '$quantidade',
-                      style: texto.labelLarge
-                          ?.copyWith(color: CoresTocaEssa.textoSecundario),
+                      style: TipografiaTocaEssa.numeros.copyWith(
+                          fontSize: 13, color: CoresTocaEssa.textoSecundario),
                     ),
                   ],
                 ],
@@ -259,24 +263,29 @@ class _BlocoData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texto = Theme.of(context).textTheme;
     return Container(
       width: 52,
       padding: const EdgeInsets.symmetric(vertical: EspacoTocaEssa.pequeno),
       decoration: BoxDecoration(
-        color: CoresTocaEssa.roxo.withValues(alpha: .14),
+        color: const Color(0x0AFFFFFF),
         borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+        border: Border.all(color: CoresTocaEssa.bordaVidro),
       ),
       child: Column(
         children: [
           Text(
             mesesAbreviados[data.month - 1],
-            style: texto.labelMedium?.copyWith(
+            style: TipografiaTocaEssa.numeros.copyWith(
+              fontSize: 11,
               color: CoresTocaEssa.roxoClaro,
               letterSpacing: 1,
             ),
           ),
-          Text(data.day.toString().padLeft(2, '0'), style: texto.titleLarge),
+          Text(data.day.toString().padLeft(2, '0'),
+              style: TipografiaTocaEssa.numeros.copyWith(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  color: CoresTocaEssa.texto)),
         ],
       ),
     );

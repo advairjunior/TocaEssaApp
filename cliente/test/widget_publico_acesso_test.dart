@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -45,10 +46,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(
-      find.image(const AssetImage('assets/fundos/atmosfera.webp')),
-      findsOneWidget,
-    );
+    // Fundo noturno com grade de pontos, sem foto: o conteúdo aparece.
+    expect(find.byType(FundoNoturno), findsOneWidget);
     expect(find.text('Duo Aurora'), findsWidgets);
     final campoNome = tester.widget<TextField>(
       find.descendant(

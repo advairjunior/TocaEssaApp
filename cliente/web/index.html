@@ -36,22 +36,27 @@
   <!-- Fundo do tema já no carregamento: sem ele, a tela fica branca até o
        Flutter abrir, o que demora com a internet fraca de um show. -->
   <style>
-    html, body { margin: 0; background-color: #0B080F; }
+    html, body { margin: 0; background-color: #09090B; }
     #carregando-toca-essa {
       position: fixed; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 14px; padding: 24px;
-      text-align: center; font-family: system-ui, sans-serif; color: #C8C2D0;
+      text-align: center; font-family: 'Geist', system-ui, sans-serif; color: #A1A1AA;
     }
     #carregando-toca-essa b { font-size: 18px; color: #FFFFFF; font-weight: 600; }
     #carregando-toca-essa .roda {
       width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid #34303E; border-top-color: #B781FF;
+      border: 3px solid #27272A; border-top-color: #B781FF;
       animation: gira 0.9s linear infinite;
     }
     @keyframes gira { to { transform: rotate(360deg); } }
     /* O editor de cifra usa um campo do navegador por baixo do Flutter, e no
        iPhone é ele que põe o cursor: com a mesma fonte, o toque cai na letra
        certa. */
+    @font-face {
+      font-family: 'Geist';
+      src: url('assets/assets/fontes/Geist-Regular.ttf') format('truetype');
+      font-display: swap;
+    }
     @font-face {
       font-family: 'JetBrainsMono';
       src: url('assets/assets/fontes/JetBrainsMono.ttf') format('truetype');

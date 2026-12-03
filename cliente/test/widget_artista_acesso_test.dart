@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 const _contaArtistaJson =
     '{"id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","nome":"Ana","email":"ana@artista.com","criadoEm":"2026-09-03T20:00:00Z"}';
@@ -98,10 +99,8 @@ void main() {
     await tester.tap(acessarPainel);
     await tester.pumpAndSettle();
 
-    expect(
-      find.image(const AssetImage('assets/fundos/bastidores.webp')),
-      findsOneWidget,
-    );
+    // Fundo noturno com grade de pontos, sem foto: o conteúdo aparece.
+    expect(find.byType(FundoNoturno), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.text('Nova apresentação'), findsOneWidget);
     expect(find.byTooltip('Minha conta'), findsOneWidget);

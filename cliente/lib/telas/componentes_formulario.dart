@@ -82,10 +82,11 @@ InputDecoration decoracaoCampoTocaEssa({String? dica, String? ajuda}) {
     helperStyle: const TextStyle(color: CoresTocaEssa.textoSecundario),
     counterText: '',
     filled: true,
-    fillColor: CoresTocaEssa.superficieElevada,
-    border: borda(Colors.transparent),
-    enabledBorder: borda(Colors.transparent),
-    focusedBorder: borda(CoresTocaEssa.roxoClaro, 1.5),
+    // Campo de vidro: quase da cor do fundo, com a borda fina translúcida.
+    fillColor: const Color(0x0AFFFFFF),
+    border: borda(CoresTocaEssa.bordaVidro),
+    enabledBorder: borda(CoresTocaEssa.bordaVidro),
+    focusedBorder: borda(CoresTocaEssa.roxoClaro, 1.2),
   );
 }
 

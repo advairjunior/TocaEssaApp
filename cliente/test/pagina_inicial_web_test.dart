@@ -7,7 +7,7 @@ void main() {
       () {
     final html = File('web/index.html').readAsStringSync();
 
-    expect(html, contains('background-color: #0B080F'));
+    expect(html, contains('background-color: #09090B'));
   });
 
   test('a página conhece a fonte da cifra para o campo do navegador', () {

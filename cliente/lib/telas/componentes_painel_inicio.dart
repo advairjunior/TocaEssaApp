@@ -143,107 +143,91 @@ class _CartaoAoVivo extends StatelessWidget {
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
     final louvor = apresentacao.tipo == TipoApresentacao.louvor;
-    final raio = BorderRadius.circular(24);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: abrir,
-        borderRadius: raio,
-        child: Ink(
-          padding: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
-          decoration: BoxDecoration(
-            borderRadius: raio,
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [CoresTocaEssa.destaqueFundo, CoresTocaEssa.superficie],
-            ),
-            border: Border.all(color: CoresTocaEssa.destaqueBorda),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x33784DFF),
-                blurRadius: 30,
-                offset: Offset(0, 14),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    // Vidro escuro com luz de palco, no lugar do bloco roxo.
+    return CartaoVidro(
+      aoTocar: abrir,
+      raio: 24,
+      preenchimento: const EdgeInsets.fromLTRB(
+          EspacoTocaEssa.grande - 4,
+          EspacoTocaEssa.grande - 4,
+          EspacoTocaEssa.grande - 4,
+          EspacoTocaEssa.medio),
+      atras: const FeixesDeLuz(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  const PontoAoVivo(tamanho: 10),
-                  const SizedBox(width: EspacoTocaEssa.pequeno),
-                  Expanded(
-                    child: Text(
-                      'Ao vivo agora',
-                      overflow: TextOverflow.ellipsis,
-                      style: texto.labelLarge?.copyWith(
-                        color: CoresTocaEssa.rosa,
-                        letterSpacing: .4,
-                      ),
-                    ),
+              const PontoAoVivo(tamanho: 10),
+              const SizedBox(width: EspacoTocaEssa.pequeno),
+              Expanded(
+                child: Text(
+                  'Ao vivo agora',
+                  overflow: TextOverflow.ellipsis,
+                  style: texto.labelLarge?.copyWith(
+                    color: CoresTocaEssa.rosa,
+                    letterSpacing: .2,
                   ),
-                  const SizedBox(width: EspacoTocaEssa.medio),
-                  Expanded(
-                    child: Text(
-                      louvor
-                          ? ''
-                          : apresentacao.pedidosAbertos
-                              ? 'Pedidos abertos'
-                              : 'Pedidos fechados',
-                      textAlign: TextAlign.end,
-                      overflow: TextOverflow.ellipsis,
-                      style: texto.labelMedium
-                          ?.copyWith(color: CoresTocaEssa.textoSecundario),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: EspacoTocaEssa.medio),
-              Text(apresentacao.nome, style: texto.headlineSmall),
-              const SizedBox(height: EspacoTocaEssa.mini),
-              Text(
-                '${apresentacao.local} · ${formatarData(apresentacao.data)}',
-                style: texto.bodyMedium
-                    ?.copyWith(color: CoresTocaEssa.textoSecundario),
-              ),
-              const SizedBox(height: EspacoTocaEssa.grande - 4),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: abrirFila,
-                  icon: Icon(louvor
-                      ? Icons.playlist_play_rounded
-                      : Icons.queue_music_rounded),
-                  label: Text(louvor ? 'Abrir hinos' : 'Abrir fila'),
                 ),
               ),
-              const SizedBox(height: EspacoTocaEssa.pequeno),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton.icon(
-                      onPressed: mostrarCodigo,
-                      icon: const Icon(Icons.qr_code_2_rounded),
-                      label: const Text('Código e link'),
-                    ),
-                  ),
-                  Expanded(
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        foregroundColor: CoresTocaEssa.textoSecundario,
-                      ),
-                      onPressed: salvando ? null : encerrar,
-                      icon: const Icon(Icons.stop_circle_outlined),
-                      label: const Text('Encerrar'),
-                    ),
-                  ),
-                ],
+              const SizedBox(width: EspacoTocaEssa.medio),
+              Expanded(
+                child: Text(
+                  louvor
+                      ? ''
+                      : apresentacao.pedidosAbertos
+                          ? 'Pedidos abertos'
+                          : 'Pedidos fechados',
+                  textAlign: TextAlign.end,
+                  overflow: TextOverflow.ellipsis,
+                  style: texto.labelMedium
+                      ?.copyWith(color: CoresTocaEssa.textoSecundario),
+                ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: EspacoTocaEssa.base),
+          Text(apresentacao.nome, style: texto.headlineMedium),
+          const SizedBox(height: EspacoTocaEssa.mini),
+          Text(
+            '${apresentacao.local} · ${formatarData(apresentacao.data)}',
+            style: texto.bodyMedium
+                ?.copyWith(color: CoresTocaEssa.textoSecundario),
+          ),
+          const SizedBox(height: EspacoTocaEssa.grande - 4),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: abrirFila,
+              icon: Icon(louvor
+                  ? Icons.playlist_play_rounded
+                  : Icons.queue_music_rounded),
+              label: Text(louvor ? 'Abrir hinos' : 'Abrir fila'),
+            ),
+          ),
+          const SizedBox(height: EspacoTocaEssa.pequeno),
+          Row(
+            children: [
+              Expanded(
+                child: TextButton.icon(
+                  onPressed: mostrarCodigo,
+                  icon: const Icon(Icons.qr_code_2_rounded),
+                  label: const Text('Código e link'),
+                ),
+              ),
+              Expanded(
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    foregroundColor: CoresTocaEssa.textoSecundario,
+                  ),
+                  onPressed: salvando ? null : encerrar,
+                  icon: const Icon(Icons.stop_circle_outlined),
+                  label: const Text('Encerrar'),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

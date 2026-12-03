@@ -2,18 +2,16 @@ part of 'area_do_publico.dart';
 
 extension _ConstrucaoAreaDoPublico on _AreaDoPublicoState {
   Widget _construirArea(BuildContext context) {
-    final intensidadeDoFundo = _abaSelecionada == 1 ||
-            (_tipoApresentacao == TipoApresentacao.resenhaEntreAmigos &&
-                _abaSelecionada == 2)
-        ? IntensidadeFundoTocaEssa.cabecalho
-        : IntensidadeFundoTocaEssa.suave;
     final noPerfil = _abaSelecionada == _indicePerfil;
     // Na resenha sem perfil não há abas para onde voltar: a seta sai da tela.
     final podeVoltarAsAbas = noPerfil &&
         !(_tipoApresentacao == TipoApresentacao.resenhaEntreAmigos &&
             _perfilPublico == null);
     return Scaffold(
+      // O brilho do fundo sobe por trás do topo: sem faixa preta separada.
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+          backgroundColor: Colors.transparent,
           leading: podeVoltarAsAbas
               ? IconButton(
                   tooltip: 'Voltar às abas',
@@ -101,9 +99,7 @@ extension _ConstrucaoAreaDoPublico on _AreaDoPublicoState {
                 ],
               ),
             ),
-      body: FundoTocaEssa(
-        variante: VarianteFundoTocaEssa.atmosfera,
-        intensidade: intensidadeDoFundo,
+      body: FundoNoturno(
         child: ConteudoMobile(
           filho: FutureBuilder<Apresentacao?>(
             future: _consulta,

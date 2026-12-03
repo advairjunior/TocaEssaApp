@@ -83,6 +83,29 @@ flutter:
           weight: 500
         - asset: assets/fontes/Poppins-SemiBold.ttf
           weight: 600
+    # Texto do app (OFL, github.com/vercel/geist-font).
+    - family: Geist
+      fonts:
+        - asset: assets/fontes/Geist-Regular.ttf
+          weight: 400
+        - asset: assets/fontes/Geist-Medium.ttf
+          weight: 500
+        - asset: assets/fontes/Geist-SemiBold.ttf
+          weight: 600
+        - asset: assets/fontes/Geist-Bold.ttf
+          weight: 700
+    # Números: relógio, tempo da música, código do show, estatísticas.
+    - family: GeistMono
+      fonts:
+        - asset: assets/fontes/GeistMono-Regular.ttf
+          weight: 400
+        - asset: assets/fontes/GeistMono-Medium.ttf
+          weight: 500
+    # Destaque em serifa itálica, só em palavras de efeito (OFL).
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fontes/InstrumentSerif-Italic.ttf
+          style: italic
     # Largura fixa: mantém os acordes alinhados no leitor de cifras.
     - family: JetBrainsMono
       fonts:

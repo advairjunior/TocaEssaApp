@@ -81,8 +81,9 @@ class _AvisoDeNovidadesState extends State<AvisoDeNovidades> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Material(
-                color: CoresTocaEssa.roxo.withValues(alpha: .25),
-                borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+                color: const Color(0x0DFFFFFF),
+                shape: const StadiumBorder(
+                    side: BorderSide(color: CoresTocaEssa.bordaVidro)),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
                   onTap: () => abrirNovidades(context, novidades: lista),

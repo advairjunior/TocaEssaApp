@@ -2,7 +2,10 @@ part of 'painel_do_artista.dart';
 
 extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
   Widget _construirInicio(BuildContext context) => Scaffold(
+        // O brilho do fundo sobe por trás do topo: sem faixa preta separada.
+        extendBodyBehindAppBar: true,
         appBar: AppBar(
+          backgroundColor: Colors.transparent,
           // A seta levava à tela de entrada do app e confundia quem já está
           // no painel; ela agora fica no menu da conta.
           automaticallyImplyLeading: false,
@@ -32,9 +35,7 @@ extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
                 icon: const Icon(Icons.add_rounded),
                 label: const Text('Nova apresentação'),
               ),
-        body: FundoTocaEssa(
-          variante: VarianteFundoTocaEssa.bastidores,
-          intensidade: IntensidadeFundoTocaEssa.cabecalho,
+        body: FundoNoturno(
           child: ConteudoMobile(
             filho: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -10,6 +10,7 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/fundo_toca_essa.dart';
 import 'package:toca_essa_app/telas/gerenciar_repertorios.dart';
@@ -248,6 +249,9 @@ void main() {
 
     expect(find.text('Ao vivo agora'), findsOneWidget);
     expect(find.byType(PontoAoVivo), findsOneWidget);
+    // Cartão de vidro com luz de palco, em vez do bloco roxo.
+    expect(find.byType(CartaoVidro), findsWidgets);
+    expect(find.byType(FeixesDeLuz), findsOneWidget);
     expect(find.text('Show de hoje'), findsOneWidget);
     await tester.tap(find.text('Abrir fila'));
     await tester.pumpAndSettle();

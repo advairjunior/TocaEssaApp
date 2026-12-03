@@ -52,6 +52,8 @@ void main() {
 
     expect(_valor(tester), closeTo(.5, .01));
     expect(find.text('1:30'), findsOneWidget);
+    expect(
+        tester.widget<Text>(find.text('1:30')).style?.fontFamily, 'GeistMono');
   });
 
   testWidgets('música que passa do tempo não parece acabada', (tester) async {

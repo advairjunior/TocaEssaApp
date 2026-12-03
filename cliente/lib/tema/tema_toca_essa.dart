@@ -5,16 +5,21 @@ import 'package:flutter/material.dart';
 const _deslizarParaOLado = SharedAxisPageTransitionsBuilder(
     transitionType: SharedAxisTransitionType.horizontal);
 
+/// Pretos neutros, como nas referências (21st, Spell, libraries.dev): o roxo
+/// aparece pouco e por isso chama atenção onde importa.
 abstract final class CoresTocaEssa {
-  static const fundo = Color(0xFF0B080F);
-  static const superficie = Color(0xFF1A1820);
-  static const superficieElevada = Color(0xFF211E2A);
-  static const borda = Color(0xFF34303E);
+  static const fundo = Color(0xFF09090B);
+  static const superficie = Color(0xFF131316);
+  static const superficieElevada = Color(0xFF1B1B1F);
+  static const borda = Color(0xFF27272A);
+
+  /// Borda fina de vidro: branco translúcido sobre qualquer fundo.
+  static const bordaVidro = Color(0x17FFFFFF);
   static const roxo = Color(0xFF784DFF);
   static const roxoClaro = Color(0xFFB781FF);
   static const rosa = Color(0xFFFF4D9D);
   static const texto = Color(0xFFFFFFFF);
-  static const textoSecundario = Color(0xFFC8C2D0);
+  static const textoSecundario = Color(0xFFA1A1AA);
 
   // Cores de estado e de destaque usadas em várias telas.
   static const sucesso = Color(0xFF4ADE80);
@@ -41,6 +46,26 @@ abstract final class RaioTocaEssa {
   static const double pilula = 999;
 }
 
+/// Geist no texto, Geist Mono nos números e Instrument Serif em itálico só
+/// em palavras de efeito. Todas OFL e dentro do app (abre sem internet).
+abstract final class TipografiaTocaEssa {
+  static const familia = 'Geist';
+
+  /// Algarismos de mesma largura: o relógio e os contadores não sacodem.
+  static const numeros = TextStyle(
+    fontFamily: 'GeistMono',
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  /// A serifa tem olho menor: no meio de um título, use uns 15% maior.
+  static const serifa = TextStyle(
+    fontFamily: 'InstrumentSerif',
+    fontStyle: FontStyle.italic,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+}
+
 abstract final class TemaTocaEssa {
   static ThemeData get escuro {
     const esquema = ColorScheme.dark(
@@ -60,20 +85,33 @@ abstract final class TemaTocaEssa {
     );
 
     const textoBase = TextTheme(
-      headlineMedium:
-          TextStyle(fontSize: 30, fontWeight: FontWeight.w600, height: 1.2),
-      headlineSmall:
-          TextStyle(fontSize: 24, fontWeight: FontWeight.w600, height: 1.25),
-      titleLarge:
-          TextStyle(fontSize: 20, fontWeight: FontWeight.w600, height: 1.3),
-      titleMedium:
-          TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.4),
+      // Títulos com letras apertadas, como os das referências.
+      headlineMedium: TextStyle(
+          fontSize: 30,
+          fontWeight: FontWeight.w600,
+          height: 1.15,
+          letterSpacing: -1),
+      headlineSmall: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          height: 1.2,
+          letterSpacing: -.7),
+      titleLarge: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          height: 1.3,
+          letterSpacing: -.4),
+      titleMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          height: 1.4,
+          letterSpacing: -.16),
       bodyLarge:
           TextStyle(fontSize: 16, fontWeight: FontWeight.w400, height: 1.5),
       bodyMedium:
           TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.5),
       labelLarge:
-          TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.3),
+          TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.3),
       labelMedium:
           TextStyle(fontSize: 12, fontWeight: FontWeight.w500, height: 1.3),
     );
@@ -81,8 +119,9 @@ abstract final class TemaTocaEssa {
     return ThemeData(
       brightness: Brightness.dark,
       colorScheme: esquema,
-      fontFamily: 'Poppins',
+      fontFamily: TipografiaTocaEssa.familia,
       textTheme: textoBase.apply(
+        fontFamily: TipografiaTocaEssa.familia,
         bodyColor: CoresTocaEssa.texto,
         displayColor: CoresTocaEssa.texto,
       ),
@@ -105,7 +144,7 @@ abstract final class TemaTocaEssa {
         centerTitle: false,
         elevation: 0,
         titleTextStyle: TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: TipografiaTocaEssa.familia,
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: CoresTocaEssa.texto,
@@ -118,19 +157,19 @@ abstract final class TemaTocaEssa {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: CoresTocaEssa.borda),
+          side: const BorderSide(color: CoresTocaEssa.bordaVidro),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: CoresTocaEssa.superficie,
+        fillColor: const Color(0xFF111114),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
         labelStyle: const TextStyle(color: CoresTocaEssa.textoSecundario),
-        hintStyle: const TextStyle(color: Color(0xFF827B8D)),
+        hintStyle: const TextStyle(color: Color(0xFF71717A)),
         border: _borda(CoresTocaEssa.borda),
         enabledBorder: _borda(CoresTocaEssa.borda),
-        focusedBorder: _borda(CoresTocaEssa.roxoClaro, largura: 1.5),
+        focusedBorder: _borda(CoresTocaEssa.roxoClaro, largura: 1.2),
         errorBorder: _borda(CoresTocaEssa.rosa),
         focusedErrorBorder: _borda(CoresTocaEssa.rosa, largura: 1.5),
       ),
@@ -142,9 +181,9 @@ abstract final class TemaTocaEssa {
           disabledBackgroundColor: CoresTocaEssa.borda,
           disabledForegroundColor: const Color(0xFF8F8998),
           textStyle: const TextStyle(
-              fontFamily: 'Poppins', fontWeight: FontWeight.w600),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              fontFamily: TipografiaTocaEssa.familia,
+              fontWeight: FontWeight.w600),
+          shape: const StadiumBorder(),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -153,10 +192,25 @@ abstract final class TemaTocaEssa {
           foregroundColor: CoresTocaEssa.roxoClaro,
           side: const BorderSide(color: CoresTocaEssa.roxo),
           textStyle: const TextStyle(
-              fontFamily: 'Poppins', fontWeight: FontWeight.w600),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              fontFamily: TipografiaTocaEssa.familia,
+              fontWeight: FontWeight.w600),
+          shape: const StadiumBorder(),
         ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        shape: StadiumBorder(),
+        elevation: 0,
+        highlightElevation: 0,
+      ),
+      chipTheme: const ChipThemeData(
+        shape: StadiumBorder(),
+        backgroundColor: Colors.transparent,
+        selectedColor: Color(0x2E784DFF),
+        side: BorderSide(color: CoresTocaEssa.bordaVidro),
+        labelStyle: TextStyle(
+            fontFamily: TipografiaTocaEssa.familia,
+            fontWeight: FontWeight.w500,
+            color: CoresTocaEssa.texto),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: CoresTocaEssa.roxoClaro),
@@ -165,8 +219,8 @@ abstract final class TemaTocaEssa {
           const DividerThemeData(color: CoresTocaEssa.borda, thickness: 1),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: CoresTocaEssa.superficieElevada,
-        contentTextStyle:
-            const TextStyle(fontFamily: 'Poppins', color: CoresTocaEssa.texto),
+        contentTextStyle: const TextStyle(
+            fontFamily: TipografiaTocaEssa.familia, color: CoresTocaEssa.texto),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
       ),
@@ -185,14 +239,15 @@ abstract final class TemaTocaEssa {
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: 72,
-        backgroundColor: CoresTocaEssa.superficie,
+        backgroundColor: const Color(0xFF0E0E11),
         surfaceTintColor: Colors.transparent,
-        indicatorColor: CoresTocaEssa.roxoClaro,
+        // Indicador discreto: o roxo marca a aba sem gritar.
+        indicatorColor: const Color(0x38784DFF),
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith((estados) => TextStyle(
-              fontFamily: 'Poppins',
+              fontFamily: TipografiaTocaEssa.familia,
               fontSize: 11,
               fontWeight: estados.contains(WidgetState.selected)
                   ? FontWeight.w600
@@ -202,7 +257,7 @@ abstract final class TemaTocaEssa {
         iconTheme: WidgetStateProperty.resolveWith((estados) => IconThemeData(
               size: 22,
               color: estados.contains(WidgetState.selected)
-                  ? CoresTocaEssa.fundo
+                  ? CoresTocaEssa.roxoClaro
                   : CoresTocaEssa.textoSecundario,
             )),
       ),

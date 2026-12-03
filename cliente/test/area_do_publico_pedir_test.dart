@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 
 import 'apoio/avisos_falsos.dart';
@@ -96,6 +97,11 @@ void main() {
     double topo(Finder alvo) => tester.getTopLeft(alvo).dy;
     expect(find.text('Tempo Perdido'), findsOneWidget);
     expect(find.byType(EqualizadorAoVivo), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.text('Tempo Perdido'), matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    expect(find.byType(FeixesDeLuz), findsOneWidget);
     expect(topo(find.text('Tempo Perdido')),
         lessThan(topo(find.text('O que você quer ouvir?'))));
 
@@ -129,6 +135,13 @@ void main() {
     await _abrirArea(tester);
 
     expect(find.text('O que você quer ouvir?'), findsOneWidget);
+    // A palavra do desejo em serifa itálica, como nas referências.
+    final pergunta = tester.widget<Text>(find.text('O que você quer ouvir?'));
+    final destaque = (pergunta.textSpan! as TextSpan)
+        .children!
+        .whereType<TextSpan>()
+        .firstWhere((parte) => parte.text == 'ouvir');
+    expect(destaque.style?.fontFamily, 'InstrumentSerif');
     expect(find.byType(Card), findsNothing);
     expect(campo('Música'), findsOneWidget);
     expect(campo('Cantor ou banda'), findsOneWidget);

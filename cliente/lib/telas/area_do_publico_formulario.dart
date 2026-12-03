@@ -12,9 +12,18 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          ehAlo ? 'Mande um alô' : 'O que você quer ouvir?',
-          style: texto.headlineSmall,
+        // A palavra do desejo em serifa itálica, como nas referências.
+        Text.rich(
+          TextSpan(children: [
+            TextSpan(text: ehAlo ? 'Mande um ' : 'O que você quer '),
+            TextSpan(
+              text: ehAlo ? 'alô' : 'ouvir',
+              style: TipografiaTocaEssa.serifa.copyWith(
+                  fontSize: (texto.headlineMedium?.fontSize ?? 30) * 1.15),
+            ),
+            if (!ehAlo) const TextSpan(text: '?'),
+          ]),
+          style: texto.headlineMedium,
         ),
         const SizedBox(height: EspacoTocaEssa.mini),
         Text(
@@ -37,8 +46,8 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
                 showCheckmark: false,
                 side: BorderSide(
                   color: _tipoPedido == tipo
-                      ? Colors.transparent
-                      : CoresTocaEssa.borda,
+                      ? CoresTocaEssa.roxo.withValues(alpha: .6)
+                      : CoresTocaEssa.bordaVidro,
                 ),
                 avatar: Icon(icone, size: 18),
                 label: Text(rotulo),

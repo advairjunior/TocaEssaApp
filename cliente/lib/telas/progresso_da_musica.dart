@@ -61,16 +61,16 @@ class _ProgressoDaMusicaState extends State<ProgressoDaMusica> {
               value: fracao.clamp(0.0, ProgressoDaMusica.limite),
               minHeight: 3,
               color: CoresTocaEssa.rosa,
-              backgroundColor: CoresTocaEssa.borda,
+              backgroundColor: CoresTocaEssa.bordaVidro,
             ),
           ),
         ),
         const SizedBox(width: EspacoTocaEssa.pequeno),
         Text(
           '${positivo.inMinutes}:${segundos.toString().padLeft(2, '0')}',
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+          style: TipografiaTocaEssa.numeros.copyWith(
+            fontSize: 12,
             color: CoresTocaEssa.textoSecundario,
-            fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
       ],

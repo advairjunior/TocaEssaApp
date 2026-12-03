@@ -99,44 +99,36 @@ class _FaixaTocandoAgora extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    return Material(
-      color: CoresTocaEssa.destaqueFundo,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
-        side: const BorderSide(color: CoresTocaEssa.destaqueBorda),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: abrirFila,
-        child: Padding(
-          padding: const EdgeInsets.all(EspacoTocaEssa.base),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return CartaoVidro(
+      aoTocar: abrirFila,
+      atras: const FeixesDeLuz(cor: CoresTocaEssa.rosa),
+      preenchimento: const EdgeInsets.fromLTRB(EspacoTocaEssa.base + 2,
+          EspacoTocaEssa.base, EspacoTocaEssa.base, EspacoTocaEssa.base + 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
-                  const EqualizadorAoVivo(altura: 14),
-                  const SizedBox(width: EspacoTocaEssa.pequeno),
-                  Text('Tocando agora',
-                      style: texto.labelMedium
-                          ?.copyWith(color: CoresTocaEssa.rosa)),
-                  const Spacer(),
-                  const Icon(Icons.chevron_right_rounded,
-                      size: 20, color: CoresTocaEssa.textoSecundario),
-                ],
-              ),
-              const SizedBox(height: EspacoTocaEssa.mini),
-              Text(pedido.musica,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: texto.titleMedium),
-              if (pedido.tocandoDesde case final desde?) ...[
-                const SizedBox(height: EspacoTocaEssa.pequeno),
-                ProgressoDaMusica(desde: desde),
-              ],
+              const EqualizadorAoVivo(altura: 14),
+              const SizedBox(width: EspacoTocaEssa.pequeno),
+              Text('Tocando agora',
+                  style:
+                      texto.labelMedium?.copyWith(color: CoresTocaEssa.rosa)),
+              const Spacer(),
+              const Icon(Icons.chevron_right_rounded,
+                  size: 20, color: CoresTocaEssa.textoSecundario),
             ],
           ),
-        ),
+          const SizedBox(height: EspacoTocaEssa.pequeno),
+          Text(pedido.musica,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: texto.titleLarge),
+          if (pedido.tocandoDesde case final desde?) ...[
+            const SizedBox(height: EspacoTocaEssa.pequeno),
+            ProgressoDaMusica(desde: desde),
+          ],
+        ],
       ),
     );
   }

@@ -14,6 +14,7 @@ import '../infraestrutura/link_publico.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
 import 'componentes_ao_vivo.dart';
+import 'componentes_vidro.dart';
 import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
