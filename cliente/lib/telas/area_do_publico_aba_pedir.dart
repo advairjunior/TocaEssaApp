@@ -7,14 +7,24 @@ extension _ConstrucaoAbaPedir on _AreaDoPublicoState {
   ) =>
       [
         const SizedBox(height: 16),
-        // Stories do evento desde antes do show; o servidor fecha 24 h após
-        // o fim.
-        StoriesDoShow(
-          api: _api,
-          codigo: apresentacao.codigo,
-          nome: _perfilPublico?.nome ?? _nome.text,
+        // O que está no palco agora, antes do pedido: toca e vai para a fila.
+        FutureBuilder<List<PedidoMusical>>(
+          future: _fila,
+          builder: (context, fila) {
+            final tocando = fila.data?.where(
+                (item) => item.status == StatusPedidoMusical.tocandoAgora);
+            if (tocando == null || tocando.isEmpty) {
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: const EdgeInsets.only(bottom: EspacoTocaEssa.grande),
+              child: _FaixaTocandoAgora(
+                pedido: tocando.first,
+                abrirFila: () => _mudarEstado(() => _abaSelecionada = 1),
+              ),
+            );
+          },
         ),
-        const SizedBox(height: EspacoTocaEssa.grande),
         if (apresentacao.pedidosAbertos &&
             (apresentacao.tipo == TipoApresentacao.publica ||
                 _perfilPublico != null))
@@ -68,7 +78,68 @@ extension _ConstrucaoAbaPedir on _AreaDoPublicoState {
               ),
             ),
         ],
+        // Stories do evento desde antes do show; o servidor fecha 24 h após
+        // o fim. No fim: o pedido é o principal.
+        const SizedBox(height: EspacoTocaEssa.enorme),
+        StoriesDoShow(
+          api: _api,
+          codigo: apresentacao.codigo,
+          nome: _perfilPublico?.nome ?? _nome.text,
+        ),
       ];
+}
+
+/// Faixa compacta da música no palco, no topo da aba Pedir.
+class _FaixaTocandoAgora extends StatelessWidget {
+  const _FaixaTocandoAgora({required this.pedido, required this.abrirFila});
+
+  final PedidoMusical pedido;
+  final VoidCallback abrirFila;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = Theme.of(context).textTheme;
+    return Material(
+      color: CoresTocaEssa.destaqueFundo,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
+        side: const BorderSide(color: CoresTocaEssa.destaqueBorda),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: abrirFila,
+        child: Padding(
+          padding: const EdgeInsets.all(EspacoTocaEssa.base),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const EqualizadorAoVivo(altura: 14),
+                  const SizedBox(width: EspacoTocaEssa.pequeno),
+                  Text('Tocando agora',
+                      style: texto.labelMedium
+                          ?.copyWith(color: CoresTocaEssa.rosa)),
+                  const Spacer(),
+                  const Icon(Icons.chevron_right_rounded,
+                      size: 20, color: CoresTocaEssa.textoSecundario),
+                ],
+              ),
+              const SizedBox(height: EspacoTocaEssa.mini),
+              Text(pedido.musica,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: texto.titleMedium),
+              if (pedido.tocandoDesde case final desde?) ...[
+                const SizedBox(height: EspacoTocaEssa.pequeno),
+                ProgressoDaMusica(desde: desde),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ContadorPedidos extends StatelessWidget {

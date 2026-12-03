@@ -5,6 +5,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 
 import 'apoio/avisos_falsos.dart';
@@ -18,7 +19,9 @@ Finder campo(String rotulo) => find.descendant(
     );
 
 Future<List<http.Request>> _abrirArea(WidgetTester tester,
-    {String status = 'EmAndamento', AvisosFalsos? avisos}) async {
+    {String status = 'EmAndamento',
+    AvisosFalsos? avisos,
+    String fila = '[]'}) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
     requisicoes.add(requisicao);
@@ -29,7 +32,8 @@ Future<List<http.Request>> _abrirArea(WidgetTester tester,
       return http.Response('', 204);
     }
     if (requisicao.url.path.endsWith('/fila')) {
-      return http.Response('[]', 200);
+      return http.Response(fila, 200,
+          headers: {'content-type': 'application/json; charset=utf-8'});
     }
     if (requisicao.method == 'POST' &&
         requisicao.url.path.endsWith('/pedidos')) {
@@ -79,6 +83,32 @@ void main() {
       await _abrirArea(tester, status: status);
       expect(find.text('Enviar'), findsOneWidget, reason: status);
     }
+  });
+
+  testWidgets('o que está tocando aparece antes do pedido e leva à fila',
+      (tester) async {
+    await _abrirArea(tester,
+        fila: '[{"id":"30000000-0000-0000-0000-000000000001",'
+            '"apresentacaoId":"22222222-2222-2222-2222-222222222222",'
+            '"musica":"Tempo Perdido","status":"TocandoAgora",'
+            '"criadoEm":"2026-09-03T20:00:00Z"}]');
+
+    double topo(Finder alvo) => tester.getTopLeft(alvo).dy;
+    expect(find.text('Tempo Perdido'), findsOneWidget);
+    expect(find.byType(EqualizadorAoVivo), findsOneWidget);
+    expect(topo(find.text('Tempo Perdido')),
+        lessThan(topo(find.text('O que você quer ouvir?'))));
+
+    await tester.tap(find.text('Tempo Perdido'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pedido pelo público'), findsOneWidget);
+  });
+
+  testWidgets('o pedido vem antes dos stories', (tester) async {
+    await _abrirArea(tester);
+
+    expect(tester.getTopLeft(find.text('O que você quer ouvir?')).dy,
+        lessThan(tester.getTopLeft(find.text('Enviar')).dy));
   });
 
   testWidgets('show agendado convida a pedir antes, com a data',

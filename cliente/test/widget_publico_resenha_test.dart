@@ -177,6 +177,8 @@ void main() {
     await tester.ensureVisible(campoMusica);
     await tester.tap(campoMusica);
     await tester.enterText(campoMusica, 'Minha música favorita');
+    // A rolagem até o cursor termina antes de medir.
+    await tester.pumpAndSettle();
     final editavel = find.descendant(
       of: campoMusica,
       matching: find.byType(EditableText),
