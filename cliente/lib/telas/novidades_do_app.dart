@@ -75,18 +75,44 @@ class _AvisoDeNovidadesState extends State<AvisoDeNovidades> {
                   .where((n) => vistasAte == null || n.data.isAfter(vistasAte))
                   .length;
           if (novas == 0) return const SizedBox.shrink();
+          // Pílula de uma linha: não disputa com o show ao vivo logo abaixo.
           return Padding(
             padding: const EdgeInsets.only(bottom: EspacoTocaEssa.base),
-            child: Material(
-              color: CoresTocaEssa.roxo.withValues(alpha: .25),
-              borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
-              child: ListTile(
-                onTap: () => abrirNovidades(context, novidades: lista),
-                leading: const Icon(Icons.auto_awesome_rounded,
-                    color: CoresTocaEssa.rosa),
-                title: Text(
-                    'Novidades no app · $novas ${novas == 1 ? 'nova' : 'novas'}'),
-                trailing: const Icon(Icons.chevron_right_rounded),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Material(
+                color: CoresTocaEssa.roxo.withValues(alpha: .25),
+                borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+                  onTap: () => abrirNovidades(context, novidades: lista),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: EspacoTocaEssa.base),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.auto_awesome_rounded,
+                              size: 18, color: CoresTocaEssa.rosa),
+                          const SizedBox(width: EspacoTocaEssa.pequeno),
+                          Flexible(
+                            child: Text(
+                              'Novidades no app · $novas '
+                              '${novas == 1 ? 'nova' : 'novas'}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ),
+                          const SizedBox(width: EspacoTocaEssa.mini),
+                          const Icon(Icons.chevron_right_rounded, size: 18),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           );

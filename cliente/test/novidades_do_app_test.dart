@@ -63,6 +63,19 @@ void main() {
     expect(find.textContaining('2 novas'), findsOneWidget);
   });
 
+  testWidgets('aviso é uma pílula de uma linha só, mesmo com muitas novas',
+      (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 3;
+    tester.view.physicalSize = const Size(360, 740) * 3;
+    await _abrir(tester);
+
+    // Duas linhas (como o ListTile fazia) disputavam com o show ao vivo.
+    expect(tester.getSize(find.textContaining('Novidades no app')).height,
+        lessThan(30));
+    expect(tester.getSize(find.byType(AvisoDeNovidades)).height, lessThan(64));
+  });
+
   testWidgets('quem já viu tudo não vê o aviso', (tester) async {
     await _abrir(tester, guardado: {'novidades_vistas_ate': '2026-10-29'});
 
