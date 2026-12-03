@@ -19,9 +19,9 @@ jobs:
         run: |
           # Segredo colado com espaço ou quebra de linha no fim quebra o endereço.
           NEON_URL=$(printf %s "$NEON_URL" | tr -d '\r\n\t ')
-          docker run --rm postgres:17 pg_dump "$NEON_URL" -Fc --no-owner > banco.dump
+          docker run --rm postgres:18 pg_dump "$NEON_URL" -Fc --no-owner > banco.dump
           # Confere se a cópia abre: arquivo quebrado deixa o workflow vermelho.
-          docker run --rm -v "$PWD:/b" postgres:17 pg_restore --list /b/banco.dump > /dev/null
+          docker run --rm -v "$PWD:/b" postgres:18 pg_restore --list /b/banco.dump > /dev/null
           ls -lh banco.dump
 
       - name: Guarda no R2
