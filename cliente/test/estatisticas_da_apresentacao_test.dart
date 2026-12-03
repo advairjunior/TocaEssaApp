@@ -10,6 +10,7 @@ Future<void> _abrir(
   WidgetTester tester, {
   TipoApresentacao tipo = TipoApresentacao.publica,
   bool incorporada = false,
+  String? estatisticas,
 }) async {
   final cliente = MockClient((requisicao) async {
     if (requisicao.url.path.endsWith('/participantes')) {
@@ -19,7 +20,8 @@ Future<void> _abrir(
       );
     }
     return http.Response(
-      '{"totalPedidos":8,"aguardando":2,"aceitos":5,"tocados":4,"recusados":1,"avaliados":3,"mediaAvaliacoes":4.7,"musicasMaisPedidas":[{"musica":"Evidências","quantidade":3},{"musica":"Sozinho","quantidade":1}]}',
+      estatisticas ??
+          '{"totalPedidos":8,"aguardando":2,"aceitos":5,"tocados":4,"recusados":1,"avaliados":3,"mediaAvaliacoes":4.7,"musicasMaisPedidas":[{"musica":"Evidências","quantidade":3},{"musica":"Sozinho","quantidade":1}]}',
       200,
     );
   });
@@ -57,12 +59,7 @@ void main() {
     // A nota também aparece no cartão da retrospectiva.
     expect(find.text('4.7'), findsWidgets);
     expect(find.text('3 avaliações recebidas'), findsOneWidget);
-    for (final rotulo in [
-      'pedidos',
-      'tocados',
-      'aguardando',
-      'não atendidos'
-    ]) {
+    for (final rotulo in ['pedidos', 'tocados', 'aguardando', 'recusados']) {
       expect(find.text(rotulo), findsOneWidget);
     }
     expect(find.text('Músicas mais pedidas'), findsOneWidget);
@@ -91,9 +88,19 @@ void main() {
     await _abrir(tester, tipo: TipoApresentacao.resenhaEntreAmigos);
 
     double topo(Finder alvo) => tester.getTopLeft(alvo).dy;
-    expect(topo(find.text('não atendidos')),
+    expect(topo(find.text('recusados')),
         lessThan(topo(find.text('Retrospectiva da resenha'))));
     expect(find.text('Retrospectiva'), findsOneWidget);
+  });
+
+  testWidgets('sem avaliações não mostra traço no lugar da nota',
+      (tester) async {
+    await _abrir(tester,
+        estatisticas:
+            '{"totalPedidos":2,"aguardando":2,"aceitos":0,"tocados":0,"recusados":0,"avaliados":0,"mediaAvaliacoes":null,"musicasMaisPedidas":[]}');
+
+    expect(find.text('—'), findsNothing);
+    expect(find.text('Ainda sem avaliações'), findsOneWidget);
   });
 
   testWidgets('estatísticas cabem em celular de 360px', (tester) async {

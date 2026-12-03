@@ -174,11 +174,15 @@ class _EstatisticasDaApresentacaoTelaState
                   const Icon(Icons.star_rounded,
                       color: CoresTocaEssa.ouro, size: 36),
                   const SizedBox(width: EspacoTocaEssa.medio),
-                  Text(
-                    dados.mediaAvaliacoes?.toStringAsFixed(1) ?? '—',
-                    style: texto.headlineMedium,
-                  ),
-                  const SizedBox(width: EspacoTocaEssa.medio),
+                  // Sem nota ainda: nada no lugar do número (um traço
+                  // solto parecia erro).
+                  if (dados.mediaAvaliacoes case final media?) ...[
+                    Text(
+                      media.toStringAsFixed(1),
+                      style: texto.headlineMedium,
+                    ),
+                    const SizedBox(width: EspacoTocaEssa.medio),
+                  ],
                   Expanded(
                     child: Text(
                       dados.avaliados == 0
@@ -219,7 +223,7 @@ class _EstatisticasDaApresentacaoTelaState
                           valor: dados.aguardando, rotulo: 'aguardando'),
                       const VerticalDivider(width: 1),
                       _NumeroDaFaixa(
-                          valor: dados.recusados, rotulo: 'não atendidos'),
+                          valor: dados.recusados, rotulo: 'recusados'),
                     ],
                   ),
                 ),
