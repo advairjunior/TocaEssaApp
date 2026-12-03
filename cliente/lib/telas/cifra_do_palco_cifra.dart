@@ -221,6 +221,7 @@ class _ControleDaRolagem extends StatelessWidget {
   const _ControleDaRolagem({
     required this.rolando,
     required this.velocidade,
+    this.noRitmo = false,
     required this.iniciar,
     required this.pausar,
     required this.mudarVelocidade,
@@ -229,6 +230,8 @@ class _ControleDaRolagem extends StatelessWidget {
   final bool rolando;
   // Posição em [_velocidades].
   final int velocidade;
+  // Rolando no ritmo da música, sem velocidade escolhida.
+  final bool noRitmo;
   final VoidCallback iniciar;
   final VoidCallback pausar;
   final ValueChanged<int> mudarVelocidade;
@@ -254,14 +257,17 @@ class _ControleDaRolagem extends StatelessWidget {
           IconButton(
             tooltip: 'Mais devagar',
             visualDensity: VisualDensity.compact,
-            onPressed: velocidade > 0 ? () => mudarVelocidade(-1) : null,
+            onPressed:
+                noRitmo || velocidade > 0 ? () => mudarVelocidade(-1) : null,
             icon: const Icon(Icons.directions_walk_rounded),
           ),
-          Text(_rotuloDaVelocidade(_velocidades[velocidade].vezes)),
+          Text(noRitmo
+              ? 'auto'
+              : _rotuloDaVelocidade(_velocidades[velocidade].vezes)),
           IconButton(
             tooltip: 'Mais rápido',
             visualDensity: VisualDensity.compact,
-            onPressed: velocidade < _velocidades.length - 1
+            onPressed: noRitmo || velocidade < _velocidades.length - 1
                 ? () => mudarVelocidade(1)
                 : null,
             icon: const Icon(Icons.directions_run_rounded),

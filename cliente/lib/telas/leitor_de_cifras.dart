@@ -74,6 +74,22 @@ class _LeitorDeCifrasState extends State<LeitorDeCifras>
     _lerPreferencias();
     _lerLetraNaTv();
     if (_noLouvor) _carregarLouvor();
+    _medirAMusica();
+  }
+
+  // Quanto uma música dura no show (relógio do artista): a rolagem "auto".
+  Duration? _duracaoDaMusica;
+
+  Future<void> _medirAMusica() async {
+    if (_sequencia.apresentacaoId.isEmpty) return; // ensaio, sem show
+    try {
+      final relogio =
+          await _sequencia.api.obterRelogio(_sequencia.apresentacaoId);
+      final duracao = relogio.duracaoDeUmaMusica(DateTime.now());
+      if (mounted) setState(() => _duracaoDaMusica = duracao);
+    } catch (_) {
+      // Sem relógio (convidado, sem rede), rola na velocidade escolhida.
+    }
   }
 
   bool get _noLouvor => identical(_sequencia.vocabulario, Vocabulario.louvor);
@@ -297,6 +313,7 @@ class _LeitorDeCifrasState extends State<LeitorDeCifras>
                     ),
                     trechos: _trechos(pagina, texto),
                     chaveDaVelocidade: _chaveDaMusica(pagina),
+                    duracaoDaMusica: _duracaoDaMusica,
                     aoLerALinha: _setaDaTv(
                         pagina,
                         _trechos(pagina, texto, quemSou: ''),

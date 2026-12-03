@@ -90,9 +90,14 @@ class RelogioDoShow {
 
   /// Já conta a conversa entre as músicas, mas não o intervalo.
   Duration ritmo(DateTime agora) => ritmoMedido
-      ? Duration(
-          seconds: tempoDeShow(agora).inSeconds ~/ musicasComecadas)
+      ? Duration(seconds: tempoDeShow(agora).inSeconds ~/ musicasComecadas)
       : ritmoAntesDeMedir;
+
+  /// Quanto uma música dura de verdade: medido nesta noite ou, antes, o
+  /// ritmo médio do artista. Sem nenhum dos dois, não há o que medir (os 3
+  /// minutos padrão são palpite, não medida).
+  Duration? duracaoDeUmaMusica(DateTime agora) =>
+      iniciadaEm != null && ritmoMedido ? ritmo(agora) : ritmoMedio;
 
   /// Quanto [musicas] devem durar, antes de o show começar.
   Duration duracaoEstimada(int musicas) => ritmoAntesDeMedir * musicas;
@@ -134,8 +139,7 @@ final _letra = RegExp(r'\p{L}', unicode: true);
 int? lerDuracaoContratada(String texto) {
   final limpo = texto.trim().toLowerCase().replaceAll(' ', '');
   if (limpo.isEmpty) return null;
-  final horasEMinutos =
-      RegExp(r'^(\d{1,2})[h:](\d{1,2})?$').firstMatch(limpo);
+  final horasEMinutos = RegExp(r'^(\d{1,2})[h:](\d{1,2})?$').firstMatch(limpo);
   final soMinutos = RegExp(r'^(\d{1,4})min$').firstMatch(limpo);
   final decimal = RegExp(r'^(\d{1,2})(?:[.,](\d+))?$').firstMatch(limpo);
   int? minutos;
@@ -145,8 +149,7 @@ int? lerDuracaoContratada(String texto) {
   } else if (soMinutos != null) {
     minutos = int.parse(soMinutos[1]!);
   } else if (decimal != null) {
-    minutos =
-        (double.parse('${decimal[1]}.${decimal[2] ?? 0}') * 60).round();
+    minutos = (double.parse('${decimal[1]}.${decimal[2] ?? 0}') * 60).round();
   }
   if (minutos == null || minutos < 1 || minutos > 24 * 60) {
     throw const FormatException(

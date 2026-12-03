@@ -42,6 +42,8 @@ class _Palco {
   final textos = <String, String>{'Velha Infância': _cifraVelha};
   // Escala do louvor no servidor falso; nulo fora do louvor.
   Map<String, Object?>? louvor;
+  // Ritmo médio do artista no relógio do show; nulo sem histórico.
+  int? ritmoMedio;
   final itens = [
     _item('1', 'Garota de Ipanema', 1, tocada: true),
     _item('2', 'Velha Infância', 2, tom: 'G'),
@@ -55,10 +57,12 @@ Future<_Palco> _abrir(WidgetTester tester,
     Vocabulario vocabulario = Vocabulario.musical,
     Map<String, Object?>? louvor,
     String? codigo,
+    int? ritmoMedio,
     Future<bool> Function(String titulo, String url)? compartilhar}) async {
   final palco = _Palco();
   if (cifraDaVelha != null) palco.textos['Velha Infância'] = cifraDaVelha;
   palco.louvor = louvor;
+  palco.ritmoMedio = ritmoMedio;
   final cliente = MockClient((requisicao) async {
     palco.requisicoes.add(requisicao);
     final sequencia = responderPedidosASeguir(requisicao, []);
@@ -66,6 +70,15 @@ Future<_Palco> _abrir(WidgetTester tester,
     final caminho = requisicao.url.path;
     if (caminho.endsWith('/louvor') && palco.louvor != null) {
       return http.Response(jsonEncode(palco.louvor), 200, headers: _json);
+    }
+    if (caminho.endsWith('/relogio')) {
+      return http.Response(
+          jsonEncode({
+            'agora': '2026-12-03T21:00:00Z',
+            'ritmoMedioSegundos': palco.ritmoMedio,
+          }),
+          200,
+          headers: _json);
     }
     if (caminho.endsWith('/setlist')) {
       return http.Response(jsonEncode(palco.itens), 200, headers: _json);
@@ -157,6 +170,28 @@ void main() {
     expect(find.text('Depois: Evidências'), findsOneWidget);
     expect(find.text('Tocar'), findsOneWidget);
     expect(palco.telaAcesa, 1);
+  });
+
+  testWidgets('com ritmo médio, a rolagem começa no ritmo da música',
+      (tester) async {
+    await _abrir(tester, ritmoMedio: 240);
+
+    await tester.tap(find.byTooltip('Rolar automaticamente'));
+    await tester.pump();
+
+    expect(find.text('auto'), findsOneWidget);
+    await tester.tap(find.byTooltip('Pausar rolagem'));
+  });
+
+  testWidgets('sem ritmo médio, a rolagem segue na velocidade de sempre',
+      (tester) async {
+    await _abrir(tester);
+
+    await tester.tap(find.byTooltip('Rolar automaticamente'));
+    await tester.pump();
+
+    expect(find.text('1x'), findsOneWidget);
+    await tester.tap(find.byTooltip('Pausar rolagem'));
   });
 
   testWidgets('linhas de acordes aparecem em destaque', (tester) async {

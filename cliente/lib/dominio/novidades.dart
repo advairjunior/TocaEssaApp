@@ -29,6 +29,14 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Rolagem no ritmo da música',
+    texto: 'Na música em que você ainda não escolheu velocidade, a rolagem '
+        'automática mostra "auto" e passa a cifra inteira no tempo que as '
+        'suas músicas costumam durar. Mexeu na velocidade, vale a sua.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.novo,
     titulo: 'Aviso de pedido novo no celular',
     texto: 'Em Perfil, ligue "Avisar pedidos novos": o celular avisa cada '

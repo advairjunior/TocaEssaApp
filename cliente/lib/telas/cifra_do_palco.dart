@@ -13,32 +13,9 @@ import '../tema/tema_toca_essa.dart';
 part 'cifra_do_palco_cifra.dart';
 part 'cifra_do_palco_acorde.dart';
 part 'cifra_do_palco_seta.dart';
+part 'cifra_do_palco_velocidades.dart';
 
 const _chaveEscala = 'leitor_escala';
-const _chaveVelocidade = 'leitor_velocidade_vezes';
-// Antes das velocidades lentas, guardava só 1 a 5 (1x a 5x).
-const _chaveVelocidadeAntiga = 'leitor_velocidade';
-// Cada velocidade da rolagem automática e os pixels por segundo dela.
-const _velocidades = [
-  (vezes: .5, pixels: 6.0),
-  (vezes: .75, pixels: 9.0),
-  (vezes: 1.0, pixels: 12.0),
-  (vezes: 2.0, pixels: 20.0),
-  (vezes: 3.0, pixels: 30.0),
-  (vezes: 4.0, pixels: 45.0),
-  (vezes: 5.0, pixels: 65.0),
-];
-const _velocidadeInicial = 2; // 1x
-
-int _indiceDaVelocidade(num vezes) {
-  final indice = _velocidades.indexWhere((v) => v.vezes == vezes);
-  return indice < 0 ? _velocidadeInicial : indice;
-}
-
-/// "0,5x", "0,75x" ou "2x".
-String _rotuloDaVelocidade(double vezes) => vezes == vezes.roundToDouble()
-    ? '${vezes.round()}x'
-    : '${'$vezes'.replaceAll('.', ',')}x';
 
 /// A fonte de largura fixa ocupa 0,6 da altura por caractere.
 const _larguraDaLetra = .6;
@@ -98,6 +75,7 @@ class CifraDoPalco extends StatefulWidget {
     this.cabecalho,
     this.aoLerALinha,
     this.chaveDaVelocidade,
+    this.duracaoDaMusica,
   });
 
   final List<TrechoDaCifra> trechos;
@@ -111,6 +89,9 @@ class CifraDoPalco extends StatefulWidget {
   // A música aberta: a rolagem automática começa na velocidade que ficou
   // nela. Sem chave (ou música nunca rolada), vale a última usada.
   final String? chaveDaVelocidade;
+  // Quanto a música costuma durar (o ritmo médio do artista): música sem
+  // velocidade escolhida rola "auto", passando a cifra inteira nesse tempo.
+  final Duration? duracaoDaMusica;
 
   @override
   State<CifraDoPalco> createState() => _CifraDoPalcoState();
@@ -126,6 +107,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
   Timer? _rolando;
   // Posição em [_velocidades].
   int _velocidade = _velocidadeInicial;
+  bool _noRitmo = false;
   SharedPreferences? _preferencias;
 
   @override
@@ -152,6 +134,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
       _velocidade = _indiceDaVelocidade(
           _velocidadeGuardada(preferencias) ?? _velocidades[_velocidade].vezes);
     }
+    if (preferencias != null) _noRitmo = _semVelocidadeNaMusica(preferencias);
   }
 
   String? get _chaveDaVelocidadeDaMusica => switch (widget.chaveDaVelocidade) {
@@ -159,11 +142,18 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
         null => null,
       };
 
-  num? _velocidadeGuardada(SharedPreferences preferencias) =>
+  double? _velocidadeDaMusica(SharedPreferences preferencias) =>
       switch (_chaveDaVelocidadeDaMusica) {
         final chave? => preferencias.getDouble(chave),
         null => null,
-      } ??
+      };
+
+  bool _semVelocidadeNaMusica(SharedPreferences preferencias) =>
+      widget.duracaoDaMusica != null &&
+      _velocidadeDaMusica(preferencias) == null;
+
+  num? _velocidadeGuardada(SharedPreferences preferencias) =>
+      _velocidadeDaMusica(preferencias) ??
       preferencias.getDouble(_chaveVelocidade) ??
       preferencias.getInt(_chaveVelocidadeAntiga);
 
@@ -183,6 +173,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
       if (mounted) {
         setState(() {
           _preferencias = preferencias;
+          _noRitmo = _semVelocidadeNaMusica(preferencias);
           if (salva != null) _escala = salva;
           if (velocidade != null) {
             _velocidade = _indiceDaVelocidade(velocidade);
@@ -212,7 +203,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
       if (!_rolagem.hasClients || _dedos.isNotEmpty) return;
       final posicao = _rolagem.position;
       final destino = posicao.pixels +
-          _velocidades[_velocidade].pixels * passo.inMilliseconds / 1000;
+          _pixelsPorSegundo(posicao) * passo.inMilliseconds / 1000;
       if (destino >= posicao.maxScrollExtent) {
         _rolagem.jumpTo(posicao.maxScrollExtent);
         _pararRolagem();
@@ -223,6 +214,23 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
     setState(() {});
   }
 
+  double _pixelsPorSegundo(ScrollPosition posicao) => _noRitmo
+      ? pixelsNoRitmo(posicao.maxScrollExtent, widget.duracaoDaMusica!)
+      : _velocidades[_velocidade].pixels;
+
+  /// Saindo do "auto", parte da velocidade da tabela mais perto da dele.
+  void _sairDoRitmo() {
+    if (!_noRitmo || !_rolagem.hasClients) return;
+    final atual = _pixelsPorSegundo(_rolagem.position);
+    var perto = 0;
+    for (var i = 1; i < _velocidades.length; i++) {
+      final diferenca = (_velocidades[i].pixels - atual).abs();
+      if (diferenca < (_velocidades[perto].pixels - atual).abs()) perto = i;
+    }
+    _velocidade = perto;
+    _noRitmo = false;
+  }
+
   void _pararRolagem() {
     if (_rolando == null) return;
     _rolando!.cancel();
@@ -231,6 +239,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
   }
 
   Future<void> _mudarVelocidade(int passo) async {
+    _sairDoRitmo();
     setState(() =>
         _velocidade = (_velocidade + passo).clamp(0, _velocidades.length - 1));
     final vezes = _velocidades[_velocidade].vezes;
@@ -302,6 +311,7 @@ class _CifraDoPalcoState extends State<CifraDoPalco> with _LeituraDaSeta {
           child: _ControleDaRolagem(
             rolando: _rolando != null,
             velocidade: _velocidade,
+            noRitmo: _noRitmo,
             iniciar: _iniciarRolagem,
             pausar: _pararRolagem,
             mudarVelocidade: _mudarVelocidade,
