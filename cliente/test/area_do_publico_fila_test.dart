@@ -120,6 +120,41 @@ void main() {
     expect(find.text('O que você quer ouvir?'), findsOneWidget);
   });
 
+  testWidgets('só a música tocando convida a pedir a próxima', (tester) async {
+    await _abrirFila(tester, '[${_pedido('1', 'Agora', 'TocandoAgora')}]');
+
+    expect(find.text('Ninguém na fila depois desta'), findsOneWidget);
+    await tester.tap(find.text('Pedir a próxima'));
+    await tester.pumpAndSettle();
+    expect(find.text('O que você quer ouvir?'), findsOneWidget);
+  });
+
+  testWidgets('o meu pedido na fila aparece marcado', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'pedidos_publico_A1B2C3': ['30000000-0000-0000-0000-000000000003'],
+    });
+    final cliente = MockClient((requisicao) async {
+      final caminho = requisicao.url.path;
+      if (caminho.endsWith('/fila')) return http.Response(_filaCompleta, 200);
+      if (caminho.endsWith('000000000003')) {
+        return http.Response(
+            _pedido('3', 'Mais tarde', 'Aceito', posicao: 2), 200);
+      }
+      return http.Response(_apresentacaoJson, 200);
+    });
+    await tester.pumpWidget(MaterialApp(
+      home: AreaDoPublico(
+        api: ApiTocaEssa(cliente: cliente, enderecoBase: 'http://teste'),
+        codigoInicial: 'A1B2C3',
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fila').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Seu pedido'), findsOneWidget);
+  });
+
   testWidgets('fila cabe em celular de 360px', (tester) async {
     addTearDown(tester.view.reset);
     tester.view.devicePixelRatio = 3;

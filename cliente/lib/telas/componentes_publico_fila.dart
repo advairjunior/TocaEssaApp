@@ -67,11 +67,13 @@ class _LinhaFilaPublica extends StatelessWidget {
     required this.pedido,
     required this.avaliando,
     this.posicao,
+    this.meu = false,
     this.avaliar,
   });
 
   final PedidoMusical pedido;
   final int? posicao;
+  final bool meu;
   final bool avaliando;
   final ValueChanged<int>? avaliar;
 
@@ -115,6 +117,12 @@ class _LinhaFilaPublica extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(pedido.musica, style: texto.titleMedium),
+                    if (meu)
+                      Text(
+                        'Seu pedido',
+                        style: texto.labelMedium
+                            ?.copyWith(color: CoresTocaEssa.roxoClaro),
+                      ),
                     if (detalhes.isNotEmpty) Text(detalhes, style: secundario),
                     const SizedBox(height: 2),
                     Text(

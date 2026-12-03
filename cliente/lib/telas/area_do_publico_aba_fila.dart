@@ -30,11 +30,18 @@ extension _ConstrucaoAbasSociais on _AreaDoPublicoState {
                 .take(widget.revisitar ? pedidos.length : 10)
                 .toList();
             const entreSecoes = SizedBox(height: EspacoTocaEssa.enorme);
+            final meus = _meusPedidos.map((item) => item.id).toSet();
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final pedido in tocando) ...[
                   _MusicaTocandoAgora(pedido: pedido),
+                  entreSecoes,
+                ],
+                if (proximas.isEmpty && !widget.revisitar) ...[
+                  _ConviteParaAProxima(
+                    pedir: () => _mudarEstado(() => _abaSelecionada = 0),
+                  ),
                   entreSecoes,
                 ],
                 if (proximas.isNotEmpty) ...[
@@ -45,6 +52,7 @@ extension _ConstrucaoAbasSociais on _AreaDoPublicoState {
                         _LinhaFilaPublica(
                           pedido: pedido,
                           posicao: pedido.posicao,
+                          meu: meus.contains(pedido.id),
                           avaliando: false,
                         ),
                     ],
@@ -110,6 +118,35 @@ extension _ConstrucaoAbasSociais on _AreaDoPublicoState {
             ],
           ),
       ];
+}
+
+/// Só a música tocando: um convite discreto, em vez da tela vazia.
+class _ConviteParaAProxima extends StatelessWidget {
+  const _ConviteParaAProxima({required this.pedir});
+  final VoidCallback pedir;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        Text('Ninguém na fila depois desta', style: texto.titleMedium),
+        const SizedBox(height: EspacoTocaEssa.mini),
+        Text(
+          'Peça agora e a sua pode ser a próxima.',
+          textAlign: TextAlign.center,
+          style:
+              texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario),
+        ),
+        const SizedBox(height: EspacoTocaEssa.base),
+        OutlinedButton.icon(
+          onPressed: pedir,
+          icon: const Icon(Icons.music_note_rounded),
+          label: const Text('Pedir a próxima'),
+        ),
+      ],
+    );
+  }
 }
 
 class _FilaVazia extends StatelessWidget {
