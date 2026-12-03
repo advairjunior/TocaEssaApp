@@ -158,6 +158,8 @@ public sealed partial class RepositorioTocaEssa
         if (_avisos is null) return;
         foreach (var (registro, antes) in mudados)
         {
+            if (registro is ApresentacaoRegistro show && FoiEncerrado(show, antes))
+                AvisarResumoDoShow(show.Id);
             if (registro is not PedidoMusicalRegistro gravado ||
                 !_pedidos.TryGetValue(gravado.Id, out var pedido)) continue;
             if (antes is null) AvisarPedidoNovo(pedido);

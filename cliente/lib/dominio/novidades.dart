@@ -30,6 +30,14 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.novo,
+    titulo: 'Resumo no fim do show',
+    texto: 'Ao encerrar o show, o celular avisa como foi a noite: músicas '
+        'tocadas, pedidos e a nota do público. Vale também para o show '
+        'esquecido aberto que encerra sozinho.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
     titulo: 'Relógio do show avisa com a tela apagada',
     texto: 'Com "Avisar pedidos novos" ligado, o celular também avisa quando '
         'faltam 30 e 10 minutos do tempo contratado e quando ele acaba, '
