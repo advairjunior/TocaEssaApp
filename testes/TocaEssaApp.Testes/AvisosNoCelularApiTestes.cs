@@ -132,13 +132,13 @@ public sealed class AvisosNoCelularApiTestes : IAsyncLifetime
     [Fact]
     public void EnviadorDeAvisosRodaComOApp()
     {
+        // O app de verdade, com o seu repositório: UseSetting chega antes de o
+        // Program ler o caminho, e ele abre o banco deste teste, não o padrão.
         using var fabrica = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.ConfigureAppConfiguration((_, configuracao) =>
-                configuracao.AddInMemoryCollection(new Dictionary<string, string?>
-                {
-                    ["Aplicacao:ArquivoBanco"] = _banco,
-                    ["Aplicacao:ArquivoDados"] = $"{_banco}.json"
-                })));
+        {
+            builder.UseSetting("Aplicacao:ArquivoBanco", _banco);
+            builder.UseSetting("Aplicacao:ArquivoDados", $"{_banco}.json");
+        });
 
         Assert.Contains(fabrica.Services.GetServices<IHostedService>(),
             servico => servico is EnviadorDeAvisos);
