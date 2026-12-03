@@ -15,9 +15,20 @@ abstract final class CoresTocaEssa {
 
   /// Borda fina de vidro: branco translúcido sobre qualquer fundo.
   static const bordaVidro = Color(0x17FFFFFF);
-  static const roxo = Color(0xFF784DFF);
-  static const roxoClaro = Color(0xFFB781FF);
-  static const rosa = Color(0xFFFF4D9D);
+  // Tema Palco Noturno: lavanda calma no lugar do roxo elétrico. A ação
+  // principal é lavanda sólida; as médias, vidro com aro de luz.
+  static const roxo = Color(0xFF9485E0);
+  static const roxoClaro = Color(0xFFBCB1F1);
+  static const rosa = Color(0xFFEE638A);
+
+  /// Branco de controle (chave ligada).
+  static const acao = Color(0xFFF4F4F5);
+
+  /// Texto sobre a lavanda sólida.
+  static const sobreLavanda = Color(0xFF121019);
+
+  /// Borda que precisa aparecer (contornos, chips escolhidos).
+  static const bordaForte = Color(0x33FFFFFF);
   static const texto = Color(0xFFFFFFFF);
   static const textoSecundario = Color(0xFFA1A1AA);
 
@@ -26,8 +37,8 @@ abstract final class CoresTocaEssa {
   static const atencao = Color(0xFFFBBF24);
   static const perigo = Color(0xFFFB7185);
   static const ouro = Color(0xFFFFC857);
-  static const destaqueFundo = Color(0xFF2E1850);
-  static const destaqueBorda = Color(0xFF5A3D8C);
+  static const destaqueFundo = Color(0xFF19181F);
+  static const destaqueBorda = Color(0xFF2E2C38);
 }
 
 /// Escala de espaçamentos usada em todas as telas redesenhadas.
@@ -66,12 +77,29 @@ abstract final class TipografiaTocaEssa {
   );
 }
 
+/// Hierarquia dos botões: lavanda sólida (FilledButton) só na ação principal
+/// da tela; vidro com aro de luz nas médias; contorno neutro no resto.
+abstract final class EstiloDeBotao {
+  static final vidroComLuz = OutlinedButton.styleFrom(
+    minimumSize: const Size(48, 48),
+    backgroundColor: const Color(0x1ABCB1F1),
+    foregroundColor: const Color(0xFFE4DEFF),
+    side: const BorderSide(color: Color(0x8CBCB1F1)),
+    shape: const StadiumBorder(),
+    textStyle: const TextStyle(
+        fontFamily: TipografiaTocaEssa.familia, fontWeight: FontWeight.w600),
+  ).copyWith(
+    shadowColor: const WidgetStatePropertyAll(Color(0x80BCB1F1)),
+    elevation: const WidgetStatePropertyAll(6),
+  );
+}
+
 abstract final class TemaTocaEssa {
   static ThemeData get escuro {
     const esquema = ColorScheme.dark(
       primary: CoresTocaEssa.roxo,
       onPrimary: CoresTocaEssa.texto,
-      primaryContainer: Color(0xFF2D175C),
+      primaryContainer: Color(0xFF1F1D2A),
       onPrimaryContainer: CoresTocaEssa.roxoClaro,
       secondary: CoresTocaEssa.roxoClaro,
       onSecondary: CoresTocaEssa.fundo,
@@ -176,10 +204,10 @@ abstract final class TemaTocaEssa {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 56),
-          backgroundColor: CoresTocaEssa.roxo,
-          foregroundColor: CoresTocaEssa.texto,
-          disabledBackgroundColor: CoresTocaEssa.borda,
-          disabledForegroundColor: const Color(0xFF8F8998),
+          backgroundColor: CoresTocaEssa.roxoClaro,
+          foregroundColor: CoresTocaEssa.sobreLavanda,
+          disabledBackgroundColor: const Color(0x14FFFFFF),
+          disabledForegroundColor: const Color(0xFF71717A),
           textStyle: const TextStyle(
               fontFamily: TipografiaTocaEssa.familia,
               fontWeight: FontWeight.w600),
@@ -189,8 +217,8 @@ abstract final class TemaTocaEssa {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(48, 56),
-          foregroundColor: CoresTocaEssa.roxoClaro,
-          side: const BorderSide(color: CoresTocaEssa.roxo),
+          foregroundColor: CoresTocaEssa.texto,
+          side: const BorderSide(color: CoresTocaEssa.bordaForte),
           textStyle: const TextStyle(
               fontFamily: TipografiaTocaEssa.familia,
               fontWeight: FontWeight.w600),
@@ -199,18 +227,35 @@ abstract final class TemaTocaEssa {
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         shape: StadiumBorder(),
+        backgroundColor: Color(0xF21C1C21),
+        foregroundColor: CoresTocaEssa.texto,
         elevation: 0,
         highlightElevation: 0,
       ),
       chipTheme: const ChipThemeData(
         shape: StadiumBorder(),
         backgroundColor: Colors.transparent,
-        selectedColor: Color(0x2E784DFF),
+        selectedColor: Color(0x1FFFFFFF),
         side: BorderSide(color: CoresTocaEssa.bordaVidro),
         labelStyle: TextStyle(
             fontFamily: TipografiaTocaEssa.familia,
             fontWeight: FontWeight.w500,
             color: CoresTocaEssa.texto),
+      ),
+      // Chave em branco e preto, como nas referências.
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((estados) =>
+            estados.contains(WidgetState.selected)
+                ? CoresTocaEssa.fundo
+                : const Color(0xFF71717A)),
+        trackColor: WidgetStateProperty.resolveWith((estados) =>
+            estados.contains(WidgetState.selected)
+                ? CoresTocaEssa.acao
+                : const Color(0x14FFFFFF)),
+        trackOutlineColor: WidgetStateProperty.resolveWith((estados) =>
+            estados.contains(WidgetState.selected)
+                ? Colors.transparent
+                : CoresTocaEssa.bordaForte),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(foregroundColor: CoresTocaEssa.roxoClaro),
@@ -242,7 +287,7 @@ abstract final class TemaTocaEssa {
         backgroundColor: const Color(0xFF0E0E11),
         surfaceTintColor: Colors.transparent,
         // Indicador discreto: o roxo marca a aba sem gritar.
-        indicatorColor: const Color(0x38784DFF),
+        indicatorColor: const Color(0x1AFFFFFF),
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
         ),
@@ -257,7 +302,7 @@ abstract final class TemaTocaEssa {
         iconTheme: WidgetStateProperty.resolveWith((estados) => IconThemeData(
               size: 22,
               color: estados.contains(WidgetState.selected)
-                  ? CoresTocaEssa.roxoClaro
+                  ? CoresTocaEssa.texto
                   : CoresTocaEssa.textoSecundario,
             )),
       ),

@@ -129,16 +129,17 @@ class _CaixaDoCodigo extends StatelessWidget {
         height: 60,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: CoresTocaEssa.superficieElevada,
+          color: const Color(0x0AFFFFFF),
           borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
           border: Border.all(
-            color: ativa ? CoresTocaEssa.roxoClaro : Colors.transparent,
-            width: 1.5,
+            color: ativa ? CoresTocaEssa.roxoClaro : CoresTocaEssa.bordaVidro,
+            width: ativa ? 1.5 : 1,
           ),
         ),
         child: Text(
           caractere ?? '',
-          style: Theme.of(context).textTheme.headlineSmall,
+          style: TipografiaTocaEssa.numeros
+              .copyWith(fontSize: 24, fontWeight: FontWeight.w500),
         ),
       );
 }

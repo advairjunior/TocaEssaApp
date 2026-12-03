@@ -86,4 +86,15 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+  testWidgets('a entrada chama para perto do palco, em serifa', (tester) async {
+    await _abrirInicio(tester);
+
+    final chamada = tester.widget<Text>(
+        find.text('A música que você quer ouvir, mais perto do palco.'));
+    final palco = (chamada.textSpan! as TextSpan)
+        .children!
+        .whereType<TextSpan>()
+        .firstWhere((parte) => parte.text == 'palco');
+    expect(palco.style?.fontFamily, 'InstrumentSerif');
+  });
 }

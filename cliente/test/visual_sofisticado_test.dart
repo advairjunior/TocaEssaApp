@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+import 'package:toca_essa_app/telas/cartao_pedido_artista.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 Future<void> _mostrar(WidgetTester tester, Widget filho) =>
@@ -52,6 +54,48 @@ void main() {
       expect(File('assets/fontes/OFL-Geist.txt').existsSync(), isTrue);
       expect(
           File('assets/fontes/OFL-InstrumentSerif.txt').existsSync(), isTrue);
+    });
+  });
+
+  group('tema Palco Noturno', () {
+    test('o roxo virou lavanda: menos saturado', () {
+      for (final cor in [CoresTocaEssa.roxo, CoresTocaEssa.roxoClaro]) {
+        expect(HSLColor.fromColor(cor).saturation, lessThan(.75));
+      }
+      expect(HSLColor.fromColor(CoresTocaEssa.destaqueFundo).saturation,
+          lessThan(.25));
+    });
+
+    test('a ação principal é lavanda sólida, com texto escuro', () {
+      final estilo = TemaTocaEssa.escuro.filledButtonTheme.style!;
+      expect(estilo.backgroundColor!.resolve({}), CoresTocaEssa.roxoClaro);
+      expect(estilo.foregroundColor!.resolve({})!.computeLuminance(),
+          lessThan(.05));
+    });
+
+    test('a ação média é vidro com aro de luz lavanda', () {
+      final estilo = EstiloDeBotao.vidroComLuz;
+      expect(estilo.backgroundColor!.resolve({})!.a, lessThan(.2));
+      final aro = estilo.side!.resolve({})!;
+      expect(aro.color.withValues(alpha: 1), CoresTocaEssa.roxoClaro);
+      expect(aro.color.a, greaterThan(.4));
+    });
+
+    test('o botão flutuante é vidro escuro, não compete com a ação', () {
+      final fab = TemaTocaEssa.escuro.floatingActionButtonTheme;
+      expect(fab.backgroundColor!.computeLuminance(), lessThan(.1));
+      expect(fab.foregroundColor, CoresTocaEssa.texto);
+    });
+
+    test('chave, barra de baixo e botão de contorno em branco, sem roxo', () {
+      final tema = TemaTocaEssa.escuro;
+      const ligado = {WidgetState.selected};
+      expect(tema.switchTheme.trackColor!.resolve(ligado)!.computeLuminance(),
+          greaterThan(.8));
+      expect(tema.navigationBarTheme.iconTheme!.resolve(ligado)!.color,
+          CoresTocaEssa.texto);
+      final contorno = tema.outlinedButtonTheme.style!;
+      expect(contorno.foregroundColor!.resolve({}), CoresTocaEssa.texto);
     });
   });
 
@@ -119,5 +163,26 @@ void main() {
             '#${fundo.toRadixString(16).padLeft(6, '0').toUpperCase()}'));
     // No Safari do iPhone o campo do navegador põe o cursor: mesma fonte.
     expect(html, contains("font-family: 'Geist'"));
+  });
+
+  testWidgets('a música no palco do artista é vidro com luz de palco',
+      (tester) async {
+    await _mostrar(
+        tester,
+        CartaoPedidoArtista(
+          destaque: true,
+          pedido: PedidoMusical(
+            id: '1',
+            apresentacaoId: '2',
+            musica: 'Tempo Perdido',
+            nomeSolicitante: 'Bruno',
+            status: StatusPedidoMusical.tocandoAgora,
+            criadoEm: DateTime.utc(2026, 12, 3),
+          ),
+          alterar: (_) {},
+        ));
+
+    expect(find.byType(CartaoVidro), findsOneWidget);
+    expect(find.byType(FeixesDeLuz), findsOneWidget);
   });
 }

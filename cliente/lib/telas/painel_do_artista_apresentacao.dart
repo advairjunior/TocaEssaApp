@@ -6,7 +6,10 @@ extension _ApresentacaoDoPainelDoArtista on _PainelDoArtistaState {
     Apresentacao apresentacao,
   ) =>
       Scaffold(
+        // O fundo sobe por trás do topo: sem faixa preta separada.
+        extendBodyBehindAppBar: true,
         appBar: AppBar(
+          backgroundColor: Colors.transparent,
           title: _TituloApresentacao(apresentacao: apresentacao),
           leading: IconButton(
             tooltip: 'Voltar ao início',
@@ -94,28 +97,31 @@ extension _ApresentacaoDoPainelDoArtista on _PainelDoArtistaState {
         body: FundoTocaEssa(
           variante: VarianteFundoTocaEssa.bastidores,
           intensidade: IntensidadeFundoTocaEssa.cabecalho,
-          child: Column(
-            children: [
-              // Fora das abas, para seguir contando ao trocar de aba.
-              if (apresentacao.status == StatusApresentacao.emAndamento)
-                FaixaDoRelogio(
-                  key: ValueKey('relogio-${apresentacao.id}'),
-                  api: _api,
-                  apresentacaoId: apresentacao.id,
-                  codigo: apresentacao.codigo,
-                ),
-              // Avisa quando um músico entra pelo convite, em qualquer aba.
-              if (apresentacao.tipo == TipoApresentacao.resenhaEntreAmigos ||
-                  apresentacao.tipo == TipoApresentacao.louvor)
-                AvisoDeMusicoNovo(
-                  key: ValueKey('musicos-${apresentacao.id}'),
-                  api: _api,
-                  apresentacaoId: apresentacao.id,
-                  codigo: apresentacao.codigo,
-                  evento: apresentacao.nome,
-                ),
-              Expanded(child: _construirAba(context, apresentacao)),
-            ],
+          child: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                // Fora das abas, para seguir contando ao trocar de aba.
+                if (apresentacao.status == StatusApresentacao.emAndamento)
+                  FaixaDoRelogio(
+                    key: ValueKey('relogio-${apresentacao.id}'),
+                    api: _api,
+                    apresentacaoId: apresentacao.id,
+                    codigo: apresentacao.codigo,
+                  ),
+                // Avisa quando um músico entra pelo convite, em qualquer aba.
+                if (apresentacao.tipo == TipoApresentacao.resenhaEntreAmigos ||
+                    apresentacao.tipo == TipoApresentacao.louvor)
+                  AvisoDeMusicoNovo(
+                    key: ValueKey('musicos-${apresentacao.id}'),
+                    api: _api,
+                    apresentacaoId: apresentacao.id,
+                    codigo: apresentacao.codigo,
+                    evento: apresentacao.nome,
+                  ),
+                Expanded(child: _construirAba(context, apresentacao)),
+              ],
+            ),
           ),
         ),
       );

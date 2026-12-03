@@ -20,7 +20,7 @@ void main() {
     expect(find.text('Código da apresentação'), findsOneWidget);
     expect(find.text('Feito por Advair'), findsOneWidget);
     expect(
-      find.image(const AssetImage('assets/fundos/inicio_palco.webp')),
+      find.byType(FundoNoturno),
       findsOneWidget,
     );
   });
@@ -53,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.image(const AssetImage('assets/fundos/bastidores.webp')),
+      find.byType(FundoNoturno),
       findsOneWidget,
     );
     expect(find.text('Entre no seu painel'), findsOneWidget);

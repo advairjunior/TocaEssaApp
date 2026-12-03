@@ -29,8 +29,6 @@ extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
         floatingActionButton: _perfil == null
             ? null
             : FloatingActionButton.extended(
-                backgroundColor: CoresTocaEssa.roxo,
-                foregroundColor: CoresTocaEssa.texto,
                 onPressed: _salvando ? null : _novaApresentacao,
                 icon: const Icon(Icons.add_rounded),
                 label: const Text('Nova apresentação'),

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/telas/perfil_participante.dart';
 import 'package:toca_essa_app/telas/componentes.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 void main() {
   testWidgets('perfil detalhado cabe no celular e abre a foto', (tester) async {
@@ -38,7 +39,7 @@ void main() {
     )));
     await tester.pumpAndSettle();
     expect(
-      find.image(const AssetImage('assets/fundos/atmosfera.webp')),
+      find.byType(FundoNoturno),
       findsOneWidget,
     );
     expect(find.text('Perfil do participante'), findsOneWidget);

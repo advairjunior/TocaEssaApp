@@ -10,6 +10,7 @@ import 'package:toca_essa_app/telas/componentes_lista.dart';
 import 'package:toca_essa_app/telas/conta_do_publico.dart';
 import 'package:toca_essa_app/telas/memoria_da_resenha.dart';
 import 'package:toca_essa_app/telas/retrospectiva_do_ano.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 void main() {
   testWidgets('conta recupera histórico sem código e separa perfil geral',
@@ -64,7 +65,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: ContaDoPublico(api: api)));
     await tester.pumpAndSettle();
     expect(
-      find.image(const AssetImage('assets/fundos/atmosfera.webp')),
+      find.byType(FundoNoturno),
       findsOneWidget,
     );
     expect(find.text('Meus encontros'), findsOneWidget);
@@ -106,7 +107,7 @@ void main() {
     // Mesma linguagem do início: foto do palco ao fundo e sem barra de app.
     expect(find.byType(AppBar), findsNothing);
     expect(
-      find.image(const AssetImage('assets/fundos/inicio_palco.webp')),
+      find.byType(FundoNoturno),
       findsOneWidget,
     );
     expect(find.text('Suas noites, guardadas.'), findsOneWidget);

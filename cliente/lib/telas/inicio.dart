@@ -74,10 +74,21 @@ class _InicioState extends State<Inicio> {
                 semanticLabel: 'TocaEssa',
               ),
               const SizedBox(height: EspacoTocaEssa.base),
-              Text(
-                'A música que você quer ouvir, mais perto do palco.',
+              // O palco em serifa itálica, como nas referências.
+              Text.rich(
+                TextSpan(children: [
+                  const TextSpan(
+                      text: 'A música que você quer ouvir, mais perto do '),
+                  TextSpan(
+                    text: 'palco',
+                    style: TipografiaTocaEssa.serifa.copyWith(
+                        fontSize:
+                            (texto.headlineMedium?.fontSize ?? 30) * 1.15),
+                  ),
+                  const TextSpan(text: '.'),
+                ]),
                 textAlign: TextAlign.center,
-                style: texto.headlineSmall,
+                style: texto.headlineMedium,
               ),
               const SizedBox(height: EspacoTocaEssa.enorme),
               Card(

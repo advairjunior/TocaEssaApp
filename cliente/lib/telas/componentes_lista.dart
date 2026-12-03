@@ -173,7 +173,7 @@ class AbaDeTexto extends StatelessWidget {
                 height: 3,
                 width: selecionada ? 28 : 0,
                 decoration: BoxDecoration(
-                  color: CoresTocaEssa.roxoClaro,
+                  color: CoresTocaEssa.texto,
                   borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
                 ),
               ),

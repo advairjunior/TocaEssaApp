@@ -46,7 +46,7 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
                 showCheckmark: false,
                 side: BorderSide(
                   color: _tipoPedido == tipo
-                      ? CoresTocaEssa.roxo.withValues(alpha: .6)
+                      ? CoresTocaEssa.bordaForte
                       : CoresTocaEssa.bordaVidro,
                 ),
                 avatar: Icon(icone, size: 18),

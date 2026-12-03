@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../dominio/modelos.dart';
 import '../tema/tema_toca_essa.dart';
+import 'componentes_vidro.dart';
 import 'progresso_da_musica.dart';
 part 'cartao_pedido_artista_partes.dart';
 
@@ -104,127 +105,122 @@ class CartaoPedidoArtista extends StatelessWidget {
   final bool compacto;
 
   @override
-  Widget build(BuildContext context) => Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
-          color: destaque
-              ? null
-              : pedido.quantidadePedidos > 1
-                  ? CoresTocaEssa.roxo.withValues(alpha: .1)
-                  : CoresTocaEssa.superficie,
-          gradient: destaque
-              ? const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    CoresTocaEssa.destaqueFundo,
-                    CoresTocaEssa.superficie
-                  ],
-                )
-              : null,
-          border: Border.all(
-            color: destaque
-                ? CoresTocaEssa.destaqueBorda
-                : pedido.quantidadePedidos > 1
-                    ? CoresTocaEssa.roxoClaro.withValues(alpha: .4)
-                    : CoresTocaEssa.borda,
+  Widget build(BuildContext context) => destaque
+      // A música no palco: vidro com luz de palco, como na tela do público.
+      ? CartaoVidro(
+          preenchimento: EdgeInsets.zero,
+          atras: const FeixesDeLuz(cor: CoresTocaEssa.rosa),
+          child: _conteudo(context),
+        )
+      : Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
+            color: pedido.quantidadePedidos > 1
+                ? CoresTocaEssa.roxo.withValues(alpha: .08)
+                : CoresTocaEssa.superficie,
+            border: Border.all(
+              color: pedido.quantidadePedidos > 1
+                  ? CoresTocaEssa.roxoClaro.withValues(alpha: .3)
+                  : CoresTocaEssa.bordaVidro,
+            ),
           ),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(
-              compacto ? EspacoTocaEssa.medio : EspacoTocaEssa.base),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (eoPrimeiroDaFila &&
-                  pedido.status == StatusPedidoMusical.aceito) ...[
-                Row(
-                  children: [
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: const BoxDecoration(
-                        color: CoresTocaEssa.sucesso,
-                        shape: BoxShape.circle,
-                      ),
+          child: _conteudo(context),
+        );
+
+  Widget _conteudo(BuildContext context) => Padding(
+        padding: EdgeInsets.all(
+            compacto ? EspacoTocaEssa.medio : EspacoTocaEssa.base),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (eoPrimeiroDaFila &&
+                pedido.status == StatusPedidoMusical.aceito) ...[
+              Row(
+                children: [
+                  Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                      color: CoresTocaEssa.sucesso,
+                      shape: BoxShape.circle,
                     ),
-                    const SizedBox(width: 7),
-                    const Text(
-                      'PRÓXIMA A TOCAR',
-                      style: TextStyle(
-                        color: CoresTocaEssa.sucesso,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.9,
-                      ),
+                  ),
+                  const SizedBox(width: 7),
+                  const Text(
+                    'PRÓXIMA A TOCAR',
+                    style: TextStyle(
+                      color: CoresTocaEssa.sucesso,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 0.9,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-              ],
-              _cabecalho(context),
-              if (pedido.tocandoDesde case final desde?
-                  when destaque &&
-                      pedido.status == StatusPedidoMusical.tocandoAgora) ...[
-                const SizedBox(height: EspacoTocaEssa.pequeno),
-                ProgressoDaMusica(desde: desde),
-              ],
-              if (_textoDosSolicitantes != null && !compacto) ...[
-                const SizedBox(height: EspacoTocaEssa.mini),
-                Text(
-                  _textoDosSolicitantes!,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: CoresTocaEssa.textoSecundario),
-                ),
-              ],
-              if (foraDoAcervo != null && pedido.tipo == TipoPedido.musica) ...[
-                const SizedBox(height: EspacoTocaEssa.pequeno),
-                ActionChip(
-                  tooltip: 'Adicionar ao repertório',
-                  visualDensity: VisualDensity.compact,
-                  avatar: const Icon(Icons.library_add_rounded, size: 16),
-                  label: const Text('Fora do acervo'),
-                  onPressed: foraDoAcervo,
-                ),
-              ],
-              if (_detalhesDaParticipacao != null) ...[
-                const SizedBox(height: EspacoTocaEssa.mini),
-                Text(
-                  _detalhesDaParticipacao!,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(color: CoresTocaEssa.roxoClaro),
-                ),
-              ],
-              if (pedido.recado?.isNotEmpty == true) ...[
-                const SizedBox(height: EspacoTocaEssa.pequeno),
-                _recado(context),
-              ],
-              // Nas seções o status já está implícito; no histórico ele diz
-              // como cada pedido terminou.
-              if (somenteLeitura) ...[
-                const SizedBox(height: EspacoTocaEssa.pequeno),
-                Text(
-                  pedido.status.rotulo,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(color: CoresTocaEssa.roxoClaro),
-                ),
-              ],
-              if (pedido.quantidadeAvaliacoes > 0) ...[
-                const SizedBox(height: 8),
-                _avaliacao(),
-              ],
-              if (_temRodape) ...[
-                SizedBox(height: compacto ? EspacoTocaEssa.pequeno : 12),
-                _rodape(),
-              ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
             ],
-          ),
+            _cabecalho(context),
+            if (pedido.tocandoDesde case final desde?
+                when destaque &&
+                    pedido.status == StatusPedidoMusical.tocandoAgora) ...[
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              ProgressoDaMusica(desde: desde),
+            ],
+            if (_textoDosSolicitantes != null && !compacto) ...[
+              const SizedBox(height: EspacoTocaEssa.mini),
+              Text(
+                _textoDosSolicitantes!,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: CoresTocaEssa.textoSecundario),
+              ),
+            ],
+            if (foraDoAcervo != null && pedido.tipo == TipoPedido.musica) ...[
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              ActionChip(
+                tooltip: 'Adicionar ao repertório',
+                visualDensity: VisualDensity.compact,
+                avatar: const Icon(Icons.library_add_rounded, size: 16),
+                label: const Text('Fora do acervo'),
+                onPressed: foraDoAcervo,
+              ),
+            ],
+            if (_detalhesDaParticipacao != null) ...[
+              const SizedBox(height: EspacoTocaEssa.mini),
+              Text(
+                _detalhesDaParticipacao!,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge
+                    ?.copyWith(color: CoresTocaEssa.roxoClaro),
+              ),
+            ],
+            if (pedido.recado?.isNotEmpty == true) ...[
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              _recado(context),
+            ],
+            // Nas seções o status já está implícito; no histórico ele diz
+            // como cada pedido terminou.
+            if (somenteLeitura) ...[
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              Text(
+                pedido.status.rotulo,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge
+                    ?.copyWith(color: CoresTocaEssa.roxoClaro),
+              ),
+            ],
+            if (pedido.quantidadeAvaliacoes > 0) ...[
+              const SizedBox(height: 8),
+              _avaliacao(),
+            ],
+            if (_temRodape) ...[
+              SizedBox(height: compacto ? EspacoTocaEssa.pequeno : 12),
+              _rodape(),
+            ],
+          ],
         ),
       );
 }

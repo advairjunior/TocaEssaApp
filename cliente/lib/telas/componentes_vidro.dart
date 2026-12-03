@@ -230,7 +230,7 @@ class FundoNoturno extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment(0, -1.25),
                   radius: 1.1,
-                  colors: [Color(0x33784DFF), Color(0x00784DFF)],
+                  colors: [Color(0x2E9485E0), Color(0x009485E0)],
                 ),
               ),
             ),
