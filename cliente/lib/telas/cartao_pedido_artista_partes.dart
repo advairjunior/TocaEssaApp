@@ -196,9 +196,13 @@ extension _PartesDoCartao on CartaoPedidoArtista {
 
   List<Widget> _acoes() => switch (pedido.status) {
         StatusPedidoMusical.aguardando => [
-            FilledButton.tonal(
+            // Ação média: vidro com aro de luz; a lavanda sólida fica para
+            // o botão principal da tela (finalizar a música no palco).
+            OutlinedButton.icon(
+              style: EstiloDeBotao.vidroComLuz,
               onPressed: () => alterar(StatusPedidoMusical.aceito),
-              child: Text(
+              icon: const Icon(Icons.check_rounded, size: 18),
+              label: Text(
                   pedido.tipo == TipoPedido.alo ? 'Aceitar Alô' : 'Aceitar'),
             ),
             for (final (rotulo, status) in _recusas)

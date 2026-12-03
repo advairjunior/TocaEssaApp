@@ -43,6 +43,20 @@ Future<List<StatusPedidoMusical>> _mostrar(WidgetTester tester,
 }
 
 void main() {
+  testWidgets('aceitar é ação média: vidro com aro de luz, não lavanda sólida',
+      (tester) async {
+    await _mostrar(tester);
+
+    final botao = find.widgetWithText(OutlinedButton, 'Aceitar');
+    expect(botao, findsOneWidget);
+    final estilo = tester.widget<OutlinedButton>(botao).style;
+    expect(estilo?.backgroundColor?.resolve({}),
+        EstiloDeBotao.vidroComLuz.backgroundColor?.resolve({}));
+    expect(
+        find.descendant(of: botao, matching: find.byIcon(Icons.check_rounded)),
+        findsOneWidget);
+  });
+
   testWidgets('compacto: aceitar, cifra e mais opções numa linha só',
       (tester) async {
     await _mostrar(tester);

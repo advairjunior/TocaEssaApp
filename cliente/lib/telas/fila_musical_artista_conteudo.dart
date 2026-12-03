@@ -136,38 +136,29 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
               icone: Icons.check_circle_outline_rounded,
             );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          'Deslize para aceitar → ou recusar ←.',
-          style: TextStyle(color: CoresTocaEssa.textoSecundario),
+    // Um por vez, como cartas: o do topo inteiro, o resto espera atrás.
+    final pedido = pendentes.first;
+    return PilhaDePendentes(
+      naPilha: pendentes.length - 1,
+      topo: _PendenteDeslizavel(
+        key: ValueKey(pedido.pedidoRepresentativoId),
+        pedido: pedido,
+        onAceitar: () => _alterar(pedido, StatusPedidoMusical.aceito),
+        onRecusar: () => _alterar(
+            pedido,
+            pedido.tipo == TipoPedido.alo
+                ? StatusPedidoMusical.finalizado
+                : StatusPedidoMusical.naoConhecemos),
+        onRemoverDaLista: () => _removerPendente(pedido.pedidoRepresentativoId),
+        child: CartaoGrupoPedidoArtista(
+          grupo: pedido,
+          compacto: true,
+          foraDoAcervo: _foraDoAcervo(pedido),
+          abrirCifra: () => _abrirCifra(pedido),
+          escolherCifra: () => _escolherCifra(pedido),
+          alterar: (status) => _alterar(pedido, status),
         ),
-        const SizedBox(height: 10),
-        for (final pedido in pendentes) ...[
-          _PendenteDeslizavel(
-            key: ValueKey(pedido.pedidoRepresentativoId),
-            pedido: pedido,
-            onAceitar: () => _alterar(pedido, StatusPedidoMusical.aceito),
-            onRecusar: () => _alterar(
-                pedido,
-                pedido.tipo == TipoPedido.alo
-                    ? StatusPedidoMusical.finalizado
-                    : StatusPedidoMusical.naoConhecemos),
-            onRemoverDaLista: () =>
-                _removerPendente(pedido.pedidoRepresentativoId),
-            child: CartaoGrupoPedidoArtista(
-              grupo: pedido,
-              compacto: true,
-              foraDoAcervo: _foraDoAcervo(pedido),
-              abrirCifra: () => _abrirCifra(pedido),
-              escolherCifra: () => _escolherCifra(pedido),
-              alterar: (status) => _alterar(pedido, status),
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
-      ],
+      ),
     );
   }
 

@@ -7,6 +7,7 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/fila_musical_artista.dart';
 import 'package:toca_essa_app/telas/componentes_trilho.dart';
 import 'package:toca_essa_app/telas/palco_do_show.dart';
+import 'package:toca_essa_app/telas/pilha_de_pendentes.dart';
 
 import 'apoio/pedidos_a_seguir_falsos.dart';
 
@@ -31,6 +32,44 @@ Future<void> _abrirComSequencia(
 }
 
 void main() {
+  testWidgets('pendentes em pilha: um por vez, o resto espera atrás',
+      (tester) async {
+    String pendente(int n) =>
+        '{"pedidoRepresentativoId":"20000000-0000-0000-0000-00000000000$n",'
+        '"pedidoIds":["20000000-0000-0000-0000-00000000000$n"],'
+        '"apresentacaoId":"33333333-3333-3333-3333-333333333333",'
+        '"musica":"Pendente $n","solicitantes":["Ana"],'
+        '"quantidadePedidos":1,"status":"Aguardando",'
+        '"criadoEm":"2026-09-10T12:0$n:00Z","tipo":"Musica"}';
+    final json = '[${pendente(1)},${pendente(2)},${pendente(3)}]';
+    final api = ApiTocaEssa(
+      enderecoBase: 'https://tocaessa.test',
+      cliente: MockClient((requisicao) async => requisicao.method == 'PATCH'
+          ? http.Response('{}', 200)
+          : http.Response(json, 200)),
+    )..definirTokenArtista('token-artista');
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: FilaMusicalArtista(
+            api: api, apresentacao: _apresentacao(), incorporada: true),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pendentes'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PilhaDePendentes), findsOneWidget);
+    expect(find.text('Pendente 1'), findsOneWidget);
+    expect(find.text('Pendente 2'), findsNothing);
+    expect(find.textContaining('+2 na pilha'), findsOneWidget);
+
+    await tester.drag(find.text('Pendente 1'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Pendente 1'), findsNothing);
+    expect(find.text('Pendente 2'), findsOneWidget);
+    expect(find.textContaining('+1 na pilha'), findsOneWidget);
+  });
+
   testWidgets('a música tocando vira o palco, com a próxima da fila',
       (tester) async {
     final alteracoes = <String>[];
