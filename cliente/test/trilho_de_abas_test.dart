@@ -53,7 +53,7 @@ void main() {
     expect(tocadas, [2]);
     expect(
         tester.getSemantics(find.text('Pendentes')),
-        containsSemantics(
+        isSemantics(
             isSelected: true,
             isButton: true,
             hasTapAction: true,
