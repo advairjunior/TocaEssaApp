@@ -46,6 +46,7 @@ public sealed class NotaNoKaraokeTestes
 
         var noite = cenario.Repo.TerminarVezNoKaraoke(cenario.Noite.Codigo, cenario.Ana.Token);
 
+        Assert.NotNull(noite.Placar);
         var linha = Assert.Single(noite.Placar);
         Assert.Equal(cenario.Ana.Perfil.Id, linha.PublicoId);
         Assert.Equal(1, linha.Musicas);

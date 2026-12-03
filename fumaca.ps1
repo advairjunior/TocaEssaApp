@@ -25,6 +25,22 @@ function Get-Resposta([string]$Caminho) {
     }
 }
 
+# O app compilado grava acento como escape de JavaScript ("música" vira
+# "m\xfasica"): procura o texto como foi digitado e também escapado.
+function ConvertTo-TextoNoJs([string]$Texto) {
+    -join ($Texto.ToCharArray() | ForEach-Object {
+        $codigo = [int]$_
+        if ($codigo -lt 128) { $_ }
+        elseif ($codigo -lt 256) { '\x{0:x2}' -f $codigo }
+        else { '\u{0:x4}' -f $codigo }
+    })
+}
+
+function Test-VersaoNova([string]$Texto) {
+    $app = (Get-Resposta '/main.dart.js')?.Content
+    [bool]($app -and ($app.Contains($Texto) -or $app.Contains((ConvertTo-TextoNoJs $Texto))))
+}
+
 function Test-Passo([string]$Nome, [scriptblock]$Conferir) {
     $ok = & $Conferir
     if ($ok) { Write-Host "  ok    $Nome" -ForegroundColor Green }
@@ -40,7 +56,7 @@ while ((Get-Resposta '/api/saude')?.StatusCode -ne 200) {
 
 if ($TextoNovo) {
     Write-Host "Esperando a versão nova (""$TextoNovo"" no app)..."
-    while (-not (Get-Resposta '/main.dart.js').Content.Contains($TextoNovo)) {
+    while (-not (Test-VersaoNova $TextoNovo)) {
         if ((Get-Date) -gt $limite) { throw 'A versão nova não chegou a tempo.' }
         Start-Sleep -Seconds 20
     }
