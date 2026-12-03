@@ -1,7 +1,13 @@
 # Deploy no Render
 
-O `render.yaml` mantém o deploy automático ligado ao repositório. Antes de enviar
-uma alteração para a branch publicada, execute na raiz:
+O `render.yaml` mantém o deploy automático ligado ao repositório, com
+`autoDeployTrigger: checksPass`: o Render só publica depois que a Verificação
+do GitHub (`.github/workflows/verificacao.yml`: testes do servidor, `dart
+analyze` e testes do app, em Linux) passa. Se o serviço não for gerenciado pelo
+Blueprint, a mesma opção fica em Settings → Build & Deploy → Auto-Deploy →
+"After CI Checks Pass" no painel do Render.
+
+Antes de enviar uma alteração para a branch publicada, execute na raiz:
 
 ```powershell
 dotnet build TocaEssaApp.sln --no-restore
@@ -22,6 +28,19 @@ caso, preserve o banco e revise os registros antes de tentar novamente.
 Não apague o banco nem o disco persistente do Render durante a atualização.
 
 ## Smoke test depois do deploy
+
+A parte sem login é automática:
+
+```powershell
+.\fumaca.ps1                                  # confere o que está no ar
+.\fumaca.ps1 -TextoNovo "texto só da versão nova"  # espera o deploy e confere
+```
+
+Ele acorda o servidor, espera a versão nova chegar (quando recebe
+`-TextoNovo`) e confere saúde, página e app, `/tv`, `/a/{código}`, 404 de show
+inexistente e recusa de rota privada sem login.
+
+A parte com conta continua à mão:
 
 1. Entre com a conta artística que já existia e confirme perfil e agenda.
 2. Crie uma segunda conta com outro e-mail e configure seu primeiro perfil.

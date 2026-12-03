@@ -1,0 +1,46 @@
+# Roda os testes do servidor e do app a cada push e pull request.
+# O Render só publica depois que esta verificação passa
+# (autoDeployTrigger: checksPass no render.yaml).
+name: Verificação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  servidor:
+    name: Servidor (.NET)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore TocaEssaApp.sln
+      - run: dotnet build TocaEssaApp.sln --no-restore
+      - run: dotnet test TocaEssaApp.sln --no-build
+
+  cliente:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: cliente
+    steps:
+      - uses: actions/checkout@v4
+      # Mesma versão do Dockerfile e da máquina local.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart analyze
+      - run: flutter test

@@ -33,4 +33,6 @@ cd cliente && flutter analyze && flutter test
 
 - Apresentar commits, resultados de testes e riscos de migração antes do push.
 - Push somente após autorização explícita do proprietário.
-- Após push, monitorar o Render e executar o smoke test em `docs/DEPLOY_RENDER.md`.
+- Após push, acompanhar a Verificação do GitHub (`gh run watch`) e rodar
+  `.\fumaca.ps1 -TextoNovo "<texto da versão nova>"`, que espera o Render
+  publicar e faz o smoke test sem login (o resto em `docs/DEPLOY_RENDER.md`).

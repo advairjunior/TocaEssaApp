@@ -4,7 +4,8 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /api/saude
-    autoDeployTrigger: commit
+    # Publica só depois que a Verificação do GitHub (.github/workflows) passa.
+    autoDeployTrigger: checksPass
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production

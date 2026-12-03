@@ -1,0 +1,21 @@
+# Avisa por pull request quando há versão nova das dependências.
+# Uma vez por mês, para não virar ruído; o Flutter fica fixo na 3.44.0
+# (Dockerfile e máquina local) e só muda à mão.
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /cliente
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

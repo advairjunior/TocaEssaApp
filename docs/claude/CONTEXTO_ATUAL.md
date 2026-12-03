@@ -9,8 +9,8 @@
 | Cliente | Flutter Web / PWA |
 | Servidor | ASP.NET Core Minimal APIs (.NET 10) |
 | Banco local | SQLite (desenvolvimento e testes) |
-| Banco produção | PostgreSQL no Render |
-| Deploy | Render — automático via push na `main` |
+| Banco produção | PostgreSQL no Neon (conexão no ambiente do Render) |
+| Deploy | Render — automático via push na `main`, só depois da Verificação do GitHub passar |
 
 ### Modelo de propriedade multiartista
 
@@ -486,7 +486,7 @@ git log --oneline -15
 
 | Risco | Mitigação |
 |-------|----------|
-| Deploy quebra migração do banco de produção | Migração idempotente; não apagar banco do Render; smoke test após deploy |
+| Deploy quebra migração do banco de produção | Migração idempotente; não apagar o banco do Neon; smoke test após deploy |
 | Push acidental da `main` com código sem testes | Verificação completa antes de qualquer push |
 | `.vs/` entrar no repositório | Adicionado ao `.gitignore` |
 | Token de artista exposto em log | Nenhum log de token; erros genéricos sem detalhes de sessão |
