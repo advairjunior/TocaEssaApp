@@ -3,8 +3,7 @@ part of 'area_do_publico.dart';
 class _AreaDoPublicoState extends State<AreaDoPublico> {
   late Future<Apresentacao?> _consulta;
   late Future<List<PedidoMusical>> _fila;
-  late final AvisosDoNavegador _avisos =
-      widget.avisos ?? avisosDoNavegador();
+  late final AvisosDoNavegador _avisos = widget.avisos ?? avisosDoNavegador();
   final _musica = TextEditingController();
   final _artista = TextEditingController();
   final _nome = TextEditingController();
@@ -86,8 +85,10 @@ class _AreaDoPublicoState extends State<AreaDoPublico> {
         ? <PedidoMusical>[]
         : widget.api.listarFilaPublica(widget.codigoInicial,
             identificadorAvaliador: _identificadorAvaliador));
+    // Reserva do tempo real (que avisa na hora): confere a cada minuto.
+    // Com o salão cheio, metade das requisições no servidor grátis.
     _atualizacaoAutomatica = Timer.periodic(
-      const Duration(seconds: 30),
+      const Duration(seconds: 60),
       (_) => _atualizarSilenciosamente(),
     );
     _atualizacaoPorAviso = AtualizacaoEspalhada(_atualizarSilenciosamente);

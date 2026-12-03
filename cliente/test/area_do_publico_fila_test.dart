@@ -41,6 +41,35 @@ final _filaCompleta = '[${_pedido('1', 'Agora', 'TocandoAgora', solicitantes: [
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  testWidgets('a conferência de reserva da fila espera um minuto',
+      (tester) async {
+    var filas = 0;
+    final cliente = MockClient((requisicao) async {
+      if (requisicao.url.path.endsWith('/fila')) {
+        filas++;
+        return http.Response(_filaCompleta, 200);
+      }
+      return http.Response(_apresentacaoJson, 200);
+    });
+    await tester.pumpWidget(MaterialApp(
+      home: AreaDoPublico(
+        api: ApiTocaEssa(cliente: cliente, enderecoBase: 'http://teste'),
+        codigoInicial: 'A1B2C3',
+      ),
+    ));
+    await tester.pumpAndSettle();
+    final antes = filas;
+
+    // O tempo real avisa na hora; a conferência é só reserva.
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pumpAndSettle();
+    expect(filas, antes);
+
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pumpAndSettle();
+    expect(filas, greaterThan(antes));
+  });
+
   testWidgets('trocar de aba esmaece a antiga e traz a nova', (tester) async {
     final cliente = MockClient((requisicao) async =>
         requisicao.url.path.endsWith('/fila')
