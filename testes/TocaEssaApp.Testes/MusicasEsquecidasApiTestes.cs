@@ -4,8 +4,12 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
+using TocaEssaApp.Api.Infraestrutura;
 
 namespace TocaEssaApp.Testes;
 
@@ -28,11 +32,22 @@ public sealed class MusicasEsquecidasApiTestes : IAsyncLifetime
                     ["Aplicacao:ArquivoBanco"] = _banco,
                     ["Aplicacao:ArquivoDados"] = $"{_banco}.json"
                 }));
+            builder.ConfigureServices(servicos =>
+            {
+                servicos.RemoveAll<RepositorioTocaEssa>();
+                servicos.AddSingleton(new RepositorioTocaEssa(_banco, $"{_banco}.json"));
+            });
         });
         return Task.CompletedTask;
     }
 
-    public async Task DisposeAsync() => await _fabrica.DisposeAsync();
+    public async Task DisposeAsync()
+    {
+        await _fabrica.DisposeAsync();
+        SqliteConnection.ClearAllPools();
+        foreach (var sufixo in new[] { "", "-shm", "-wal", ".json" })
+            if (File.Exists(_banco + sufixo)) File.Delete(_banco + sufixo);
+    }
 
     [Fact]
     public async Task SemTokenNaoResponde()

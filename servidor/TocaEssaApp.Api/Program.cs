@@ -22,7 +22,9 @@ var notificadorTempoReal = new NotificadorTempoReal();
 builder.Services.AddSingleton(notificadorTempoReal);
 var filaDeAvisos = new FilaDeAvisos();
 builder.Services.AddSingleton(filaDeAvisos);
-builder.Services.AddSingleton(new RepositorioTocaEssa(
+// Criado só quando pedido: quem troca o repositório (os testes) não abre
+// este banco.
+builder.Services.AddSingleton(_ => new RepositorioTocaEssa(
     conexaoPostgres ?? arquivoBanco, arquivoJsonLegado, notificadorTempoReal, filaDeAvisos));
 // Avisos no celular saem em segundo plano, fora do caminho do pedido.
 builder.Services.AddHostedService(servicos => new EnviadorDeAvisos(
