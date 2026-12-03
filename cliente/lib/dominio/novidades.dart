@@ -28,6 +28,14 @@ class Novidade {
 /// Da mais nova para a mais velha.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'O app abre mesmo sem internet',
+    texto: 'Depois de abrir o TocaEssa uma vez com internet, ele abre de novo '
+        'mesmo se a rede cair no show, inclusive ao recarregar a página, com '
+        'as suas setlists e cifras guardadas.',
+  ),
+  Novidade(
     data: DateTime(2026, 11, 3),
     tipo: TipoDeNovidade.novo,
     titulo: 'QR fixo e pedidos antes do show',

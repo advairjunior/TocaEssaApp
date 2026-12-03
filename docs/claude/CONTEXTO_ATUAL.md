@@ -161,6 +161,15 @@ arquivo.
   quando a internet volta; o login só sai se o servidor recusar o token;
   faixa "Sem internet · dados salvos às HH:MM" no topo (`aviso_sem_internet.dart`).
   Pedidos e mudanças na setlist continuam exigindo rede.
+  O próprio app abre sem rede (2026-12-03): `web/flutter_bootstrap.js`
+  próprio carrega o Flutter sem o service worker dele (descontinuado; no
+  mesmo escopo substituiria o nosso) e registra `web/sw_toca_essa.js`: rede
+  primeiro para o app (com internet nada muda), cópia guardada sem rede;
+  CanvasKit e fontes do gstatic guardados de vez (endereço com versão); API,
+  `/arquivos/`, `/a/` e `/tv` ficam de fora. Na primeira visita a página
+  manda no primeiro quadro o que já carregou para ele guardar. Guarda em
+  `test/service_worker_test.dart`; o teste de verdade é no navegador
+  (`sem_internet_proxy.js` nas capturas: Chromium e WebKit passam).
   Servidor dormindo (2026-10-19): o `web/index.html` mostra "Carregando o
   aplicativo TocaEssa, aguarde…" até o `flutter-first-frame`; início e
   acesso do artista chamam `api.acordar()` (`/api/saude`, sem esperar); o
