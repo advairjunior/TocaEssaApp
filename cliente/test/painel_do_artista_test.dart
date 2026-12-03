@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/chip_de_pedidos.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
@@ -432,6 +433,10 @@ void main() {
 
     expect(find.text('Ao vivo'), findsOneWidget);
     expect(find.text('Encerrar'), findsOneWidget);
+    // O chip diz o estado, no lugar do interruptor.
+    expect(find.byType(ChipDePedidos), findsOneWidget);
+    expect(find.text('Pedidos abertos'), findsOneWidget);
+    expect(find.byType(Switch), findsNothing);
     // Encerrar discreto no meio do show: botão de texto, sem contorno.
     expect(find.widgetWithText(OutlinedButton, 'Encerrar'), findsNothing);
     expect(find.widgetWithIcon(TextButton, Icons.stop_circle_outlined),
@@ -946,7 +951,7 @@ void main() {
       expect(find.text('Mais'), findsOneWidget);
       expect(find.text('Fila'), findsNothing);
       expect(find.text('Estatísticas'), findsNothing);
-      expect(find.text('Recebendo pedidos'), findsNothing);
+      expect(find.byType(ChipDePedidos), findsNothing);
       // Sem pedidos, não sobra faixa só para o Iniciar: ele fica no topo.
       expect(
           find.descendant(

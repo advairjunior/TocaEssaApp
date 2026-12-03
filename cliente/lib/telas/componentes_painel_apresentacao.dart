@@ -29,26 +29,13 @@ class _BarraStatusApresentacao extends StatelessWidget
       ),
       child: Row(
         children: [
-          Tooltip(
-            message: 'Receber pedidos',
-            child: Switch(
-              value: apresentacao.pedidosAbertos,
-              onChanged: salvando ? null : (_) => alterarPedidos(),
+          Flexible(
+            child: ChipDePedidos(
+              aberto: apresentacao.pedidosAbertos,
+              alternar: salvando ? null : alterarPedidos,
             ),
           ),
-          const SizedBox(width: EspacoTocaEssa.pequeno),
-          Expanded(
-            child: Text(
-              apresentacao.pedidosAbertos
-                  ? 'Recebendo pedidos'
-                  : 'Pedidos pausados',
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(color: CoresTocaEssa.textoSecundario),
-            ),
-          ),
+          const Spacer(),
           const SizedBox(width: EspacoTocaEssa.pequeno),
           _BotaoDoShow(
             apresentacao: apresentacao,
