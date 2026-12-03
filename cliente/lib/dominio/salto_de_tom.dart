@@ -1,6 +1,6 @@
-/// Salto de tom entre duas músicas seguidas da setlist: conta a distância
-/// no círculo das quintas (o menor vale como o seu relativo maior, Am = C).
-/// C → G é vizinho e soa natural; C → F# fica do outro lado e soa brusco.
+// Salto de tom entre duas músicas seguidas da setlist: conta a distância
+// no círculo das quintas (o menor vale como o seu relativo maior, Am = C).
+// C → G é vizinho e soa natural; C → F# fica do outro lado e soa brusco.
 
 const _semitons = {
   'C': 0, 'B#': 0, 'C#': 1, 'Db': 1, 'D': 2, 'D#': 3, 'Eb': 3, 'E': 4, //
