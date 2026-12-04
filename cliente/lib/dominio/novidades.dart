@@ -29,6 +29,15 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Setlist, fila e cifra no visual novo',
+    texto: 'A setlist virou um placar: um traço por música, aceso a cada '
+        'tocada, e a próxima numa cápsula com a capa. Na fila do público, '
+        'a música tocando é um player de vidro e o seu pedido aparece em '
+        'destaque. No leitor de cifras, só o Tocar fica em lavanda.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.novo,
     titulo: 'Visual novo: Palco Noturno',
     texto: 'O app ganhou cara nova, escura e com luz de palco. No show, a '
