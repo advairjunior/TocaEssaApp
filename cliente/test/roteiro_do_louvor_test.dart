@@ -9,6 +9,7 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/roteiro_do_louvor.dart';
 import 'package:toca_essa_app/telas/trechos_do_louvor.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
@@ -112,6 +113,19 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     _noServidor = _roteiro();
+  });
+
+  testWidgets('a escolha de quem sou fica no fundo noturno; a letra, no liso',
+      (tester) async {
+    await _abrir(tester);
+
+    expect(find.text('Quem é você?'), findsOneWidget);
+    expect(find.byType(FundoNoturno), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Ana'));
+    await tester.pumpAndSettle();
+    // Lendo a letra, o fundo liso ajuda a ler.
+    expect(find.byType(FundoNoturno), findsNothing);
   });
 
   testWidgets('pergunta quem é e destaca a vez da pessoa', (tester) async {

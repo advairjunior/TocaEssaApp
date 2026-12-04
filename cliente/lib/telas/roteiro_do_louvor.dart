@@ -10,6 +10,7 @@ import '../infraestrutura/assinatura_tempo_real.dart';
 import '../infraestrutura/atualizacao_espalhada.dart';
 import '../infraestrutura/tela_acesa.dart';
 import '../tema/tema_toca_essa.dart';
+import 'componentes_vidro.dart';
 import 'componentes.dart';
 import 'controle_do_tom.dart';
 import 'cifra_do_palco.dart';
@@ -230,7 +231,11 @@ class _RoteiroDoLouvorTelaState extends State<RoteiroDoLouvorTela> {
     final roteiro = _roteiro;
     final escolhendo = roteiro != null && (_quemSou == null || _escolhendo);
     return Scaffold(
+      // Na escolha de quem sou, o fundo noturno sobe por trás do topo; lendo
+      // a letra, o fundo liso ajuda a ler.
+      extendBodyBehindAppBar: escolhendo,
       appBar: AppBar(
+        backgroundColor: escolhendo ? Colors.transparent : null,
         title: Text(roteiro?.nome ?? 'Louvor'),
         actions: [
           if (roteiro != null && !escolhendo) ...[
@@ -261,7 +266,13 @@ class _RoteiroDoLouvorTelaState extends State<RoteiroDoLouvorTela> {
           ],
         ],
       ),
-      body: SafeArea(
+      body: escolhendo
+          ? FundoNoturno(child: _corpo(roteiro, escolhendo))
+          : _corpo(roteiro, escolhendo),
+    );
+  }
+
+  Widget _corpo(RoteiroDoLouvor? roteiro, bool escolhendo) => SafeArea(
         child: switch ((roteiro, _erro)) {
           (null, final Object erro) => EstadoVazio(
               icone: Icons.wifi_off_rounded,
@@ -285,9 +296,7 @@ class _RoteiroDoLouvorTelaState extends State<RoteiroDoLouvorTela> {
             ),
           (final RoteiroDoLouvor roteiro, _) => _construirHino(roteiro),
         },
-      ),
-    );
-  }
+      );
 
   Widget _construirHino(RoteiroDoLouvor roteiro) {
     final hino = _hinoMostrado!;
