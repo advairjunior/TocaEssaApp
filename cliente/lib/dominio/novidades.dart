@@ -29,6 +29,13 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.correcao,
+    titulo: 'Tipos de apresentação sem palavras cortadas',
+    texto: 'Ao criar ou editar uma apresentação, os quatro tipos ficam em '
+        'duas linhas, com o nome e a explicação inteiros no celular.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'Tocar e ensaiar com o tom à vista',
     texto: 'Cada música tem a sua capa e o tom num selo à direita, para ler '
