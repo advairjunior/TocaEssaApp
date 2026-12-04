@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/escolher_cifra.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+
+import 'apoio/topo_transparente.dart';
 
 final _cifraSalva = CifraDoArtista(
   id: 'c1',
@@ -61,6 +65,25 @@ void main() {
         campo.top, lessThan(tester.getRect(find.text('Abrir sugestão')).top));
     expect(
         campo.top, lessThan(tester.getRect(find.text('Pesquisar na web')).top));
+  });
+
+  testWidgets('no visual novo: palco, capa da música e link em vidro',
+      (tester) async {
+    await _abrir(tester);
+
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    esperarTopoTransparente(tester);
+    expect(find.byType(CapaGerada), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.widgetWithText(CampoTexto, 'Link da cifra'),
+            matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    // A sugestão é a ação média; pesquisar fica neutro.
+    final sugestao = tester.widget<ButtonStyleButton>(find.ancestor(
+        of: find.text('Abrir sugestão'),
+        matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)));
+    expect(sugestao.style, EstiloDeBotao.vidroComLuz);
   });
 
   testWidgets('fechar sai sem decidir nada', (tester) async {

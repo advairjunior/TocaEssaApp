@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import '../dominio/modelos.dart';
 import '../infraestrutura/url_externa_validacao.dart';
 import '../tema/tema_toca_essa.dart';
+import 'capa_gerada.dart';
 import 'componentes.dart';
 import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
+import 'componentes_vidro.dart';
 
 enum TipoDecisaoCifra { salvar, remover }
 
@@ -126,7 +128,10 @@ class _EscolherCifraState extends State<_EscolherCifra> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+        // O fundo de palco sobe por trás do topo: sem faixa preta.
+        extendBodyBehindAppBar: true,
         appBar: AppBar(
+          backgroundColor: Colors.transparent,
           leading: IconButton(
             tooltip: 'Fechar',
             icon: const Icon(Icons.close_rounded),
@@ -141,95 +146,128 @@ class _EscolherCifraState extends State<_EscolherCifra> {
             const SizedBox(width: 8),
           ],
         ),
-        body: ConteudoMobile(
-          filho: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(widget.musica,
-                  style: Theme.of(context).textTheme.titleLarge),
-              if (widget.artista?.isNotEmpty == true)
-                Text(
-                  widget.artista!,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyLarge
-                      ?.copyWith(color: CoresTocaEssa.textoSecundario),
-                ),
-              if (widget.rotuloColarEProxima case final rotulo?) ...[
+        body: FundoNoturno(
+          child: ConteudoMobile(
+            filho: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _CabecalhoDaMusica(
+                    musica: widget.musica, artista: widget.artista),
+                if (widget.rotuloColarEProxima case final rotulo?) ...[
+                  const SizedBox(height: EspacoTocaEssa.grande),
+                  OutlinedButton.icon(
+                    onPressed: () => _abrir(widget.resultado.urlPesquisa),
+                    icon: const Icon(Icons.search_rounded),
+                    label: const Text('Pesquisar na web'),
+                  ),
+                  const SizedBox(height: EspacoTocaEssa.medio),
+                  FilledButton.icon(
+                    onPressed: _colarEConfirmar,
+                    icon: const Icon(Icons.content_paste_go_rounded),
+                    label: Text(rotulo),
+                  ),
+                ],
                 const SizedBox(height: EspacoTocaEssa.grande),
-                OutlinedButton.icon(
-                  onPressed: () => _abrir(widget.resultado.urlPesquisa),
-                  icon: const Icon(Icons.search_rounded),
-                  label: const Text('Pesquisar na web'),
-                ),
-                const SizedBox(height: EspacoTocaEssa.medio),
-                FilledButton.icon(
-                  onPressed: _colarEConfirmar,
-                  icon: const Icon(Icons.content_paste_go_rounded),
-                  label: Text(rotulo),
-                ),
-              ],
-              const SizedBox(height: EspacoTocaEssa.grande),
-              CampoTexto(
-                rotulo: 'Link da cifra',
-                controlador: _url,
-                dica: 'https://...',
-                teclado: TextInputType.url,
-                aoEnviar: _salvar,
-                sufixo: IconButton(
-                  tooltip: 'Colar link',
-                  icon: const Icon(Icons.content_paste_rounded),
-                  onPressed: _colarLink,
-                ),
-              ),
-              const SizedBox(height: EspacoTocaEssa.mini),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => _abrir(_url.text),
-                  icon: const Icon(Icons.open_in_new_rounded),
-                  label: const Text('Abrir link para conferir'),
-                ),
-              ),
-              if (widget.rotuloColarEProxima == null ||
-                  widget.resultado.urlSugerida != null) ...[
-                const SizedBox(height: EspacoTocaEssa.enorme),
-                const TituloGrupo('Não tem o link?'),
-                const SizedBox(height: EspacoTocaEssa.mini),
-              ],
-              if (widget.resultado.urlSugerida case final sugestao?) ...[
-                FilledButton.icon(
-                  onPressed: () => _abrirSugestao(sugestao),
-                  icon: const Icon(Icons.auto_awesome_rounded),
-                  label: const Text('Abrir sugestão'),
-                ),
-                const SizedBox(height: 12),
-              ],
-              if (widget.rotuloColarEProxima == null)
-                OutlinedButton.icon(
-                  onPressed: () => _abrir(widget.resultado.urlPesquisa),
-                  icon: const Icon(Icons.search_rounded),
-                  label: const Text('Pesquisar na web'),
-                ),
-              if (widget.resultado.cifra != null) ...[
-                const SizedBox(height: 32),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: CoresTocaEssa.rosa,
-                    ),
-                    onPressed: () => Navigator.pop(
-                      context,
-                      const DecisaoCifra(TipoDecisaoCifra.remover),
-                    ),
-                    icon: const Icon(Icons.link_off_rounded),
-                    label: const Text('Remover link'),
+                CartaoVidro(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      CampoTexto(
+                        rotulo: 'Link da cifra',
+                        controlador: _url,
+                        dica: 'https://...',
+                        teclado: TextInputType.url,
+                        aoEnviar: _salvar,
+                        sufixo: IconButton(
+                          tooltip: 'Colar link',
+                          icon: const Icon(Icons.content_paste_rounded),
+                          onPressed: _colarLink,
+                        ),
+                      ),
+                      const SizedBox(height: EspacoTocaEssa.mini),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () => _abrir(_url.text),
+                          icon: const Icon(Icons.open_in_new_rounded),
+                          label: const Text('Abrir link para conferir'),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+                if (widget.rotuloColarEProxima == null ||
+                    widget.resultado.urlSugerida != null) ...[
+                  const SizedBox(height: EspacoTocaEssa.enorme),
+                  const TituloGrupo('Não tem o link?'),
+                  const SizedBox(height: EspacoTocaEssa.mini),
+                ],
+                if (widget.resultado.urlSugerida case final sugestao?) ...[
+                  OutlinedButton.icon(
+                    style: EstiloDeBotao.vidroComLuz,
+                    onPressed: () => _abrirSugestao(sugestao),
+                    icon: const Icon(Icons.auto_awesome_rounded),
+                    label: const Text('Abrir sugestão'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (widget.rotuloColarEProxima == null)
+                  OutlinedButton.icon(
+                    onPressed: () => _abrir(widget.resultado.urlPesquisa),
+                    icon: const Icon(Icons.search_rounded),
+                    label: const Text('Pesquisar na web'),
+                  ),
+                if (widget.resultado.cifra != null) ...[
+                  const SizedBox(height: 32),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: CoresTocaEssa.rosa,
+                      ),
+                      onPressed: () => Navigator.pop(
+                        context,
+                        const DecisaoCifra(TipoDecisaoCifra.remover),
+                      ),
+                      icon: const Icon(Icons.link_off_rounded),
+                      label: const Text('Remover link'),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       );
+}
+
+/// A música da vez, com a capa gerada, como nas listas de repertório.
+class _CabecalhoDaMusica extends StatelessWidget {
+  const _CabecalhoDaMusica({required this.musica, required this.artista});
+
+  final String musica;
+  final String? artista;
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Theme.of(context).textTheme;
+    return Row(
+      children: [
+        CapaGerada(semente: musica, tamanho: 56),
+        const SizedBox(width: EspacoTocaEssa.medio),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(musica, style: textos.titleLarge),
+              if (artista?.isNotEmpty == true)
+                Text(artista!,
+                    style: textos.bodyLarge
+                        ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
