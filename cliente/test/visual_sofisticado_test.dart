@@ -81,8 +81,7 @@ void main() {
       expect(aro.color.a, greaterThan(.4));
     });
 
-    test('botão tonal é vidro neutro: lavanda sólida só na ação principal',
-        () {
+    test('botão tonal é vidro neutro: lavanda sólida só na ação principal', () {
       final esquema = TemaTocaEssa.escuro.colorScheme;
       expect(esquema.secondaryContainer.computeLuminance(), lessThan(.1));
       expect(esquema.onSecondaryContainer, CoresTocaEssa.texto);
@@ -92,6 +91,16 @@ void main() {
       final fab = TemaTocaEssa.escuro.floatingActionButtonTheme;
       expect(fab.backgroundColor!.computeLuminance(), lessThan(.1));
       expect(fab.foregroundColor, CoresTocaEssa.texto);
+    });
+
+    test('escolha segmentada marca a opção em vidro lavanda', () {
+      final estilo = TemaTocaEssa.escuro.segmentedButtonTheme.style!;
+      const marcado = {WidgetState.selected};
+      expect(estilo.backgroundColor!.resolve(marcado), const Color(0x1ABCB1F1));
+      expect(estilo.foregroundColor!.resolve(marcado), const Color(0xFFE4DEFF));
+      expect(
+          estilo.foregroundColor!.resolve({}), CoresTocaEssa.textoSecundario);
+      expect(estilo.backgroundColor!.resolve({}), Colors.transparent);
     });
 
     test('chave, barra de baixo e botão de contorno em branco, sem roxo', () {

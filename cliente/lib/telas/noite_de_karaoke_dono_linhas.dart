@@ -55,18 +55,49 @@ class _LinhaDaPlaylist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final escolhido = repertorio;
-    return GrupoDeLinhas(linhas: [
-      ListTile(
-        leading: const Icon(Icons.smart_display_outlined,
-            color: CoresTocaEssa.roxoClaro),
-        title: Text(escolhido == null
-            ? 'Colar link da playlist do YouTube'
-            : '${escolhido.nome} · ${_quantasMusicas(escolhido)}'),
-        subtitle: const Text('Playlist da noite'),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: escolher,
+    final textos = Theme.of(context).textTheme;
+    return CartaoVidro(
+      aoTocar: escolher,
+      preenchimento: const EdgeInsets.all(EspacoTocaEssa.medio),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: const Color(0x1ABCB1F1),
+              borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+              border: Border.all(color: const Color(0x8CBCB1F1)),
+            ),
+            child: const Icon(Icons.smart_display_outlined,
+                color: CoresTocaEssa.roxoClaro),
+          ),
+          const SizedBox(width: EspacoTocaEssa.medio),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('PLAYLIST DA NOITE',
+                    style: textos.labelSmall?.copyWith(
+                        color: CoresTocaEssa.textoSecundario,
+                        letterSpacing: 1.2)),
+                const SizedBox(height: 2),
+                Text(
+                  escolhido == null
+                      ? 'Colar link do YouTube'
+                      : '${escolhido.nome} · ${_quantasMusicas(escolhido)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textos.titleMedium,
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded,
+              color: CoresTocaEssa.textoSecundario),
+        ],
       ),
-    ]);
+    );
   }
 }
 

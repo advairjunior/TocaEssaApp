@@ -8,6 +8,7 @@ import 'cartao_do_karaoke.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
 import 'componentes_memoria.dart';
+import 'componentes_vidro.dart';
 import 'gerenciar_repertorios.dart';
 import 'noite_de_karaoke_placar.dart';
 

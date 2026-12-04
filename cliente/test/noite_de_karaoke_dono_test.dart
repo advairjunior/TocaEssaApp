@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/noite_de_karaoke_dono.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
@@ -210,7 +211,16 @@ void main() {
       'PUT $_rota/configuracao': _devolver(_noite(repertorioId: 'r9')),
     });
 
-    await tester.tap(find.text('Colar link da playlist do YouTube'));
+    // A linha da playlist é um cartão de vidro, com o título numa linha só.
+    expect(find.text('PLAYLIST DA NOITE'), findsOneWidget);
+    final titulo = tester.widget<Text>(find.text('Colar link do YouTube'));
+    expect(titulo.maxLines, 1);
+    expect(
+        find.ancestor(
+            of: find.text('Colar link do YouTube'),
+            matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    await tester.tap(find.text('Colar link do YouTube'));
     await tester.pumpAndSettle();
     await tester.enterText(
         find.descendant(

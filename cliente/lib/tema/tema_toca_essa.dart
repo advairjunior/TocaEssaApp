@@ -218,6 +218,22 @@ abstract final class TemaTocaEssa {
           shape: const StadiumBorder(),
         ),
       ),
+      // Escolha segmentada: a opção marcada em vidro lavanda, como a ação
+      // média; as outras em cinza, sobre o fundo.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected)
+                  ? const Color(0x1ABCB1F1)
+                  : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith((estados) =>
+              estados.contains(WidgetState.selected)
+                  ? const Color(0xFFE4DEFF)
+                  : CoresTocaEssa.textoSecundario),
+          side: const WidgetStatePropertyAll(
+              BorderSide(color: CoresTocaEssa.bordaForte)),
+        ),
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(48, 56),
