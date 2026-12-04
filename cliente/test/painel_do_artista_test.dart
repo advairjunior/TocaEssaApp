@@ -195,6 +195,17 @@ void main() {
             : null,
       );
 
+      // Dois blocos de vidro lado a lado.
+      final repertorios = tester.getRect(find.text('Meus repertórios'));
+      final tocar = tester.getRect(find.text('Tocar e ensaiar'));
+      expect(tocar.top, closeTo(repertorios.top, 1));
+      expect(tocar.left, greaterThan(repertorios.right));
+      expect(
+          find.ancestor(
+              of: find.text('Tocar e ensaiar'),
+              matching: find.byType(CartaoVidro)),
+          findsOneWidget);
+
       await tester.tap(find.text('Tocar e ensaiar'));
       await tester.pumpAndSettle();
 

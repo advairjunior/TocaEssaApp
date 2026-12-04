@@ -136,45 +136,59 @@ class _LinhaDoAcervo extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => GrupoDeLinhas(
-        linhas: [
-          _linha(context, Icons.queue_music_rounded, 'Meus repertórios',
-              _resumo, abrir),
-          if (_temMusica)
-            _linha(context, Icons.play_arrow_rounded, 'Tocar e ensaiar',
-                'Qualquer música, sem criar show', tocar),
-        ],
+  Widget build(BuildContext context) => IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: _bloco(context, Icons.queue_music_rounded,
+                  'Meus repertórios', _resumo, abrir),
+            ),
+            if (_temMusica) ...[
+              const SizedBox(width: EspacoTocaEssa.medio),
+              Expanded(
+                child: _bloco(
+                    context,
+                    Icons.play_arrow_rounded,
+                    'Tocar e ensaiar',
+                    'Qualquer música, sem criar show',
+                    tocar),
+              ),
+            ],
+          ],
+        ),
       );
 
-  Widget _linha(BuildContext context, IconData icone, String titulo,
+  /// Bloco de vidro: o ícone num círculo, o título e o detalhe embaixo.
+  Widget _bloco(BuildContext context, IconData icone, String titulo,
       String detalhe, VoidCallback aoTocar) {
     final texto = Theme.of(context).textTheme;
     return Semantics(
       button: true,
-      child: InkWell(
-        onTap: aoTocar,
-        child: Padding(
-          padding: const EdgeInsets.all(EspacoTocaEssa.base),
-          child: Row(
-            children: [
-              Icon(icone, color: CoresTocaEssa.roxoClaro),
-              const SizedBox(width: EspacoTocaEssa.base),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(titulo, style: texto.titleMedium),
-                    const SizedBox(height: 2),
-                    Text(detalhe,
-                        style: texto.bodyMedium
-                            ?.copyWith(color: CoresTocaEssa.textoSecundario)),
-                  ],
-                ),
+      child: CartaoVidro(
+        aoTocar: aoTocar,
+        raio: 22,
+        preenchimento: const EdgeInsets.all(EspacoTocaEssa.base),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: const Color(0x14BCB1F1),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0x40BCB1F1)),
               ),
-              const Icon(Icons.chevron_right_rounded,
-                  color: CoresTocaEssa.textoSecundario),
-            ],
-          ),
+              child: Icon(icone, size: 20, color: CoresTocaEssa.roxoClaro),
+            ),
+            const SizedBox(height: EspacoTocaEssa.medio),
+            Text(titulo, style: texto.titleMedium),
+            const SizedBox(height: 2),
+            Text(detalhe,
+                style: texto.bodySmall
+                    ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+          ],
         ),
       ),
     );
