@@ -119,11 +119,30 @@ class _FaixaTocandoAgora extends StatelessWidget {
                   size: 20, color: CoresTocaEssa.textoSecundario),
             ],
           ),
-          const SizedBox(height: EspacoTocaEssa.pequeno),
-          Text(pedido.musica,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: texto.titleLarge),
+          const SizedBox(height: EspacoTocaEssa.medio),
+          Row(
+            children: [
+              CapaGerada(semente: pedido.musica),
+              const SizedBox(width: EspacoTocaEssa.medio),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(pedido.musica,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: texto.titleLarge),
+                    if (pedido.artista?.isNotEmpty == true)
+                      Text(pedido.artista!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: texto.bodySmall
+                              ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+                  ],
+                ),
+              ),
+            ],
+          ),
           if (pedido.tocandoDesde case final desde?) ...[
             const SizedBox(height: EspacoTocaEssa.pequeno),
             ProgressoDaMusica(desde: desde),

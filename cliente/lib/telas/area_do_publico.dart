@@ -16,6 +16,7 @@ import '../infraestrutura/rastros_locais_do_publico.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
 import 'componentes_ao_vivo.dart';
+import 'capa_gerada.dart';
 import 'mais_pedidas.dart';
 import 'navegacao_flutuante.dart';
 import 'componentes_vidro.dart';

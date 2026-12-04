@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
@@ -103,6 +104,10 @@ void main() {
             of: find.text('Tempo Perdido'), matching: find.byType(CartaoVidro)),
         findsOneWidget);
     expect(find.byType(FeixesDeLuz), findsOneWidget);
+    // Como num player: a capa do disco ao lado do nome.
+    expect(find.byType(CapaGerada), findsOneWidget);
+    expect(tester.getCenter(find.byType(CapaGerada)).dx,
+        lessThan(tester.getTopLeft(find.text('Tempo Perdido')).dx));
     expect(topo(find.text('Tempo Perdido')),
         lessThan(topo(find.text('O que você quer ouvir?'))));
 
