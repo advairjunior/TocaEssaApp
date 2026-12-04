@@ -129,6 +129,18 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
           dica: 'Opcional',
           capitalizacao: TextCapitalization.words,
         ),
+        // O que a galera já pediu: um toque e o pedido soma ao deles.
+        FutureBuilder<List<PedidoMusical>>(
+          future: _fila,
+          builder: (context, fila) => ChipsMaisPedidas(
+            espacoAcima: EspacoTocaEssa.base,
+            fila: fila.data ?? const [],
+            escolher: (item) => _mudarEstado(() {
+              _musica.text = item.musica;
+              _artista.text = item.artista ?? '';
+            }),
+          ),
+        ),
         if (ehResenha) ...[
           const SizedBox(height: EspacoTocaEssa.medio),
           _InterruptorEuCanto(

@@ -213,6 +213,26 @@ void main() {
     expect(tester.widget<TextField>(campo('Seu nome')).controller?.text, 'Ana');
   });
 
+  testWidgets('as mais pedidas da fila viram chips que preenchem o pedido',
+      (tester) async {
+    await _abrirArea(tester,
+        fila: '[{"id":"30000000-0000-0000-0000-000000000002",'
+            '"apresentacaoId":"22222222-2222-2222-2222-222222222222",'
+            '"musica":"Evidências","artista":"Chitãozinho & Xororó",'
+            '"status":"Aguardando","quantidadePedidos":2,'
+            '"criadoEm":"2026-09-03T20:00:00Z"}]');
+
+    final chip = find.text('Evidências ×2');
+    await tester.ensureVisible(chip);
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(campo('Música')).controller?.text,
+        'Evidências');
+    expect(tester.widget<TextField>(campo('Cantor ou banda')).controller?.text,
+        'Chitãozinho & Xororó');
+  });
+
   testWidgets('pedido digitado é enviado ao artista', (tester) async {
     final requisicoes = await _abrirArea(tester);
 
