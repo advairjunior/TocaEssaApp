@@ -11,7 +11,7 @@ const _perfil = PerfilArtistico(
   bio: 'Voz e violão.',
 );
 
-Future<void> _abrir(WidgetTester tester) async {
+Future<void> _abrir(WidgetTester tester, {VoidCallback? apoiar}) async {
   await tester.pumpWidget(MaterialApp(
     home: Scaffold(
       body: SingleChildScrollView(
@@ -20,7 +20,7 @@ Future<void> _abrir(WidgetTester tester) async {
           enderecoFoto: null,
           abrirInstagram: null,
           abrirWhatsapp: null,
-          apoiar: null,
+          apoiar: apoiar,
           emAba: true,
           copiarCodigo: () {},
           apresentacao: Apresentacao(
@@ -60,5 +60,20 @@ void main() {
 
     expect(tester.widget<Text>(find.text('ABC123')).style?.fontFamily,
         TipografiaTocaEssa.numeros.fontFamily);
+  });
+
+  testWidgets('convite ao Pix em vidro com luz, sem degradê rosa',
+      (tester) async {
+    await _abrir(tester, apoiar: () {});
+
+    final cartao = find.ancestor(
+        of: find.text('Gostou do show?'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
+    final coracao = tester.widget<Icon>(find
+        .descendant(of: cartao, matching: find.byIcon(Icons.favorite_rounded))
+        .first);
+    expect(coracao.color, isNot(CoresTocaEssa.rosa));
   });
 }

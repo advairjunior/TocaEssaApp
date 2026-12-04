@@ -245,21 +245,14 @@ class _ConviteApoio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF3A1640), CoresTocaEssa.superficie],
-        ),
-        border: Border.all(color: CoresTocaEssa.rosa.withValues(alpha: .35)),
-      ),
+    // Vidro com luz lavanda: o rosa fica para ao vivo e progresso.
+    return CartaoVidro(
+      atras: const FeixesDeLuz(),
+      preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.favorite_rounded, color: CoresTocaEssa.rosa),
+          const Icon(Icons.favorite_rounded, color: CoresTocaEssa.roxoClaro),
           const SizedBox(height: EspacoTocaEssa.medio),
           Text('Gostou do show?', style: texto.titleLarge),
           const SizedBox(height: EspacoTocaEssa.mini),
