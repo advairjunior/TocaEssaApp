@@ -27,6 +27,9 @@ void main() {
     expect(feitos, findsNWidgets(3));
     expect(find.byKey(BarraSegmentada.chaveFalta), findsNWidgets(5));
     expect(_cor(tester, feitos.first), CoresTocaEssa.roxoClaro);
+    // Os que faltam aparecem no fundo escuro (antes sumiam: 9% de branco).
+    final falta = _cor(tester, find.byKey(BarraSegmentada.chaveFalta).first)!;
+    expect(falta.a, greaterThanOrEqualTo(.15));
   });
 
   testWidgets('completa, os traços ficam verdes', (tester) async {

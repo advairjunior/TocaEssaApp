@@ -37,7 +37,7 @@ class BarraSegmentada extends StatelessWidget {
               child: DecoratedBox(
                 key: i < feitas ? chaveFeito : chaveFalta,
                 decoration: BoxDecoration(
-                  color: i < feitas ? acesa : CoresTocaEssa.bordaVidro,
+                  color: i < feitas ? acesa : const Color(0x2EFFFFFF),
                   borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
                 ),
               ),
