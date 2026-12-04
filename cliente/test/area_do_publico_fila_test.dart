@@ -5,7 +5,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/progresso_da_musica.dart';
 
@@ -113,6 +116,30 @@ void main() {
     expect(find.text('Já tocadas'), findsOneWidget);
   });
 
+  testWidgets('a música tocando é um player de vidro com capa e luz',
+      (tester) async {
+    await _abrirFila(tester, _filaCompleta);
+
+    expect(
+        find.ancestor(
+            of: find.text('Agora'), matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    expect(find.byType(CapaGerada), findsOneWidget);
+    expect(find.byType(FeixesDeLuz), findsOneWidget);
+  });
+
+  testWidgets('posições em mono com dois dígitos, como num placar',
+      (tester) async {
+    await _abrirFila(tester, _filaCompleta);
+
+    for (final posicao in ['01', '02']) {
+      final texto = tester.widget<Text>(find.text(posicao));
+      expect(texto.style?.fontFamily, TipografiaTocaEssa.numeros.fontFamily);
+    }
+    final espera = tester.widget<Text>(find.text('≈ 6 min'));
+    expect(espera.style?.fontFamily, TipografiaTocaEssa.numeros.fontFamily);
+  });
+
   testWidgets('fila vazia convida a fazer o primeiro pedido', (tester) async {
     await _abrirFila(tester, '[]');
 
@@ -175,6 +202,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Seu pedido'), findsOneWidget);
+    // A linha inteira ganha o realce de lavanda, não só o rótulo.
+    expect(
+        find.ancestor(
+            of: find.text('Mais tarde'),
+            matching: find.byKey(const ValueKey('meu-pedido-na-fila'))),
+        findsOneWidget);
   });
 
   testWidgets('fila cabe em celular de 360px', (tester) async {

@@ -7,7 +7,8 @@ String _textoSolicitantes(List<String> nomes) {
   return 'Pedido por ${nomes[0]}, ${nomes[1]} e mais ${nomes.length - 2}';
 }
 
-/// Destaque da música que está no palco agora.
+/// Destaque da música que está no palco agora: um player de vidro, com a
+/// capa gerada, a luz rosa e quem pediu.
 class _MusicaTocandoAgora extends StatelessWidget {
   const _MusicaTocandoAgora({required this.pedido});
   final PedidoMusical pedido;
@@ -15,48 +16,52 @@ class _MusicaTocandoAgora extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [CoresTocaEssa.destaqueFundo, CoresTocaEssa.superficie],
-        ),
-        border: Border.all(color: CoresTocaEssa.destaqueBorda),
-      ),
+    final secundario =
+        texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario);
+    return CartaoVidro(
+      raio: 26,
+      atras: const FeixesDeLuz(cor: CoresTocaEssa.rosa),
+      preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const EqualizadorAoVivo(),
+              const EqualizadorAoVivo(altura: 12),
               const SizedBox(width: EspacoTocaEssa.pequeno),
-              Text(
-                'Tocando agora',
-                style: texto.labelLarge?.copyWith(color: CoresTocaEssa.rosa),
+              Text('Tocando agora',
+                  style: texto.labelLarge?.copyWith(color: CoresTocaEssa.rosa)),
+            ],
+          ),
+          const SizedBox(height: EspacoTocaEssa.base),
+          Row(
+            children: [
+              CapaGerada(semente: pedido.musica, tamanho: 72),
+              const SizedBox(width: EspacoTocaEssa.base),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(pedido.musica,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: texto.headlineSmall),
+                    if (pedido.artista?.isNotEmpty == true)
+                      Text(pedido.artista!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: secundario),
+                  ],
+                ),
               ),
             ],
           ),
-          const SizedBox(height: EspacoTocaEssa.medio),
-          Text(pedido.musica, style: texto.headlineSmall),
           if (pedido.tocandoDesde case final desde?) ...[
-            const SizedBox(height: EspacoTocaEssa.pequeno),
+            const SizedBox(height: EspacoTocaEssa.base),
             ProgressoDaMusica(desde: desde),
           ],
-          if (pedido.artista?.isNotEmpty == true)
-            Text(
-              pedido.artista!,
-              style: texto.bodyLarge
-                  ?.copyWith(color: CoresTocaEssa.textoSecundario),
-            ),
           const SizedBox(height: EspacoTocaEssa.medio),
-          Text(
-            _textoSolicitantes(pedido.solicitantes),
-            style: texto.bodyMedium
-                ?.copyWith(color: CoresTocaEssa.textoSecundario),
-          ),
+          Text(_textoSolicitantes(pedido.solicitantes), style: secundario),
         ],
       ),
     );
@@ -90,7 +95,7 @@ class _LinhaFilaPublica extends StatelessWidget {
       if (pedido.formaParticipacao != FormaParticipacaoPedido.pedidoNormal)
         pedido.formaParticipacao.rotulo,
     ].join(' · ');
-    return Padding(
+    final linha = Padding(
       padding: const EdgeInsets.fromLTRB(
         EspacoTocaEssa.base,
         EspacoTocaEssa.medio,
@@ -103,18 +108,8 @@ class _LinhaFilaPublica extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 28,
-                child: posicao != null
-                    ? Text(
-                        '$posicao',
-                        style: texto.titleMedium
-                            ?.copyWith(color: CoresTocaEssa.roxoClaro),
-                      )
-                    : const Icon(Icons.check_rounded,
-                        size: 20, color: CoresTocaEssa.textoSecundario),
-              ),
-              const SizedBox(width: EspacoTocaEssa.pequeno),
+              _MarcadorDePosicao(posicao: posicao),
+              const SizedBox(width: EspacoTocaEssa.medio),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +136,9 @@ class _LinhaFilaPublica extends StatelessWidget {
                 ),
               ),
               if (posicao != null && posicao! > 0)
-                Text('≈ ${posicao! * 3} min', style: secundario),
+                Text('≈ ${posicao! * 3} min',
+                    style: TipografiaTocaEssa.numeros.copyWith(
+                        fontSize: 12, color: CoresTocaEssa.textoSecundario)),
               if (pedido.quantidadeAvaliacoes > 0)
                 Text(
                   '${pedido.mediaAvaliacoes?.toStringAsFixed(1)} ★',
@@ -151,7 +148,7 @@ class _LinhaFilaPublica extends StatelessWidget {
           ),
           if (avaliar != null)
             Padding(
-              padding: const EdgeInsets.only(left: 36),
+              padding: const EdgeInsets.only(left: 44),
               child: Row(
                 children: [
                   for (var estrela = 1; estrela <= 5; estrela++)
@@ -175,5 +172,44 @@ class _LinhaFilaPublica extends StatelessWidget {
         ],
       ),
     );
+    if (!meu) return linha;
+    // O seu pedido: a linha inteira com o realce de lavanda.
+    return DecoratedBox(
+      key: const ValueKey('meu-pedido-na-fila'),
+      decoration: BoxDecoration(
+        color: const Color(0x14BCB1F1),
+        borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+        border: Border.all(color: const Color(0x40BCB1F1)),
+      ),
+      child: linha,
+    );
   }
+}
+
+/// A posição na fila em mono, com dois dígitos, num círculo de vidro; as já
+/// tocadas levam um visto.
+class _MarcadorDePosicao extends StatelessWidget {
+  const _MarcadorDePosicao({required this.posicao});
+
+  final int? posicao;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 36,
+        height: 36,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0x0AFFFFFF),
+          shape: BoxShape.circle,
+          border: Border.all(color: CoresTocaEssa.bordaVidro),
+        ),
+        child: posicao == null
+            ? const Icon(Icons.check_rounded,
+                size: 18, color: CoresTocaEssa.textoSecundario)
+            : Text(
+                posicao!.toString().padLeft(2, '0'),
+                style: TipografiaTocaEssa.numeros
+                    .copyWith(fontSize: 13, color: CoresTocaEssa.roxoClaro),
+              ),
+      );
 }
