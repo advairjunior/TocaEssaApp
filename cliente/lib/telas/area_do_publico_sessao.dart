@@ -20,7 +20,10 @@ extension _SessaoAreaDoPublico on _AreaDoPublicoState {
                 ));
         });
       }
-      if (_nome.text.isEmpty) _nome.text = nomeSalvo;
+      if (_nome.text.isEmpty && nomeSalvo.isNotEmpty) {
+        _nome.text = nomeSalvo;
+        _mudarEstado(() => _nomeLembrado = true);
+      }
       final apresentacao = await _consulta;
       if (apresentacao == null) return;
       // Conta o aparelho no público da noite; se falhar, o público nem nota.

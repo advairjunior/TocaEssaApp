@@ -24,6 +24,9 @@ class _AreaDoPublicoState extends State<AreaDoPublico> {
   bool _criandoConta = false;
   bool _mostrarTodosPedidos = false;
   bool _mostrarDetalhesPedido = false;
+
+  /// Nome guardado no aparelho: aparece numa linha, sem pedir de novo.
+  bool _nomeLembrado = false;
   FormaParticipacaoPedido _formaParticipacao =
       FormaParticipacaoPedido.pedidoNormal;
   TipoPedido _tipoPedido = TipoPedido.musica;

@@ -5,7 +5,6 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
-import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 void main() {
@@ -49,13 +48,8 @@ void main() {
     // Fundo noturno com grade de pontos, sem foto: o conteúdo aparece.
     expect(find.byType(FundoNoturno), findsOneWidget);
     expect(find.text('Duo Aurora'), findsWidgets);
-    final campoNome = tester.widget<TextField>(
-      find.descendant(
-        of: find.widgetWithText(CampoTexto, 'Seu nome'),
-        matching: find.byType(TextField),
-      ),
-    );
-    expect(campoNome.controller?.text, 'Ana');
+    // Nome lembrado do aparelho: uma linha, sem pedir de novo.
+    expect(find.text('Pedindo como Ana'), findsOneWidget);
     expect(find.text('Evidências'), findsOneWidget);
     expect(find.text('Aguardando análise'), findsOneWidget);
     final cancelar = find.text('Cancelar');

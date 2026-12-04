@@ -192,6 +192,27 @@ void main() {
         findsOneWidget);
   });
 
+  testWidgets('nome lembrado vira uma linha "Pedindo como", com trocar',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'nome_do_publico': 'Ana'});
+    final requisicoes = await _abrirArea(tester);
+
+    expect(find.text('Pedindo como Ana'), findsOneWidget);
+    expect(campo('Seu nome'), findsNothing);
+
+    // Pede direto, sem digitar o nome de novo.
+    await tester.enterText(campo('Música'), 'Evidências');
+    await tester.tap(find.byTooltip('Enviar pedido'));
+    await tester.pumpAndSettle();
+    final envio = requisicoes.singleWhere(
+        (r) => r.method == 'POST' && r.url.path.endsWith('/pedidos'));
+    expect(envio.body, contains('"nomeSolicitante":"Ana"'));
+
+    await tester.tap(find.text('Trocar'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(campo('Seu nome')).controller?.text, 'Ana');
+  });
+
   testWidgets('pedido digitado é enviado ao artista', (tester) async {
     final requisicoes = await _abrirArea(tester);
 

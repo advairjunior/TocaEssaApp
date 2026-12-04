@@ -187,6 +187,12 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
   Widget _construirIdentificacao(Apresentacao apresentacao) {
     if (apresentacao.tipo == TipoApresentacao.publica &&
         _perfilPublico == null) {
+      if (_nomeLembrado) {
+        return _LinhaPedindoComo(
+          nome: _nome.text,
+          trocar: () => _mudarEstado(() => _nomeLembrado = false),
+        );
+      }
       return CampoTexto(
         rotulo: 'Seu nome',
         controlador: _nome,
@@ -244,3 +250,38 @@ String _subtituloDoPedido(Apresentacao apresentacao) =>
         ? 'O show é em ${formatarData(apresentacao.data).substring(0, 5)} · '
             'peça já a sua'
         : 'Seu pedido chega na hora para o artista.';
+
+/// "Pedindo como Ana · Trocar": o nome lembrado, numa linha de vidro.
+class _LinhaPedindoComo extends StatelessWidget {
+  const _LinhaPedindoComo({required this.nome, required this.trocar});
+
+  final String nome;
+  final VoidCallback trocar;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(EspacoTocaEssa.base,
+            EspacoTocaEssa.mini, EspacoTocaEssa.mini, EspacoTocaEssa.mini),
+        decoration: BoxDecoration(
+          color: const Color(0x0AFFFFFF),
+          borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+          border: Border.all(color: CoresTocaEssa.bordaVidro),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.account_circle_rounded,
+                size: 20, color: CoresTocaEssa.roxoClaro),
+            const SizedBox(width: EspacoTocaEssa.pequeno),
+            Expanded(
+              child: Text(
+                'Pedindo como $nome',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            TextButton(onPressed: trocar, child: const Text('Trocar')),
+          ],
+        ),
+      );
+}
