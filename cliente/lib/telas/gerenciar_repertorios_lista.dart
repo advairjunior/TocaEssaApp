@@ -10,13 +10,9 @@ class _CartaoPedidas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(EspacoTocaEssa.base),
-      decoration: BoxDecoration(
-        color: CoresTocaEssa.superficie,
-        borderRadius: BorderRadius.circular(RaioTocaEssa.cartao),
-        border: Border.all(color: CoresTocaEssa.borda),
-      ),
+    return CartaoVidro(
+      atras: const FeixesDeLuz(),
+      preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

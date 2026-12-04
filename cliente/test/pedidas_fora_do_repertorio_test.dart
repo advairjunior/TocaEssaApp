@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/gerenciar_repertorios.dart';
 
 const _comoJson = {'content-type': 'application/json; charset=utf-8'};
@@ -75,6 +76,13 @@ void main() {
     // Só as três primeiras no cartão; as outras ficam no Ver todas.
     expect(find.textContaining('Lepo Lepo'), findsNothing);
     expect(find.text('Ver as 4 e adicionar'), findsOneWidget);
+    // Vidro com luz lavanda, como os outros destaques do painel.
+    final cartao = find.ancestor(
+        of: find.text('Pedidas pelo público'),
+        matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
   });
 
   testWidgets('sem pedidas fora do acervo, o cartão não aparece',
