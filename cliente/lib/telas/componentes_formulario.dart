@@ -274,9 +274,13 @@ class CampoData extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           RotuloCampo(rotulo),
+          // Vidro, com a mesma borda fina dos campos de texto.
           Material(
-            color: CoresTocaEssa.superficieElevada,
-            borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+            color: const Color(0x0AFFFFFF),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+              side: const BorderSide(color: CoresTocaEssa.bordaVidro),
+            ),
             child: InkWell(
               onTap: tocar,
               borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
