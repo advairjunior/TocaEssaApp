@@ -120,8 +120,10 @@ class _TelaDaTvState extends State<TelaDaTv> {
         // ler de longe.
         (false, _) =>
           FundoNoturno(child: _CodigoParaConectar(codigo: _controle.codigo)),
-        (true, null) => const _Aviso(
-            titulo: 'TV conectada', texto: 'Conectada · esperando a música'),
+        (true, null) => const FundoNoturno(
+            child: _Aviso(
+                titulo: 'TV conectada',
+                texto: 'Conectada · esperando a música')),
         (true, final conteudo?) when _controle.intervalo =>
           _IntervaloNaTv(conteudo: conteudo, fotos: _controle.fotos),
         (true, final conteudo?) =>

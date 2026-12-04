@@ -183,6 +183,8 @@ void main() {
     await _abrir(tester, {'pareada': true, 'conteudo': null});
 
     expect(find.textContaining('esperando a música'), findsOneWidget);
+    // Ainda sem letra, a TV fica no fundo de palco.
+    expect(find.byType(FundoNoturno), findsOneWidget);
   });
 
   testWidgets('mostra a parte da linha, sem acordes, com a linha da vez acesa',
