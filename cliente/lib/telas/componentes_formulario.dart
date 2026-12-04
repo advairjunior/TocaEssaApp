@@ -95,6 +95,8 @@ InputDecoration decoracaoCampoTocaEssa(
     enabledBorder: borda(CoresTocaEssa.bordaVidro),
     focusedBorder: borda(CoresTocaEssa.roxoClaro, 1.2),
     contentPadding: pilula ? const EdgeInsets.fromLTRB(22, 16, 8, 16) : null,
+    // A pílula guarda a altura do botão de enviar de 48, com folga.
+    constraints: pilula ? const BoxConstraints(minHeight: 56) : null,
   );
 }
 

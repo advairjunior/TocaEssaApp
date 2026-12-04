@@ -174,6 +174,15 @@ void main() {
     final tamanho = tester.getSize(enviar);
     expect(tamanho.width, tamanho.height);
     expect(tamanho.width, greaterThanOrEqualTo(40));
+    // A pílula garante a altura (e não a fonte): o botão de 48 cabe com
+    // folga, em qualquer navegador.
+    expect(
+        tester
+            .widget<TextField>(campo('Música'))
+            .decoration
+            ?.constraints
+            ?.minHeight,
+        greaterThanOrEqualTo(56));
     // O nome vem antes do pedido: enviar é o último passo.
     expect(tester.getTopLeft(campo('Seu nome')).dy,
         lessThan(tester.getTopLeft(campo('Música')).dy));
