@@ -71,6 +71,10 @@ void main() {
     final link = tester.widget<SelectableText>(
         find.widgetWithText(SelectableText, linkDoArtista('ABC234')));
     expect(link.style?.fontFamily, 'GeistMono');
+    // O QR fica no meio do cartão.
+    final centroDoCartao = tester.getCenter(cartao).dx;
+    expect(tester.getCenter(find.byType(QrImageView)).dx,
+        moreOrLessEquals(centroDoCartao, epsilon: 1));
   });
 
   testWidgets('compartilhar manda o link do QR fixo', (tester) async {

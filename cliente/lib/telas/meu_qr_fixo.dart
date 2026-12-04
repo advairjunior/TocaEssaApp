@@ -95,14 +95,17 @@ class _MeuQrFixoState extends State<MeuQrFixo> {
           atras: const FeixesDeLuz(),
           preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.all(EspacoTocaEssa.base),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.all(EspacoTocaEssa.base),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: QrImageView(data: link, size: 220),
                 ),
-                child: QrImageView(data: link, size: 220),
               ),
               const SizedBox(height: EspacoTocaEssa.base),
               SelectableText(link,
