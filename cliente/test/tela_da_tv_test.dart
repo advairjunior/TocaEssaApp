@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/link_publico.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/tela_da_tv.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 
@@ -150,6 +151,32 @@ void main() {
     expect(find.text('K7Q2'), findsOneWidget);
     expect(find.textContaining('Conectar TV'), findsOneWidget);
     expect(_telaAcesa, 1);
+  });
+
+  testWidgets('a espera fica no fundo noturno, com o código em cartão de vidro',
+      (tester) async {
+    await _abrir(tester, {'pareada': false, 'codigo': 'K7Q2'});
+
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    final codigo = tester.widget<Text>(find.text('K7Q2'));
+    expect(codigo.style?.fontFamily, 'GeistMono');
+    expect(
+        find.ancestor(
+            of: find.text('K7Q2'), matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    // "Conectar esta TV", com TV em serifa.
+    final titulo = tester.widget<RichText>(find.descendant(
+        of: find.byWidgetPredicate((w) =>
+            w is Text && w.textSpan?.toPlainText() == 'Conectar esta TV'),
+        matching: find.byType(RichText)));
+    final familias = <String?>[];
+    titulo.text.visitChildren((span) {
+      if (span is TextSpan && span.text == 'TV') {
+        familias.add(span.style?.fontFamily);
+      }
+      return true;
+    });
+    expect(familias, ['InstrumentSerif']);
   });
 
   testWidgets('conectada sem música, espera a música', (tester) async {

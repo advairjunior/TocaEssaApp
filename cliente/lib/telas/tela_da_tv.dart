@@ -11,6 +11,7 @@ import '../infraestrutura/assinatura_tempo_real.dart';
 import '../infraestrutura/link_publico.dart';
 import '../infraestrutura/tela_acesa.dart';
 import '../tema/tema_toca_essa.dart';
+import 'componentes_vidro.dart';
 import 'controle_da_tv.dart';
 import 'tamanho_da_letra_na_tv.dart';
 
@@ -115,7 +116,10 @@ class _TelaDaTvState extends State<TelaDaTv> {
       );
 
   Widget _conteudoDaTela() => switch ((_controle.pareada, _controle.conteudo)) {
-        (false, _) => _CodigoParaConectar(codigo: _controle.codigo),
+        // Esperando, a TV fica no fundo de palco; com a letra, no liso, para
+        // ler de longe.
+        (false, _) =>
+          FundoNoturno(child: _CodigoParaConectar(codigo: _controle.codigo)),
         (true, null) => const _Aviso(
             titulo: 'TV conectada', texto: 'Conectada · esperando a música'),
         (true, final conteudo?) when _controle.intervalo =>
@@ -157,18 +161,34 @@ class _CodigoParaConectar extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Conectar esta TV',
-                    style: TextStyle(
-                        fontSize: 2.4 * u,
-                        color: CoresTocaEssa.textoSecundario)),
-                SizedBox(height: 2 * u),
-                Text(codigo ?? '····',
-                    style: TextStyle(
-                        fontSize: 12 * u,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 2 * u,
-                        color: CoresTocaEssa.texto)),
-                SizedBox(height: 2 * u),
+                Text.rich(
+                  TextSpan(children: [
+                    const TextSpan(text: 'Conectar esta '),
+                    TextSpan(
+                        text: 'TV',
+                        style: TipografiaTocaEssa.serifa
+                            .copyWith(fontSize: 4.2 * u)),
+                  ]),
+                  style: TextStyle(
+                      fontSize: 3.4 * u,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -.05 * u,
+                      color: CoresTocaEssa.texto),
+                ),
+                SizedBox(height: 2.5 * u),
+                CartaoVidro(
+                  raio: 3 * u,
+                  atras: const FeixesDeLuz(),
+                  preenchimento: EdgeInsets.symmetric(
+                      horizontal: 5 * u, vertical: 2.5 * u),
+                  child: Text(codigo ?? '····',
+                      style: TipografiaTocaEssa.numeros.copyWith(
+                          fontSize: 10 * u,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 1.6 * u,
+                          color: CoresTocaEssa.texto)),
+                ),
+                SizedBox(height: 2.5 * u),
                 Text('No celular: Mais → Letra na TV → Conectar TV',
                     style: TextStyle(
                         fontSize: 1.8 * u,
