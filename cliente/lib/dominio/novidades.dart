@@ -28,6 +28,18 @@ class Novidade {
 /// Da mais nova para a mais velha.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Visual novo: Palco Noturno',
+    texto: 'O app ganhou cara nova, escura e com luz de palco. No show, a '
+        'música tocando vira um player com o botão de finalizar no centro, '
+        'os pendentes chegam um por vez numa pilha (deslize para aceitar '
+        'ou recusar) e os pedidos abrem e pausam por um chip. No início, '
+        'os próximos shows viram ingressos que deslizam para o lado. O '
+        'público pede pelo botão dentro do campo, vê as mais pedidas da '
+        'noite e não precisa digitar o nome de novo.',
+  ),
+  Novidade(
     data: DateTime(2026, 12, 3),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'Show com mais cara de ao vivo',
