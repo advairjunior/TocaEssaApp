@@ -30,6 +30,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'O público vê o seu cartão de visita',
+    texto: 'Na aba Artista, o público vê o mesmo cartão da prévia do seu '
+        'perfil: foto, nome e apresentação, com luz de palco.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Seu perfil como cartão de visita',
     texto: 'No perfil artístico, a prévia de como o público vê virou um '
         'cartão com luz de palco, com a sua foto, o nome e a apresentação.',
