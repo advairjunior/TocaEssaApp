@@ -163,8 +163,15 @@ extension _ConstrucaoDaSetlist on _SetlistDoArtistaState {
               // Uma frase só: ao quebrar, o "·" não sobra no começo da linha.
               child: Text.rich(
                 TextSpan(children: [
+                  // O número de tocadas grande, em mono, como num placar.
                   TextSpan(
-                      text: '${_sequencia.tocadas} de $total ${_v.tocadas}',
+                      text: '${_sequencia.tocadas}',
+                      style: TipografiaTocaEssa.numeros.copyWith(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w500,
+                          color: CoresTocaEssa.texto)),
+                  TextSpan(
+                      text: ' de $total ${_v.tocadas}',
                       style: texto.titleMedium),
                   // Estimativa da lista, com ou sem horas contratadas:
                   // antes de começar, quanto ela leva; depois, o que resta.
@@ -224,12 +231,7 @@ extension _ConstrucaoDaSetlist on _SetlistDoArtistaState {
           ],
         ),
         const SizedBox(height: EspacoTocaEssa.pequeno),
-        LinearProgressIndicator(
-          value: total > 0 ? _sequencia.tocadas / total : 0,
-          minHeight: 6,
-          borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
-          color: completa ? CoresTocaEssa.sucesso : null,
-        ),
+        BarraSegmentada(total: total, feitas: _sequencia.tocadas),
         if (legenda != null) ...[
           const SizedBox(height: EspacoTocaEssa.pequeno),
           Text(legenda,

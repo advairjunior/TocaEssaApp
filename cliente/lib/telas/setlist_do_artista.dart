@@ -9,6 +9,7 @@ import '../dominio/salto_de_tom.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/abrir_url_externa.dart';
 import '../tema/tema_toca_essa.dart';
+import 'barra_segmentada.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';

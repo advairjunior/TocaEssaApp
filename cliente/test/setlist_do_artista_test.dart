@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/barra_segmentada.dart';
 import 'package:toca_essa_app/telas/componentes_palco.dart';
 import 'package:toca_essa_app/telas/setlist_do_artista.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
@@ -286,6 +287,17 @@ void main() {
     expect(find.byType(Card), findsNothing);
     expect(find.byType(Checkbox), findsNothing);
     expect(find.textContaining('1 de 3 tocadas'), findsOneWidget);
+    // Placar: o número de tocadas em mono e um traço por música.
+    final frase = tester.widget<Text>(find.textContaining('1 de 3 tocadas'));
+    final partes = <TextSpan>[];
+    frase.textSpan!.visitChildren((parte) {
+      partes.add(parte as TextSpan);
+      return true;
+    });
+    expect(partes.firstWhere((parte) => parte.text == '1').style?.fontFamily,
+        TipografiaTocaEssa.numeros.fontFamily);
+    expect(find.byKey(BarraSegmentada.chaveFeito), findsOneWidget);
+    expect(find.byKey(BarraSegmentada.chaveFalta), findsNWidgets(2));
     expect(find.byTooltip('Montar setlist'), findsOneWidget);
     expect(find.text('Trocar repertório'), findsNothing);
     expect(find.text('Próxima'), findsOneWidget);
