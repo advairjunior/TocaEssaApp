@@ -7,6 +7,7 @@ import '../infraestrutura/compartilhar_link.dart';
 import '../infraestrutura/link_publico.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
+import 'componentes_vidro.dart';
 
 /// "Meu QR fixo" no menu da conta: um QR que nunca muda, para a plaquinha,
 /// o adesivo do violão e a bio. Ele abre o show de hoje ou o próximo, e o
@@ -59,8 +60,13 @@ class _MeuQrFixoState extends State<MeuQrFixo> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Meu QR fixo')),
-        body: ConteudoMobile(filho: _conteudo(context)),
+        // O fundo de palco sobe por trás do topo: sem faixa preta.
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: const Text('Meu QR fixo'),
+        ),
+        body: FundoNoturno(child: ConteudoMobile(filho: _conteudo(context))),
       );
 
   Widget _conteudo(BuildContext context) {
@@ -83,19 +89,29 @@ class _MeuQrFixoState extends State<MeuQrFixo> {
               texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario),
         ),
         const SizedBox(height: EspacoTocaEssa.grande),
-        Center(
-          child: Container(
-            padding: const EdgeInsets.all(EspacoTocaEssa.base),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: QrImageView(data: link, size: 240),
+        // O quadro do QR continua branco: a câmera precisa do contraste.
+        CartaoVidro(
+          raio: 28,
+          atras: const FeixesDeLuz(),
+          preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(EspacoTocaEssa.base),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: QrImageView(data: link, size: 220),
+              ),
+              const SizedBox(height: EspacoTocaEssa.base),
+              SelectableText(link,
+                  textAlign: TextAlign.center,
+                  style: TipografiaTocaEssa.numeros.copyWith(
+                      fontSize: 13, color: CoresTocaEssa.textoSecundario)),
+            ],
           ),
         ),
-        const SizedBox(height: EspacoTocaEssa.base),
-        SelectableText(link,
-            textAlign: TextAlign.center, style: texto.bodyLarge),
         const SizedBox(height: EspacoTocaEssa.grande),
         FilledButton.icon(
           onPressed: () => _compartilhar(link),

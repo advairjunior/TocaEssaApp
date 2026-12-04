@@ -7,8 +7,11 @@ import 'package:http/testing.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/infraestrutura/link_publico.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/meu_qr_fixo.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+
+import 'apoio/topo_transparente.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
 
@@ -52,6 +55,22 @@ void main() {
     expect(pedidos.single.headers['Authorization'], 'Bearer tk');
     expect(find.byType(QrImageView), findsOneWidget);
     expect(find.text(linkDoArtista('ABC234')), findsOneWidget);
+  });
+
+  testWidgets('no palco: QR num cartão de vidro com luz e link em mono',
+      (tester) async {
+    await abrir(tester);
+
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    esperarTopoTransparente(tester);
+    final cartao = find.ancestor(
+        of: find.byType(QrImageView), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
+    final link = tester.widget<SelectableText>(
+        find.widgetWithText(SelectableText, linkDoArtista('ABC234')));
+    expect(link.style?.fontFamily, 'GeistMono');
   });
 
   testWidgets('compartilhar manda o link do QR fixo', (tester) async {
