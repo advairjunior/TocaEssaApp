@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
 import 'package:toca_essa_app/telas/estatisticas_da_apresentacao.dart';
 import 'package:toca_essa_app/telas/numero_que_sobe.dart';
 
@@ -67,6 +69,18 @@ void main() {
     expect(find.text('Músicas mais pedidas'), findsOneWidget);
     expect(find.text('3 pedidos'), findsOneWidget);
     expect(find.text('1 pedido'), findsOneWidget);
+  });
+
+  testWidgets('placar e ranking em mono; a mais pedida ganha a capa',
+      (tester) async {
+    await _abrir(tester);
+
+    final mono = TipografiaTocaEssa.numeros.fontFamily;
+    expect(tester.widget<Text>(find.text('8')).style?.fontFamily, mono);
+    // A primeira tem a capa no lugar do número.
+    expect(find.text('01'), findsNothing);
+    expect(tester.widget<Text>(find.text('02')).style?.fontFamily, mono);
+    expect(find.byType(CapaGerada), findsOneWidget);
   });
 
   testWidgets('dentro do painel não repete nome e data do show',

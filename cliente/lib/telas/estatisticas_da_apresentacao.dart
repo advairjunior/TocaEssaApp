@@ -9,6 +9,7 @@ import '../dominio/retrospectiva_do_artista.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/compartilhar_imagem.dart';
 import '../tema/tema_toca_essa.dart';
+import 'capa_gerada.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
 import 'componentes_memoria.dart';

@@ -12,7 +12,12 @@ class _NumeroDaFaixa extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          NumeroQueSobe(valor, estilo: texto.titleLarge),
+          // Placar: números grandes em mono.
+          NumeroQueSobe(valor,
+              estilo: TipografiaTocaEssa.numeros.copyWith(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w500,
+                  color: CoresTocaEssa.texto)),
           const SizedBox(height: 2),
           Text(
             rotulo,
@@ -50,13 +55,17 @@ class _LinhaRanking extends StatelessWidget {
       ),
       child: Row(
         children: [
+          // A mais pedida ganha a capa; as outras, a posição em mono.
           SizedBox(
-            width: 20,
-            child: Text(
-              '$posicao',
-              style:
-                  texto.titleMedium?.copyWith(color: CoresTocaEssa.roxoClaro),
-            ),
+            width: 40,
+            child: posicao == 1
+                ? CapaGerada(semente: musica.musica, tamanho: 40)
+                : Text(
+                    '$posicao'.padLeft(2, '0'),
+                    textAlign: TextAlign.center,
+                    style: TipografiaTocaEssa.numeros.copyWith(
+                        fontSize: 15, color: CoresTocaEssa.textoSecundario),
+                  ),
           ),
           const SizedBox(width: EspacoTocaEssa.base),
           Expanded(
