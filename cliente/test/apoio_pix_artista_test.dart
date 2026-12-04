@@ -51,7 +51,7 @@ void main() {
     expect(find.text('Artista'), findsOneWidget);
     await tester.tap(find.text('Artista'));
     await tester.pumpAndSettle();
-    expect(find.text('Sobre o artista'), findsOneWidget);
+    expect(find.text('Voz e violão'), findsOneWidget);
     expect(find.text('Instagram'), findsOneWidget);
     expect(find.text('WhatsApp'), findsOneWidget);
 

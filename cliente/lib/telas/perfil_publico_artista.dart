@@ -78,22 +78,29 @@ class PerfilPublicoArtista extends StatelessWidget {
           ),
           const SizedBox(height: EspacoTocaEssa.grande - 4),
         ],
-        FotoPerfilArtistico(enderecoFoto: enderecoFoto, tamanho: 112),
-        const SizedBox(height: EspacoTocaEssa.base),
-        Text(
-          perfil.nomeArtistico,
-          textAlign: TextAlign.center,
-          style: texto.headlineSmall,
-        ),
-        entreSecoes,
-        const TituloGrupo('Sobre o artista'),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: EspacoTocaEssa.mini),
-          child: Text(
-            perfil.bio?.trim().isNotEmpty == true
-                ? perfil.bio!
-                : 'Este artista ainda não escreveu uma apresentação.',
-            style: secundario,
+        // O mesmo cartão de visita que o artista vê na prévia do perfil.
+        CartaoVidro(
+          raio: 26,
+          atras: const FeixesDeLuz(),
+          preenchimento: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+          child: Column(
+            children: [
+              FotoPerfilArtistico(enderecoFoto: enderecoFoto, tamanho: 112),
+              const SizedBox(height: EspacoTocaEssa.base),
+              Text(
+                perfil.nomeArtistico,
+                textAlign: TextAlign.center,
+                style: texto.headlineSmall,
+              ),
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              Text(
+                perfil.bio?.trim().isNotEmpty == true
+                    ? perfil.bio!
+                    : 'Este artista ainda não escreveu uma apresentação.',
+                textAlign: TextAlign.center,
+                style: secundario,
+              ),
+            ],
           ),
         ),
         if (apresentacao != null) ...[
@@ -115,6 +122,7 @@ class PerfilPublicoArtista extends StatelessWidget {
                 icone: Icons.tag_rounded,
                 rotulo: 'Código',
                 valor: apresentacao!.codigo,
+                mono: true,
                 acao: Icons.copy_rounded,
                 tocar: copiarCodigo,
               ),
@@ -172,6 +180,7 @@ class _LinhaDoArtista extends StatelessWidget {
     required this.valor,
     this.acao,
     this.tocar,
+    this.mono = false,
   });
 
   final IconData icone;
@@ -179,6 +188,8 @@ class _LinhaDoArtista extends StatelessWidget {
   final String valor;
   final IconData? acao;
   final VoidCallback? tocar;
+  // Códigos em mono, como no resto do app.
+  final bool mono;
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +218,12 @@ class _LinhaDoArtista extends StatelessWidget {
                   valor,
                   textAlign: TextAlign.end,
                   overflow: TextOverflow.ellipsis,
-                  style: texto.bodyLarge,
+                  style: mono
+                      ? TipografiaTocaEssa.numeros.copyWith(
+                          fontSize: 16,
+                          letterSpacing: 2,
+                          color: CoresTocaEssa.texto)
+                      : texto.bodyLarge,
                 ),
               ),
               if (acao != null) ...[
