@@ -96,7 +96,7 @@ void main() {
     test('escolha segmentada marca a opção em vidro lavanda', () {
       final estilo = TemaTocaEssa.escuro.segmentedButtonTheme.style!;
       const marcado = {WidgetState.selected};
-      expect(estilo.backgroundColor!.resolve(marcado), const Color(0x1ABCB1F1));
+      expect(estilo.backgroundColor!.resolve(marcado), const Color(0x38BCB1F1));
       expect(estilo.foregroundColor!.resolve(marcado), const Color(0xFFE4DEFF));
       expect(
           estilo.foregroundColor!.resolve({}), CoresTocaEssa.textoSecundario);

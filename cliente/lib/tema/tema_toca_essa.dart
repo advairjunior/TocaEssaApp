@@ -224,7 +224,7 @@ abstract final class TemaTocaEssa {
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith((estados) =>
               estados.contains(WidgetState.selected)
-                  ? const Color(0x1ABCB1F1)
+                  ? const Color(0x38BCB1F1)
                   : Colors.transparent),
           foregroundColor: WidgetStateProperty.resolveWith((estados) =>
               estados.contains(WidgetState.selected)
