@@ -26,75 +26,82 @@ class _PreviaDoPerfil extends StatelessWidget {
     final secundario = texto.bodyMedium?.copyWith(
       color: CoresTocaEssa.textoSecundario,
     );
-    return Column(
-      children: [
-        Text(
-          'Como o público vê',
-          style: texto.labelMedium?.copyWith(
-            color: CoresTocaEssa.textoSecundario,
-            letterSpacing: .4,
-          ),
-        ),
-        const SizedBox(height: EspacoTocaEssa.base),
-        SizedBox.square(
-          dimension: 112,
-          child: Stack(
-            children: [
-              FotoPerfilArtistico(enderecoFoto: enderecoFoto, tamanho: 112),
-              if (perfilSalvo)
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  child: IconButton.filled(
-                    tooltip: temFoto ? 'Trocar foto' : 'Adicionar foto',
-                    onPressed: enviandoFoto ? null : trocarFoto,
-                    style: IconButton.styleFrom(
-                      backgroundColor: CoresTocaEssa.roxo,
-                      side: const BorderSide(
-                        color: CoresTocaEssa.fundo,
-                        width: 3,
-                      ),
-                    ),
-                    icon: enviandoFoto
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: CoresTocaEssa.texto,
-                            ),
-                          )
-                        : const Icon(Icons.photo_camera_rounded, size: 20),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: EspacoTocaEssa.base),
-        Text(
-          nome.isEmpty ? 'Seu nome artístico' : nome,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: texto.headlineSmall,
-        ),
-        const SizedBox(height: EspacoTocaEssa.mini),
-        Text(
-          bio.isEmpty ? 'Adicione uma breve apresentação.' : bio,
-          textAlign: TextAlign.center,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          style: secundario,
-        ),
-        if (!perfilSalvo) ...[
-          const SizedBox(height: EspacoTocaEssa.pequeno),
+    // Um cartão de visita, como o público verá: vidro com luz de palco.
+    return CartaoVidro(
+      raio: 26,
+      atras: const FeixesDeLuz(),
+      preenchimento: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+      child: Column(
+        children: [
           Text(
-            'Salve o perfil para adicionar uma foto.',
-            textAlign: TextAlign.center,
-            style: texto.labelMedium
-                ?.copyWith(color: CoresTocaEssa.textoSecundario),
+            'Como o público vê',
+            style: texto.labelMedium?.copyWith(
+              color: CoresTocaEssa.textoSecundario,
+              letterSpacing: .4,
+            ),
           ),
+          const SizedBox(height: EspacoTocaEssa.base),
+          SizedBox.square(
+            dimension: 112,
+            child: Stack(
+              children: [
+                FotoPerfilArtistico(enderecoFoto: enderecoFoto, tamanho: 112),
+                if (perfilSalvo)
+                  Positioned(
+                    right: 0,
+                    bottom: 0,
+                    child: IconButton.filled(
+                      tooltip: temFoto ? 'Trocar foto' : 'Adicionar foto',
+                      onPressed: enviandoFoto ? null : trocarFoto,
+                      // Vidro escuro com aro: lavanda sólida só no Salvar.
+                      style: IconButton.styleFrom(
+                        backgroundColor: const Color(0xFF232329),
+                        foregroundColor: CoresTocaEssa.texto,
+                        side: const BorderSide(
+                          color: CoresTocaEssa.bordaForte,
+                        ),
+                      ),
+                      icon: enviandoFoto
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: CoresTocaEssa.texto,
+                              ),
+                            )
+                          : const Icon(Icons.photo_camera_rounded, size: 20),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: EspacoTocaEssa.base),
+          Text(
+            nome.isEmpty ? 'Seu nome artístico' : nome,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: texto.headlineSmall,
+          ),
+          const SizedBox(height: EspacoTocaEssa.mini),
+          Text(
+            bio.isEmpty ? 'Adicione uma breve apresentação.' : bio,
+            textAlign: TextAlign.center,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: secundario,
+          ),
+          if (!perfilSalvo) ...[
+            const SizedBox(height: EspacoTocaEssa.pequeno),
+            Text(
+              'Salve o perfil para adicionar uma foto.',
+              textAlign: TextAlign.center,
+              style: texto.labelMedium
+                  ?.copyWith(color: CoresTocaEssa.textoSecundario),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

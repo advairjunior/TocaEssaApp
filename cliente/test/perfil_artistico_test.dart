@@ -7,6 +7,7 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
 const _contaArtistaJson =
     '{"id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","nome":"Ana","email":"ana@artista.com","criadoEm":"2026-09-03T20:00:00Z"}';
@@ -65,6 +66,23 @@ void main() {
     expect(_podeSalvar(tester), isTrue);
     // Campo e prévia mostram o novo nome.
     expect(find.text('Trio Aurora'), findsNWidgets(2));
+  });
+
+  testWidgets('a prévia é um cartão de vidro com luz; a câmera não compete',
+      (tester) async {
+    await _abrirPerfil(tester);
+
+    final cartao = find.ancestor(
+        of: find.text('Como o público vê'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
+    final camera = tester.widget<IconButton>(find.ancestor(
+        of: find.byIcon(Icons.photo_camera_rounded),
+        matching: find.byType(IconButton)));
+    final fundo = camera.style!.backgroundColor!.resolve({})!;
+    // Lavanda sólida só no Salvar.
+    expect(fundo.computeLuminance(), lessThan(.1));
   });
 
   testWidgets('campo mantém o foco quando o botão de salvar habilita',
