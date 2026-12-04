@@ -97,41 +97,11 @@ extension _PessoasDaEscala on _EscalaDoLouvorState {
       ),
       const SizedBox(height: EspacoTocaEssa.grande),
       const TituloGrupo('Como escalar'),
-      Text('Cantores por hino', style: Theme.of(context).textTheme.bodyMedium),
-      const SizedBox(height: EspacoTocaEssa.pequeno),
-      Wrap(
-        spacing: EspacoTocaEssa.pequeno,
-        runSpacing: EspacoTocaEssa.pequeno,
-        children: [
-          for (final maximo in const [null, 1, 2, 3, 4])
-            ChoiceChip(
-              label: Text(maximo == null ? 'Sem limite' : '$maximo'),
-              selected: configuracao.maximoDeCantoresPorHino == maximo,
-              onSelected: _salvando
-                  ? null
-                  : (_) => _definirConfiguracao(configuracao.copiarCom(
-                      maximoDeCantoresPorHino: () => maximo)),
-            ),
-        ],
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Todos cantam os coros'),
-        value: configuracao.corosComTodos,
-        onChanged: _salvando
-            ? null
-            : (valor) => _definirConfiguracao(
-                configuracao.copiarCom(corosComTodos: valor)),
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Coral canta nos refrões'),
-        subtitle: const Text('Quem não está no microfone canta junto.'),
-        value: configuracao.coralNosRefroes,
-        onChanged: _salvando
-            ? null
-            : (valor) => _definirConfiguracao(
-                configuracao.copiarCom(coralNosRefroes: valor)),
+      CartaoVidro(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: _comoEscalar(configuracao),
+        ),
       ),
       const SizedBox(height: EspacoTocaEssa.grande),
       Align(
@@ -144,6 +114,46 @@ extension _PessoasDaEscala on _EscalaDoLouvorState {
       ),
     ];
   }
+
+  List<Widget> _comoEscalar(ConfiguracaoDaEscala configuracao) => [
+        Text('Cantores por hino',
+            style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: EspacoTocaEssa.pequeno),
+        Wrap(
+          spacing: EspacoTocaEssa.pequeno,
+          runSpacing: EspacoTocaEssa.pequeno,
+          children: [
+            for (final maximo in const [null, 1, 2, 3, 4])
+              ChoiceChip(
+                label: Text(maximo == null ? 'Sem limite' : '$maximo'),
+                selected: configuracao.maximoDeCantoresPorHino == maximo,
+                onSelected: _salvando
+                    ? null
+                    : (_) => _definirConfiguracao(configuracao.copiarCom(
+                        maximoDeCantoresPorHino: () => maximo)),
+              ),
+          ],
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Todos cantam os coros'),
+          value: configuracao.corosComTodos,
+          onChanged: _salvando
+              ? null
+              : (valor) => _definirConfiguracao(
+                  configuracao.copiarCom(corosComTodos: valor)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Coral canta nos refrões'),
+          subtitle: const Text('Quem não está no microfone canta junto.'),
+          value: configuracao.coralNosRefroes,
+          onChanged: _salvando
+              ? null
+              : (valor) => _definirConfiguracao(
+                  configuracao.copiarCom(coralNosRefroes: valor)),
+        ),
+      ];
 }
 
 String _pontos(int pontos) => pontos == 1 ? '1 pt' : '$pontos pts';

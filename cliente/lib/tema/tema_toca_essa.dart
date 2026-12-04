@@ -255,7 +255,9 @@ abstract final class TemaTocaEssa {
       chipTheme: const ChipThemeData(
         shape: StadiumBorder(),
         backgroundColor: Colors.transparent,
-        selectedColor: Color(0x1FFFFFFF),
+        // Marcado em vidro lavanda, como a escolha segmentada.
+        selectedColor: Color(0x38BCB1F1),
+        checkmarkColor: Color(0xFFE4DEFF),
         side: BorderSide(color: CoresTocaEssa.bordaVidro),
         labelStyle: TextStyle(
             fontFamily: TipografiaTocaEssa.familia,
@@ -295,8 +297,15 @@ abstract final class TemaTocaEssa {
         color: CoresTocaEssa.roxoClaro,
         linearTrackColor: CoresTocaEssa.borda,
       ),
-      listTileTheme:
-          const ListTileThemeData(iconColor: CoresTocaEssa.roxoClaro),
+      // A descrição da linha fica em cinza e menor: o título manda.
+      listTileTheme: const ListTileThemeData(
+        iconColor: CoresTocaEssa.roxoClaro,
+        subtitleTextStyle: TextStyle(
+            fontFamily: TipografiaTocaEssa.familia,
+            fontSize: 14,
+            height: 1.35,
+            color: CoresTocaEssa.textoSecundario),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: CoresTocaEssa.superficie,
         surfaceTintColor: Colors.transparent,

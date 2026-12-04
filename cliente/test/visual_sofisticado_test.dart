@@ -93,6 +93,19 @@ void main() {
       expect(fab.foregroundColor, CoresTocaEssa.texto);
     });
 
+    test('descrição das linhas em cinza, menor que o título', () {
+      final tema = TemaTocaEssa.escuro;
+      final descricao = tema.listTileTheme.subtitleTextStyle!;
+      expect(descricao.color, CoresTocaEssa.textoSecundario);
+      expect(descricao.fontSize, 14);
+    });
+
+    test('chip marcado em vidro lavanda, como a escolha segmentada', () {
+      final chip = TemaTocaEssa.escuro.chipTheme;
+      expect(chip.selectedColor, const Color(0x38BCB1F1));
+      expect(chip.checkmarkColor, const Color(0xFFE4DEFF));
+    });
+
     test('escolha segmentada marca a opção em vidro lavanda', () {
       final estilo = TemaTocaEssa.escuro.segmentedButtonTheme.style!;
       const marcado = {WidgetState.selected};

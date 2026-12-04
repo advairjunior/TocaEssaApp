@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/escala_do_louvor.dart';
 import 'package:toca_essa_app/telas/trechos_do_louvor.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
@@ -578,6 +579,14 @@ void main() {
     expect(selecionado('2'), isTrue);
     expect(selecionado('Sem limite'), isFalse);
 
+    // As opções de como escalar ficam num cartão de vidro.
+    for (final opcao in ['Sem limite', 'Todos cantam os coros']) {
+      expect(
+          find.ancestor(
+              of: find.text(opcao), matching: find.byType(CartaoVidro)),
+          findsOneWidget,
+          reason: opcao);
+    }
     await tester.ensureVisible(find.text('Todos cantam os coros'));
     await tester.tap(find.text('Todos cantam os coros'));
     await tester.pumpAndSettle();

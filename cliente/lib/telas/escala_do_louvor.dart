@@ -8,6 +8,7 @@ import 'como_marcar_hinos.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
+import 'componentes_vidro.dart';
 import 'editor_de_cifra.dart';
 import 'trechos_do_louvor.dart';
 
