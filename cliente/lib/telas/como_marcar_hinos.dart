@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../tema/tema_toca_essa.dart';
+import 'estilo_da_cifra.dart';
 
 // Cada marcação que o app entende e o que ela faz.
 const _marcacoes = [
@@ -61,7 +62,7 @@ Future<void> mostrarComoMarcarAsPartes(BuildContext context) =>
       isScrollControlled: true,
       builder: (contexto) {
         final texto = Theme.of(contexto).textTheme;
-        const mono = TextStyle(fontFamily: 'JetBrainsMono');
+        const mono = TextStyle(fontFamily: familiaDaCifra);
         return SafeArea(
           child: ConstrainedBox(
             constraints: BoxConstraints(

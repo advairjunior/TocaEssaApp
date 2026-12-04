@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/editor_de_cifra.dart';
+import 'package:toca_essa_app/telas/estilo_da_cifra.dart';
 
 /// Abre o editor por um botão e guarda o que ele responder.
 Future<List<String?>> _abrir(WidgetTester tester,
@@ -12,9 +13,8 @@ Future<List<String?>> _abrir(WidgetTester tester,
     home: Builder(
       builder: (context) => Scaffold(
         body: TextButton(
-          onPressed: () async => respostas.add(
-              await pedirCifraEmTexto(context,
-                  titulo: 'Anjo', texto: texto, oQue: oQue)),
+          onPressed: () async => respostas.add(await pedirCifraEmTexto(context,
+              titulo: 'Anjo', texto: texto, oQue: oQue)),
           child: const Text('abrir'),
         ),
       ),
@@ -124,7 +124,7 @@ void main() {
     expect(respostas, ['C7M     D11\nFecho os olhos']);
   });
 
-  testWidgets('conferir mostra os acordes reconhecidos em roxo',
+  testWidgets('conferir mostra os acordes como no leitor, e o que não entendeu',
       (tester) async {
     _celular(tester);
     await _abrir(tester,
@@ -133,11 +133,16 @@ void main() {
     await tester.tap(find.text('Conferir'));
     await tester.pumpAndSettle();
 
-    Color? cor(String linha) => tester.widget<Text>(find.text(linha)).style?.color;
-    expect(cor('C7M        D11'), CoresTocaEssa.roxoClaro);
-    expect(cor('Fecho os olhos'), CoresTocaEssa.texto);
+    Color? cor(String linha) =>
+        tester.widget<Text>(find.text(linha)).style?.color;
+    // Mesmas cores do leitor; a linha com dúvida fica em vermelho, longe do
+    // ouro dos acordes.
+    expect(cor('C7M        D11'), CoresTocaEssa.ouro);
+    expect(cor('Fecho os olhos'), corDaLetraDaCifra);
+    expect(cor('C  G  Lá  D'), CoresTocaEssa.perigo);
     expect(find.text('Não entendi: Lá'), findsOneWidget);
     expect(find.text('1 linha para conferir'), findsOneWidget);
+    expect(cor('1 linha para conferir'), CoresTocaEssa.perigo);
     expect(tester.takeException(), isNull);
 
     // Voltar para editar mantém o texto.
@@ -145,6 +150,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
         startsWith('C7M        D11'));
+  });
+
+  testWidgets('sem dúvidas, avisa que os acordes em ouro mudam de tom',
+      (tester) async {
+    _celular(tester);
+    await _abrir(tester, texto: 'C7M        D11\nFecho os olhos');
+
+    await tester.tap(find.text('Conferir'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Acordes em ouro mudam de tom.'), findsOneWidget);
   });
 
   testWidgets('a letra do louvor tem o sumário das marcações', (tester) async {

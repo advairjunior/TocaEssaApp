@@ -107,9 +107,9 @@ flutter:
         - asset: assets/fontes/InstrumentSerif-Italic.ttf
           style: italic
     # Largura fixa: mantém os acordes alinhados no leitor de cifras.
-    - family: JetBrainsMono
+    - family: RedHatMono
       fonts:
-        - asset: assets/fontes/JetBrainsMono.ttf
+        - asset: assets/fontes/RedHatMono.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

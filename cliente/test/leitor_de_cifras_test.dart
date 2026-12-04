@@ -200,8 +200,10 @@ void main() {
     final acordes = tester.widget<Text>(find.text('G    D'));
     final letra =
         tester.widget<Text>(find.text('Quando eu digo que deixei de te amar'));
-    expect(acordes.style?.color, CoresTocaEssa.roxoClaro);
-    expect(letra.style?.color, isNot(CoresTocaEssa.roxoClaro));
+    expect(acordes.style?.color, CoresTocaEssa.ouro);
+    expect(acordes.style?.fontWeight, FontWeight.w700);
+    expect(letra.style?.color, isNot(CoresTocaEssa.ouro));
+    expect(letra.style?.fontFamily, 'RedHatMono');
   });
 
   testWidgets('setas trocam de música sem marcar nada', (tester) async {

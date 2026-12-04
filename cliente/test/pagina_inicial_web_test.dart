@@ -15,7 +15,7 @@ void main() {
     // com outra fonte, o toque num acorde caía algumas letras para o lado.
     final html = File('web/index.html').readAsStringSync();
 
-    expect(html, contains("font-family: 'JetBrainsMono'"));
-    expect(html, contains('assets/assets/fontes/JetBrainsMono.ttf'));
+    expect(html, contains("font-family: 'RedHatMono'"));
+    expect(html, contains('assets/assets/fontes/RedHatMono.ttf'));
   });
 }

@@ -71,6 +71,11 @@ bool linhaDeAcordes(String linha) {
       partes.every((parte) => acordeDaPalavra(parte) != null);
 }
 
+/// Linha só com o nome da parte ("[Refrão]"): marcador, não letra.
+bool linhaDeParte(String linha) =>
+    _rotuloDaParte.hasMatch(linha) &&
+    linha.replaceFirst(_rotuloDaParte, '').trim().isEmpty;
+
 /// Palavras que o app não entendeu numa linha que parece de acordes (dois
 /// terços ou mais são acordes). Letra e linha já reconhecida dão vazio.
 List<String> acordesNaoReconhecidos(String linha) {
@@ -135,7 +140,8 @@ String _transporLinha(String linha, int semitons) {
   final resto = linha.substring(rotulo.length);
   final pedacos = RegExp(r'(\s*)(\S+)').allMatches(resto).toList();
   final saida = StringBuffer(rotulo);
-  var ajuste = 0; // espaços a tirar (positivo) ou pôr (negativo) antes do próximo
+  var ajuste =
+      0; // espaços a tirar (positivo) ou pôr (negativo) antes do próximo
   for (final (indice, pedaco) in pedacos.indexed) {
     var espacos = pedaco[1]!.length;
     final original = pedaco[2]!;

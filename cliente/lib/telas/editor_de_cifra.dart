@@ -6,6 +6,7 @@ import '../dominio/ajustar_cifra.dart';
 import '../dominio/transpor_cifra.dart';
 import '../tema/tema_toca_essa.dart';
 import 'como_marcar_hinos.dart';
+import 'estilo_da_cifra.dart';
 
 const _tamanhoDaLetra = 15.0;
 const _alturaDaLinha = 1.35;
@@ -123,11 +124,8 @@ double _larguraDoTexto(Iterable<String> linhas, double minima) {
   return largura > minima ? largura : minima;
 }
 
-const _estiloDaCifra = TextStyle(
-  fontFamily: 'JetBrainsMono',
-  fontSize: _tamanhoDaLetra,
-  height: _alturaDaLinha,
-);
+final _estiloDaCifra =
+    estiloDaCifra(tamanho: _tamanhoDaLetra, altura: _alturaDaLinha);
 
 /// Campo sem quebra de linha: a linha comprida rola para o lado, para o
 /// acorde ficar sempre em cima da sílaba enquanto se edita.
@@ -166,7 +164,7 @@ class _CampoSemQuebra extends StatelessWidget {
                   keyboardType: TextInputType.multiline,
                   autocorrect: false,
                   enableSuggestions: false,
-                  style: _estiloDaCifra.copyWith(color: CoresTocaEssa.texto),
+                  style: _estiloDaCifra,
                   decoration: const InputDecoration(
                     hintText: 'Cole aqui a letra com os acordes',
                     filled: false,
@@ -183,7 +181,7 @@ class _CampoSemQuebra extends StatelessWidget {
       );
 }
 
-/// A cifra como o app entendeu: acordes reconhecidos em roxo e aviso nas
+/// A cifra como o app entendeu: acordes reconhecidos em ouro e aviso nas
 /// linhas que parecem de acordes mas têm algo que o app não entendeu.
 class _Conferencia extends StatelessWidget {
   const _Conferencia({required this.texto});
@@ -204,14 +202,14 @@ class _Conferencia extends StatelessWidget {
               _margem, EspacoTocaEssa.medio, _margem, 0),
           child: Text(
             switch (problemas.length) {
-              0 => 'Acordes em roxo mudam de tom.',
+              0 => 'Acordes em ouro mudam de tom.',
               1 => '1 linha para conferir',
               final n => '$n linhas para conferir',
             },
             style: textos.bodyMedium?.copyWith(
                 color: problemas.isEmpty
                     ? CoresTocaEssa.textoSecundario
-                    : CoresTocaEssa.atencao),
+                    : CoresTocaEssa.perigo),
           ),
         ),
         Expanded(
@@ -245,16 +243,15 @@ class _Conferencia extends StatelessWidget {
     return [
       Text(linha,
           softWrap: false,
-          style: _estiloDaCifra.copyWith(
-            color: linhaDeAcordes(linha)
-                ? CoresTocaEssa.roxoClaro
-                : estranhas.isEmpty
-                    ? CoresTocaEssa.texto
-                    : CoresTocaEssa.atencao,
-          )),
+          // Como no leitor; a linha com dúvida fica em vermelho, longe do
+          // ouro dos acordes.
+          style: estranhas.isEmpty
+              ? estiloDaLinhaDaCifra(linha, tamanho: _tamanhoDaLetra)
+                  .copyWith(height: _alturaDaLinha)
+              : _estiloDaCifra.copyWith(color: CoresTocaEssa.perigo)),
       if (estranhas.isNotEmpty)
         Text('Não entendi: ${estranhas.join(', ')}',
-            style: textos.bodySmall?.copyWith(color: CoresTocaEssa.atencao)),
+            style: textos.bodySmall?.copyWith(color: CoresTocaEssa.perigo)),
     ];
   }
 }

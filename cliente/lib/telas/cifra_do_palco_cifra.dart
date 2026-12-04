@@ -117,12 +117,7 @@ class _Cifra extends StatelessWidget {
   /// Linha de acordes: tocar num acorde mostra o desenho dele.
   Widget _linha(BuildContext context, String linha, double tamanho) {
     final acordes = linhaDeAcordes(linha);
-    final estilo = TextStyle(
-      fontFamily: 'JetBrainsMono',
-      fontSize: tamanho,
-      height: 1.35,
-      color: acordes ? CoresTocaEssa.roxoClaro : CoresTocaEssa.texto,
-    );
+    final estilo = estiloDaLinhaDaCifra(linha, tamanho: tamanho);
     final texto = Text(linha, softWrap: false, style: estilo);
     if (!acordes) return texto;
     return GestureDetector(

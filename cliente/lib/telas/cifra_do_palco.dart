@@ -9,6 +9,7 @@ import '../dominio/letra_da_tela.dart';
 import '../dominio/quebrar_cifra.dart';
 import '../dominio/transpor_cifra.dart';
 import '../tema/tema_toca_essa.dart';
+import 'estilo_da_cifra.dart';
 
 part 'cifra_do_palco_cifra.dart';
 part 'cifra_do_palco_acorde.dart';
