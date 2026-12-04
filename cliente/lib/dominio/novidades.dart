@@ -30,6 +30,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Acesso do artista no visual novo',
+    texto: 'A tela de entrar no painel ganhou o cartão de vidro, e criar '
+        'conta virou um botão logo abaixo do Entrar.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Perfil do público no visual novo',
     texto: 'Entrar e criar o perfil do público ficou mais claro: o formulário '
         'num cartão de vidro e o criar perfil como botão, logo abaixo.',
