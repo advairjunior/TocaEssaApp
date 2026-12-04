@@ -6,7 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/gerenciar_repertorios.dart';
 import 'package:toca_essa_app/telas/tocar_musicas.dart';
 
@@ -44,6 +47,20 @@ void main() {
     expect(find.text('2 músicas'), findsOneWidget);
     // Excluir fica dentro do repertório, longe de um toque acidental.
     expect(find.byTooltip('Excluir'), findsNothing);
+  });
+
+  testWidgets('repertório é cartão de vidro com o leque das capas',
+      (tester) async {
+    await _abrir(tester);
+
+    final cartao = find.ancestor(
+        of: find.text('Barzinho'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    // Uma capa por música, até três, como discos numa estante.
+    expect(find.descendant(of: cartao, matching: find.byType(CapaGerada)),
+        findsNWidgets(2));
+    final contagem = tester.widget<Text>(find.text('2 músicas'));
+    expect(contagem.style?.fontFamily, TipografiaTocaEssa.numeros.fontFamily);
   });
 
   testWidgets('tocar na música abre a edição; excluir fica no menu',
