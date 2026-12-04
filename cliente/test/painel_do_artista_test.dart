@@ -12,6 +12,7 @@ import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/chip_de_pedidos.dart';
+import 'package:toca_essa_app/telas/ingresso_do_show.dart';
 import 'package:toca_essa_app/telas/navegacao_flutuante.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
@@ -155,10 +156,12 @@ void main() {
         )}]',
       );
 
-      expect(tester.getTopLeft(find.text('Cantata de sábado')).dy,
-          lessThan(tester.getTopLeft(find.text('Segunda braba')).dy));
-      expect(find.text('Já passou · Bar do Zé · Pública'), findsOneWidget);
-      expect(find.text('Bar do Zé · Pública'), findsOneWidget);
+      // Próximos shows num carrossel de ingressos, da esquerda para a direita.
+      expect(find.byType(IngressoDoShow), findsNWidgets(2));
+      expect(tester.getTopLeft(find.text('Cantata de sábado')).dx,
+          lessThan(tester.getTopLeft(find.text('Segunda braba')).dx));
+      expect(find.text('JÁ PASSOU'), findsOneWidget);
+      expect(find.text('Bar do Zé · Pública'), findsNWidgets(2));
     });
 
     testWidgets('mostra o acervo e abre os repertórios', (tester) async {
@@ -299,7 +302,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('lista mostra data em bloco e tipo resumido', (tester) async {
+  testWidgets('ingresso mostra a data curta e o tipo resumido', (tester) async {
     await _abrirPainel(
       tester,
       apresentacoes: '[${_apresentacao(
@@ -310,8 +313,7 @@ void main() {
       )}]',
     );
 
-    expect(find.text('SET'), findsOneWidget);
-    expect(find.text('05'), findsOneWidget);
+    expect(find.text(dataCurtaDoDia(DateTime(2030, 9, 5))), findsOneWidget);
     expect(find.text('Bar do Zé · Resenha'), findsOneWidget);
   });
 
@@ -334,9 +336,10 @@ void main() {
       )}]',
     );
 
-    final setembro = tester.getTopLeft(find.text('Show de setembro')).dy;
-    final outubro = tester.getTopLeft(find.text('Show de outubro')).dy;
-    final dezembro = tester.getTopLeft(find.text('Show de dezembro')).dy;
+    // No carrossel, a mais próxima fica à esquerda.
+    final setembro = tester.getTopLeft(find.text('Show de setembro')).dx;
+    final outubro = tester.getTopLeft(find.text('Show de outubro')).dx;
+    final dezembro = tester.getTopLeft(find.text('Show de dezembro')).dx;
     expect(setembro, lessThan(outubro));
     expect(outubro, lessThan(dezembro));
   });

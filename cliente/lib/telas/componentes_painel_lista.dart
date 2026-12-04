@@ -67,6 +67,47 @@ class _ListaApresentacoes extends StatelessWidget {
       );
 }
 
+/// Próximos shows lado a lado, como ingressos; desliza para o lado.
+class _CarrosselDeIngressos extends StatelessWidget {
+  const _CarrosselDeIngressos({
+    required this.apresentacoes,
+    required this.jaPassou,
+    required this.abrir,
+  });
+
+  final List<Apresentacao> apresentacoes;
+  final bool Function(Apresentacao) jaPassou;
+  final ValueChanged<Apresentacao> abrir;
+
+  @override
+  Widget build(BuildContext context) {
+    final hoje = DateTime.now();
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (indice, apresentacao) in apresentacoes.indexed) ...[
+              if (indice > 0) const SizedBox(width: EspacoTocaEssa.medio),
+              IngressoDoShow(
+                data: apresentacao.data,
+                hoje: hoje,
+                nome: apresentacao.nome,
+                detalhe:
+                    '${apresentacao.local} · ${apresentacao.tipo.rotuloCurto}',
+                aviso: jaPassou(apresentacao) ? 'Já passou' : null,
+                tocar: () => abrir(apresentacao),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Resumo dos repertórios, que formam o acervo de onde saem as setlists, e,
 /// com música no acervo, o atalho para tocar sem show.
 class _LinhaDoAcervo extends StatelessWidget {

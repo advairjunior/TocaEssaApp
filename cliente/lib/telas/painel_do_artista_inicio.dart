@@ -106,6 +106,12 @@ extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
                 descricao: 'Os shows encerrados ficam guardados aqui.',
               ),
           }
+        else if (_filtroApresentacoes == _FiltroApresentacoes.proximas)
+          _CarrosselDeIngressos(
+            apresentacoes: _apresentacoesFiltradas,
+            jaPassou: _jaPassou,
+            abrir: _abrirApresentacao,
+          )
         else
           _ListaApresentacoes(
             apresentacoes: _apresentacoesFiltradas,
