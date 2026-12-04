@@ -147,22 +147,35 @@ class SeletorOpcoes<T> extends StatelessWidget {
   final T selecionado;
   final ValueChanged<T> aoSelecionar;
 
+  /// Duas por linha: em quatro colunas, títulos como "Pública" quebravam
+  /// no meio da palavra no celular.
   @override
-  Widget build(BuildContext context) => IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (indice, opcao) in opcoes.indexed) ...[
-              if (indice > 0) const SizedBox(width: EspacoTocaEssa.medio),
-              Expanded(
-                child: _CartaoOpcao(
-                  opcao: opcao,
-                  selecionada: opcao.valor == selecionado,
-                  tocar: () => aoSelecionar(opcao.valor),
-                ),
+  Widget build(BuildContext context) => Column(
+        children: [
+          for (var inicio = 0; inicio < opcoes.length; inicio += 2) ...[
+            if (inicio > 0) const SizedBox(height: EspacoTocaEssa.medio),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _celula(opcoes[inicio]),
+                  const SizedBox(width: EspacoTocaEssa.medio),
+                  if (inicio + 1 < opcoes.length)
+                    _celula(opcoes[inicio + 1])
+                  else
+                    const Spacer(),
+                ],
               ),
-            ],
+            ),
           ],
+        ],
+      );
+
+  Widget _celula(OpcaoSeletor<T> opcao) => Expanded(
+        child: _CartaoOpcao(
+          opcao: opcao,
+          selecionada: opcao.valor == selecionado,
+          tocar: () => aoSelecionar(opcao.valor),
         ),
       );
 }
