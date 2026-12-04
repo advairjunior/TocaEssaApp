@@ -30,6 +30,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Seus pedidos com capa',
+    texto: 'Na aba Pedir, cada pedido do público mostra a capa da música e '
+        'a posição na fila, no mesmo jeito da fila do show.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Convite ao Pix no visual novo',
     texto: 'O "Gostou do show?" da aba Artista ganhou o mesmo vidro com '
         'luz do cartão de visita.',
