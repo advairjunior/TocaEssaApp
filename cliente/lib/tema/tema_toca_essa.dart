@@ -103,6 +103,10 @@ abstract final class TemaTocaEssa {
       onPrimaryContainer: CoresTocaEssa.roxoClaro,
       secondary: CoresTocaEssa.roxoClaro,
       onSecondary: CoresTocaEssa.fundo,
+      // Botão tonal (setas do leitor, rolar) em vidro neutro: sem isto, caía
+      // no lavanda sólido e competia com a ação principal.
+      secondaryContainer: Color(0xFF232329),
+      onSecondaryContainer: CoresTocaEssa.texto,
       tertiary: CoresTocaEssa.rosa,
       onTertiary: CoresTocaEssa.texto,
       error: CoresTocaEssa.rosa,

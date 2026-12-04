@@ -81,6 +81,13 @@ void main() {
       expect(aro.color.a, greaterThan(.4));
     });
 
+    test('botão tonal é vidro neutro: lavanda sólida só na ação principal',
+        () {
+      final esquema = TemaTocaEssa.escuro.colorScheme;
+      expect(esquema.secondaryContainer.computeLuminance(), lessThan(.1));
+      expect(esquema.onSecondaryContainer, CoresTocaEssa.texto);
+    });
+
     test('o botão flutuante é vidro escuro, não compete com a ação', () {
       final fab = TemaTocaEssa.escuro.floatingActionButtonTheme;
       expect(fab.backgroundColor!.computeLuminance(), lessThan(.1));
