@@ -5,7 +5,9 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/navegacao_flutuante.dart';
 import 'package:toca_essa_app/telas/instalar_app.dart';
 
@@ -84,9 +86,37 @@ void main() {
     ));
     expect(senha.obscureText, isTrue);
 
+    await tester.ensureVisible(find.text('Continuar como convidado'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Continuar como convidado'));
     await tester.pumpAndSettle();
     expect(find.text('O que você quer ouvir?'), findsOneWidget);
+  });
+
+  testWidgets('acesso ao perfil em vidro, com criar perfil como ação média',
+      (tester) async {
+    await _abrirArea(tester);
+    await tester.tap(find.byTooltip('Meu perfil'));
+    await tester.pumpAndSettle();
+
+    expect(
+        find.ancestor(
+            of: find.widgetWithText(CampoTexto, 'E-mail'),
+            matching: find.byType(CartaoVidro)),
+        findsOneWidget);
+    final criar = tester.widget<OutlinedButton>(
+        find.widgetWithText(OutlinedButton, 'Criar meu perfil'));
+    expect(criar.style, EstiloDeBotao.vidroComLuz);
+    // A palavra de efeito em serifa, como no Pedir.
+    final titulo = tester.widget<Text>(find.text('Seu perfil do público'));
+    final partes = <TextSpan>[];
+    titulo.textSpan!.visitChildren((parte) {
+      partes.add(parte as TextSpan);
+      return true;
+    });
+    expect(
+        partes.firstWhere((parte) => parte.text == 'público').style?.fontFamily,
+        TipografiaTocaEssa.serifa.fontFamily);
   });
 
   testWidgets('no show público, quem entra com conta guarda o show na memória',

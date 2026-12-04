@@ -129,9 +129,19 @@ class _AcessoPerfilPublico extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          obrigatorio ? 'Entre na resenha' : 'Seu perfil do público',
-          style: texto.headlineSmall,
+        // A palavra de efeito em serifa itálica, como no Pedir.
+        Text.rich(
+          TextSpan(
+            style: texto.headlineSmall,
+            children: [
+              TextSpan(text: obrigatorio ? 'Entre na ' : 'Seu perfil do '),
+              TextSpan(
+                text: obrigatorio ? 'resenha' : 'público',
+                style: TipografiaTocaEssa.serifa.copyWith(
+                    fontSize: (texto.headlineSmall?.fontSize ?? 24) + 4),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: EspacoTocaEssa.mini),
         Text(
@@ -144,44 +154,55 @@ class _AcessoPerfilPublico extends StatelessWidget {
               texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario),
         ),
         const SizedBox(height: EspacoTocaEssa.grande),
-        if (criandoConta) ...[
-          CampoTexto(
-            rotulo: 'Seu nome',
-            controlador: nome,
-            capitalizacao: TextCapitalization.words,
-            acaoTeclado: TextInputAction.next,
+        CartaoVidro(
+          preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande - 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (criandoConta) ...[
+                CampoTexto(
+                  rotulo: 'Seu nome',
+                  controlador: nome,
+                  capitalizacao: TextCapitalization.words,
+                  acaoTeclado: TextInputAction.next,
+                ),
+                entreCampos,
+              ],
+              CampoTexto(
+                rotulo: 'E-mail',
+                controlador: email,
+                dica: 'voce@exemplo.com',
+                teclado: TextInputType.emailAddress,
+                acaoTeclado: TextInputAction.next,
+              ),
+              entreCampos,
+              CampoTexto(
+                rotulo: 'Senha',
+                controlador: senha,
+                dica: criandoConta ? 'Pelo menos 6 caracteres' : null,
+                oculto: true,
+                aoEnviar: (_) => autenticar(),
+              ),
+              const SizedBox(height: EspacoTocaEssa.grande),
+              FilledButton(
+                onPressed: autenticando ? null : autenticar,
+                child: Text(autenticando
+                    ? 'Aguarde...'
+                    : criandoConta
+                        ? 'Criar perfil e entrar'
+                        : 'Entrar'),
+              ),
+            ],
           ),
-          entreCampos,
-        ],
-        CampoTexto(
-          rotulo: 'E-mail',
-          controlador: email,
-          dica: 'voce@exemplo.com',
-          teclado: TextInputType.emailAddress,
-          acaoTeclado: TextInputAction.next,
         ),
-        entreCampos,
-        CampoTexto(
-          rotulo: 'Senha',
-          controlador: senha,
-          dica: criandoConta ? 'Pelo menos 6 caracteres' : null,
-          oculto: true,
-          aoEnviar: (_) => autenticar(),
-        ),
-        const SizedBox(height: EspacoTocaEssa.grande),
-        FilledButton(
-          onPressed: autenticando ? null : autenticar,
-          child: Text(autenticando
-              ? 'Aguarde...'
-              : criandoConta
-                  ? 'Criar perfil e entrar'
-                  : 'Entrar'),
-        ),
-        const SizedBox(height: EspacoTocaEssa.pequeno),
-        TextButton(
+        const SizedBox(height: EspacoTocaEssa.medio),
+        // Ação média: vidro com aro de luz; a lavanda sólida é o Entrar.
+        OutlinedButton(
+          style: EstiloDeBotao.vidroComLuz,
           onPressed: autenticando ? null : alternarModo,
           child: Text(criandoConta ? 'Já tenho um perfil' : 'Criar meu perfil'),
         ),
+        const SizedBox(height: EspacoTocaEssa.pequeno),
         if (!obrigatorio)
           TextButton(
             style: TextButton.styleFrom(
