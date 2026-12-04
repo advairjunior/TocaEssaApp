@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../tema/tema_toca_essa.dart';
+import 'componentes_formulario.dart';
 
 export 'componentes_conteudo.dart';
 
@@ -293,8 +294,10 @@ class CampoDeBusca extends StatelessWidget {
         builder: (context, valor, _) => TextField(
           controller: controlador,
           onChanged: aoMudar,
-          decoration: InputDecoration(
-            hintText: dica,
+          // Pílula de vidro, como os campos do público.
+          decoration: decoracaoCampoTocaEssa(dica: dica, pilula: true).copyWith(
+            contentPadding: const EdgeInsets.symmetric(vertical: 14),
+            constraints: const BoxConstraints(minHeight: 48),
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: valor.text.isEmpty
                 ? null

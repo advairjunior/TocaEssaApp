@@ -6,6 +6,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
+import 'package:toca_essa_app/telas/componentes.dart';
 import 'package:toca_essa_app/telas/tocar_musicas.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
@@ -152,9 +155,23 @@ void main() {
     expect(find.text('Aleluia'), findsOneWidget);
   });
 
-  testWidgets('cada linha mostra cantor e tom', (tester) async {
+  testWidgets('cada linha tem capa, cantor e o tom num selo em mono',
+      (tester) async {
     await _abrir(tester);
 
-    expect(find.text('Banda · Tom G'), findsOneWidget);
+    expect(find.text('Banda'), findsWidgets);
+    final tom = tester.widget<Text>(find.text('G'));
+    expect(tom.style?.fontFamily, TipografiaTocaEssa.numeros.fontFamily);
+    expect(find.byType(CapaGerada), findsWidgets);
+    expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
+  });
+
+  testWidgets('a busca é uma pílula', (tester) async {
+    await _abrir(tester);
+
+    final campo = tester.widget<TextField>(find.descendant(
+        of: find.byType(CampoDeBusca), matching: find.byType(TextField)));
+    final borda = campo.decoration!.enabledBorder as OutlineInputBorder;
+    expect(borda.borderRadius, BorderRadius.circular(RaioTocaEssa.pilula));
   });
 }

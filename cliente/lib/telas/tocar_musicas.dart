@@ -4,6 +4,7 @@ import '../dominio/modelos.dart';
 import '../infraestrutura/abrir_url_externa.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../tema/tema_toca_essa.dart';
+import 'capa_gerada.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
@@ -197,10 +198,8 @@ class _LinhaParaTocar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    final detalhes = [
-      if (musica.artista != null) musica.artista!,
-      if (musica.tom != null) 'Tom ${musica.tom}',
-    ].join(' · ');
+    final artista = musica.artista;
+    final tom = musica.tom;
     return Semantics(
       button: true,
       child: InkWell(
@@ -209,21 +208,44 @@ class _LinhaParaTocar extends StatelessWidget {
           padding: const EdgeInsets.all(EspacoTocaEssa.base),
           child: Row(
             children: [
-              const Icon(Icons.play_arrow_rounded,
-                  color: CoresTocaEssa.roxoClaro),
+              CapaGerada(semente: musica.titulo, tamanho: 44),
               const SizedBox(width: EspacoTocaEssa.base),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(musica.titulo, style: texto.titleMedium),
-                    if (detalhes.isNotEmpty)
-                      Text(detalhes,
+                    if (artista != null)
+                      Text(artista,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: texto.bodyMedium
                               ?.copyWith(color: CoresTocaEssa.textoSecundario)),
                   ],
                 ),
               ),
+              // O tom à direita, num selo em mono: lido de relance antes
+              // de começar.
+              if (tom != null) ...[
+                const SizedBox(width: EspacoTocaEssa.pequeno),
+                Tooltip(
+                  message: 'Tom $tom',
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 36),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: EspacoTocaEssa.pequeno, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0x0FFFFFFF),
+                      borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+                      border: Border.all(color: CoresTocaEssa.bordaVidro),
+                    ),
+                    child: Text(tom,
+                        textAlign: TextAlign.center,
+                        style: TipografiaTocaEssa.numeros.copyWith(
+                            fontSize: 13, color: CoresTocaEssa.roxoClaro)),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
