@@ -32,6 +32,13 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'QR fixo no visual novo',
+    texto: 'O seu QR fixo aparece num cartão com luz de palco, pronto para '
+        'imprimir ou compartilhar.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.correcao,
     titulo: 'Linhas longas da cifra inteiras',
     texto: 'A linha comprida não perde mais a última letra no leitor nem '
