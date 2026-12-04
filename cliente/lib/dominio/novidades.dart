@@ -33,6 +33,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Perfil artístico organizado em cartões',
+    texto: 'Identidade, contatos e Pix ficaram cada um no seu cartão, e a TV '
+        'conectada espera a música com a luz de palco.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Sem faixa preta no topo',
     texto: 'O acesso do artista, o perfil artístico e o perfil do participante '
         'deixam a luz de palco subir até o topo da tela.',
