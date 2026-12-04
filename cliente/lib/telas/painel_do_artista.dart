@@ -12,6 +12,7 @@ import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/baixar_arquivo.dart';
 import '../infraestrutura/link_publico.dart';
 import '../tema/tema_toca_essa.dart';
+import 'cartao_do_codigo.dart';
 import 'chip_de_pedidos.dart';
 import 'ingresso_do_show.dart';
 import 'saudacao_do_painel.dart';

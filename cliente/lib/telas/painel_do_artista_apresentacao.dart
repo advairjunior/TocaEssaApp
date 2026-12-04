@@ -164,6 +164,11 @@ extension _ApresentacaoDoPainelDoArtista on _PainelDoArtistaState {
     Apresentacao apresentacao,
   ) =>
       [
+        CartaoDoCodigo(
+          codigo: apresentacao.codigo,
+          abrir: () => _mostrarCodigo(apresentacao),
+        ),
+        const SizedBox(height: EspacoTocaEssa.grande),
         const TituloGrupo('Stories do show'),
         StoriesDoArtista(api: _api, apresentacaoId: apresentacao.id),
         const SizedBox(height: EspacoTocaEssa.grande),
@@ -184,13 +189,6 @@ extension _ApresentacaoDoPainelDoArtista on _PainelDoArtistaState {
               icone: Icons.groups_2_outlined,
               rotulo: 'Tipo',
               valor: apresentacao.tipo.rotuloCurto,
-            ),
-            _LinhaDetalhe(
-              icone: Icons.qr_code_2_rounded,
-              rotulo: 'Código público',
-              valor: apresentacao.codigo,
-              destaque: true,
-              tocar: () => _mostrarCodigo(apresentacao),
             ),
           ],
         ),

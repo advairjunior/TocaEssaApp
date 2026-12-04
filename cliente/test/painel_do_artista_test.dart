@@ -8,6 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/cartao_do_codigo.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
@@ -614,6 +616,29 @@ void main() {
     // parecia um corte no meio da tela.
     expect(tester.widget<FundoTocaEssa>(find.byType(FundoTocaEssa)).intensidade,
         IntensidadeFundoTocaEssa.cabecalho);
+  });
+
+  testWidgets('código público em cartão de vidro no topo do Mais, em mono',
+      (tester) async {
+    await _abrirPainel(
+      tester,
+      apresentacoes:
+          '[${_apresentacao(id: '1', nome: 'Show de sábado', data: '2026-09-05')}]',
+    );
+    await tester.tap(find.text('Show de sábado'));
+    await tester.pumpAndSettle();
+
+    final cartao = find.byType(CartaoDoCodigo);
+    expect(cartao, findsOneWidget);
+    expect(tester.widget<Text>(find.text('COD001')).style?.fontFamily,
+        TipografiaTocaEssa.numeros.fontFamily);
+    expect(tester.getTopLeft(cartao).dy,
+        lessThan(tester.getTopLeft(find.text('Stories do show')).dy));
+    expect(find.text('Código público'), findsNothing);
+
+    await tester.tap(cartao);
+    await tester.pumpAndSettle();
+    expect(find.byType(CartaoDoCodigo), findsNothing);
   });
 
   testWidgets(

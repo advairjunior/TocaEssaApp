@@ -147,56 +147,39 @@ class _LinhaDetalhe extends StatelessWidget {
     required this.icone,
     required this.rotulo,
     required this.valor,
-    this.destaque = false,
-    this.tocar,
   });
 
   final IconData icone;
   final String rotulo;
   final String valor;
-  final bool destaque;
-  final VoidCallback? tocar;
 
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    return InkWell(
-      onTap: tocar,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: EspacoTocaEssa.base,
-          vertical: EspacoTocaEssa.base - 2,
-        ),
-        child: Row(
-          children: [
-            Icon(icone, size: 20, color: CoresTocaEssa.roxoClaro),
-            const SizedBox(width: EspacoTocaEssa.base),
-            Text(
-              rotulo,
-              style: texto.bodyMedium
-                  ?.copyWith(color: CoresTocaEssa.textoSecundario),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: EspacoTocaEssa.base,
+        vertical: EspacoTocaEssa.base - 2,
+      ),
+      child: Row(
+        children: [
+          Icon(icone, size: 20, color: CoresTocaEssa.roxoClaro),
+          const SizedBox(width: EspacoTocaEssa.base),
+          Text(
+            rotulo,
+            style: texto.bodyMedium
+                ?.copyWith(color: CoresTocaEssa.textoSecundario),
+          ),
+          const SizedBox(width: EspacoTocaEssa.base),
+          Expanded(
+            child: Text(
+              valor,
+              textAlign: TextAlign.end,
+              overflow: TextOverflow.ellipsis,
+              style: texto.bodyLarge,
             ),
-            const SizedBox(width: EspacoTocaEssa.base),
-            Expanded(
-              child: Text(
-                valor,
-                textAlign: TextAlign.end,
-                overflow: TextOverflow.ellipsis,
-                style: destaque
-                    ? texto.titleMedium?.copyWith(
-                        color: CoresTocaEssa.roxoClaro,
-                        letterSpacing: 2,
-                      )
-                    : texto.bodyLarge,
-              ),
-            ),
-            if (tocar != null) ...[
-              const SizedBox(width: EspacoTocaEssa.mini),
-              const Icon(Icons.chevron_right_rounded,
-                  color: CoresTocaEssa.textoSecundario),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
