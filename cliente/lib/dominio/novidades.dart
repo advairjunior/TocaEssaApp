@@ -33,6 +33,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Escala do louvor no visual novo',
+    texto: 'As opções de como escalar ficaram num cartão, a escolha marcada '
+        'aparece melhor e as descrições das linhas ficaram mais discretas.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Karaokê do artista no visual novo',
     texto: 'Livre ou Roleta mostra melhor o que está marcado, e a playlist '
         'da noite virou um cartão, sem o título cortado.',
