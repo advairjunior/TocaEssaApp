@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
@@ -58,6 +59,29 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Entre no seu painel'), findsOneWidget);
+    // Mesma linguagem do perfil do público: vidro, serifa e criar conta
+    // como ação média, fora do cartão.
+    expect(find.byType(Card), findsNothing);
+    final cartao = find.ancestor(
+        of: find.widgetWithText(FilledButton, 'Entrar'),
+        matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    final criar =
+        find.widgetWithText(OutlinedButton, 'Primeiro acesso? Criar conta');
+    expect(
+        tester.widget<OutlinedButton>(criar).style, EstiloDeBotao.vidroComLuz);
+    expect(find.descendant(of: cartao, matching: criar), findsNothing);
+    final partes = <TextSpan>[];
+    tester
+        .widget<Text>(find.text('Entre no seu painel'))
+        .textSpan!
+        .visitChildren((parte) {
+      partes.add(parte as TextSpan);
+      return true;
+    });
+    expect(
+        partes.firstWhere((parte) => parte.text == 'painel').style?.fontFamily,
+        TipografiaTocaEssa.serifa.fontFamily);
     await tester.tap(find.text('Primeiro acesso? Criar conta'));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextField, 'Seu nome'), 'Ana');

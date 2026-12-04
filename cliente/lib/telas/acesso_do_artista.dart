@@ -5,6 +5,7 @@ import '../dominio/modelos.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
+import 'componentes_vidro.dart';
 import 'fundo_toca_essa.dart';
 import 'painel_do_artista.dart';
 
@@ -151,10 +152,26 @@ class _AcessoDoArtistaState extends State<AcessoDoArtista> {
               const Icon(Icons.mic_rounded,
                   size: 58, color: CoresTocaEssa.roxoClaro),
               const SizedBox(height: 14),
-              Text(
-                _criandoConta ? 'Crie seu acesso' : 'Entre no seu painel',
+              // A palavra de efeito em serifa, como no perfil do público.
+              Text.rich(
+                TextSpan(
+                  style: Theme.of(context).textTheme.headlineSmall,
+                  children: [
+                    TextSpan(
+                        text: _criandoConta ? 'Crie seu ' : 'Entre no seu '),
+                    TextSpan(
+                      text: _criandoConta ? 'acesso' : 'painel',
+                      style: TipografiaTocaEssa.serifa.copyWith(
+                          fontSize: (Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall
+                                      ?.fontSize ??
+                                  24) +
+                              4),
+                    ),
+                  ],
+                ),
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 6),
               const Text(
@@ -163,69 +180,68 @@ class _AcessoDoArtistaState extends State<AcessoDoArtista> {
                 style: TextStyle(color: CoresTocaEssa.textoSecundario),
               ),
               const SizedBox(height: 24),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (_criandoConta) ...[
-                        TextField(
-                          controller: _nome,
-                          textCapitalization: TextCapitalization.words,
-                          decoration: const InputDecoration(
-                            labelText: 'Seu nome',
-                            prefixIcon: Icon(Icons.person_outline_rounded),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
+              CartaoVidro(
+                preenchimento: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_criandoConta) ...[
                       TextField(
-                        controller: _email,
-                        keyboardType: TextInputType.emailAddress,
-                        autocorrect: false,
+                        controller: _nome,
+                        textCapitalization: TextCapitalization.words,
                         decoration: const InputDecoration(
-                          labelText: 'E-mail',
-                          prefixIcon: Icon(Icons.alternate_email_rounded),
+                          labelText: 'Seu nome',
+                          prefixIcon: Icon(Icons.person_outline_rounded),
                         ),
                       ),
                       const SizedBox(height: 12),
-                      TextField(
-                        controller: _senha,
-                        obscureText: true,
-                        enableSuggestions: false,
-                        onSubmitted: (_) => _autenticar(),
-                        decoration: const InputDecoration(
-                          labelText: 'Senha',
-                          prefixIcon: Icon(Icons.lock_outline_rounded),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      FilledButton.icon(
-                        onPressed: _autenticando ? null : _autenticar,
-                        icon: Icon(_criandoConta
-                            ? Icons.person_add_alt_1_rounded
-                            : Icons.login_rounded),
-                        label: Text(_autenticando
-                            ? 'Aguarde...'
-                            : _criandoConta
-                                ? 'Criar conta e entrar'
-                                : 'Entrar'),
-                      ),
-                      if (_autenticando) const AvisoDeDemora(),
-                      const SizedBox(height: 6),
-                      TextButton(
-                        onPressed: _autenticando
-                            ? null
-                            : () =>
-                                setState(() => _criandoConta = !_criandoConta),
-                        child: Text(_criandoConta
-                            ? 'Já tenho uma conta'
-                            : 'Primeiro acesso? Criar conta'),
-                      ),
                     ],
-                  ),
+                    TextField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      autocorrect: false,
+                      decoration: const InputDecoration(
+                        labelText: 'E-mail',
+                        prefixIcon: Icon(Icons.alternate_email_rounded),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _senha,
+                      obscureText: true,
+                      enableSuggestions: false,
+                      onSubmitted: (_) => _autenticar(),
+                      decoration: const InputDecoration(
+                        labelText: 'Senha',
+                        prefixIcon: Icon(Icons.lock_outline_rounded),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _autenticando ? null : _autenticar,
+                      icon: Icon(_criandoConta
+                          ? Icons.person_add_alt_1_rounded
+                          : Icons.login_rounded),
+                      label: Text(_autenticando
+                          ? 'Aguarde...'
+                          : _criandoConta
+                              ? 'Criar conta e entrar'
+                              : 'Entrar'),
+                    ),
+                    if (_autenticando) const AvisoDeDemora(),
+                  ],
                 ),
+              ),
+              const SizedBox(height: EspacoTocaEssa.medio),
+              // Ação média: vidro com aro; a lavanda sólida é o Entrar.
+              OutlinedButton(
+                style: EstiloDeBotao.vidroComLuz,
+                onPressed: _autenticando
+                    ? null
+                    : () => setState(() => _criandoConta = !_criandoConta),
+                child: Text(_criandoConta
+                    ? 'Já tenho uma conta'
+                    : 'Primeiro acesso? Criar conta'),
               ),
             ],
           ),
