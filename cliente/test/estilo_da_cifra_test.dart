@@ -21,6 +21,15 @@ void main() {
     expect(familiaDaCifra, 'RedHatMono');
   });
 
+  test('sem espaço extra entre as letras: a conta da largura fecha', () {
+    // O campo de texto herda 0,5 de espaçamento do tema; com ele, a linha
+    // comprida do editor quebrava e o acorde saía de cima da sílaba.
+    for (final linha in ['G   D', 'Quando eu digo', '[Refrão]']) {
+      expect(estiloDaLinhaDaCifra(linha, tamanho: 16).letterSpacing, 0);
+    }
+    expect(estiloDaCifra(tamanho: 15).letterSpacing, 0);
+  });
+
   test('acordes em ouro e negrito; letra clara; parte em cinza', () {
     final acordes = estiloDaLinhaDaCifra('G    D/F#', tamanho: 16);
     expect(acordes.color, CoresTocaEssa.ouro);

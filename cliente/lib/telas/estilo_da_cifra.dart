@@ -21,6 +21,9 @@ TextStyle estiloDaCifra({
       fontFamily: familiaDaCifra,
       fontSize: tamanho,
       height: altura,
+      // Sem o espaçamento que o campo herda do tema: cada letra ocupa 0,6
+      // do tamanho, e a conta da largura da linha fecha.
+      letterSpacing: 0,
       color: cor,
       fontWeight: peso,
       fontVariations: [FontVariation.weight(peso.value.toDouble())],
