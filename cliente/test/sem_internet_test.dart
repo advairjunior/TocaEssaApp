@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/infraestrutura/cliente_http_com_reserva.dart';
 import 'package:toca_essa_app/main.dart';
 
@@ -40,16 +41,16 @@ void main() {
   testWidgets('sem rede ao recarregar, o login continua guardado',
       (tester) async {
     final rede = _Rede()..online = false;
-    await _abrirPainel(
-        tester, ApiTocaEssa(cliente: rede.cliente, enderecoBase: 'http://teste'));
+    await _abrirPainel(tester,
+        ApiTocaEssa(cliente: rede.cliente, enderecoBase: 'http://teste'));
 
     final preferencias = await SharedPreferences.getInstance();
     expect(preferencias.getString('token_do_artista'), 'TOKEN');
   });
 
   testWidgets('token recusado pelo servidor sai do aparelho', (tester) async {
-    final cliente = MockClient((_) async =>
-        http.Response('{"mensagem":"Sessão expirada."}', 401));
+    final cliente = MockClient(
+        (_) async => http.Response('{"mensagem":"Sessão expirada."}', 401));
     await _abrirPainel(
         tester, ApiTocaEssa(cliente: cliente, enderecoBase: 'http://teste'));
 
@@ -66,7 +67,8 @@ void main() {
     await tester.runAsync(() async {
       await _abrirPainel(tester, api());
     });
-    expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+    expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+        findsOneWidget);
     expect(find.textContaining('Sem internet'), findsNothing);
 
     // Recarregar a página sem internet.
@@ -77,8 +79,9 @@ void main() {
     });
     await tester.pumpAndSettle();
 
-    expect(find.text('Olá, Duo Aurora'), findsOneWidget);
-    expect(find.textContaining('Sem internet · dados salvos às'),
+    expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
         findsOneWidget);
+    expect(
+        find.textContaining('Sem internet · dados salvos às'), findsOneWidget);
   });
 }

@@ -13,6 +13,7 @@ import '../infraestrutura/baixar_arquivo.dart';
 import '../infraestrutura/link_publico.dart';
 import '../tema/tema_toca_essa.dart';
 import 'chip_de_pedidos.dart';
+import 'saudacao_do_painel.dart';
 import 'componentes.dart';
 import 'componentes_ao_vivo.dart';
 import 'navegacao_flutuante.dart';

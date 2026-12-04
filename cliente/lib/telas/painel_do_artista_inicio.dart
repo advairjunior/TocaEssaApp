@@ -9,7 +9,8 @@ extension _InicioDoPainelDoArtista on _PainelDoArtistaState {
           // A seta levava à tela de entrada do app e confundia quem já está
           // no painel; ela agora fica no menu da conta.
           automaticallyImplyLeading: false,
-          title: Text('Olá, $_nomeDeSaudacao'),
+          toolbarHeight: 72,
+          title: SaudacaoDoPainel(nome: _nomeDeSaudacao, agora: DateTime.now()),
           actions: [
             _MenuDaConta(
               enderecoFoto: _api.enderecoArquivo(_perfil?.fotoUrl),

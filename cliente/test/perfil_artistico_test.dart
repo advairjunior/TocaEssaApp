@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 
@@ -95,7 +96,8 @@ void main() {
     await tester.tap(find.text('Descartar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+    expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+        findsOneWidget);
     await tester.tap(find.byTooltip('Minha conta'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Perfil artístico'));

@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/infraestrutura/camera_do_app.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/chip_de_pedidos.dart';
@@ -97,7 +98,8 @@ void main() {
     await _abrirPainel(tester);
 
     expect(find.byType(NavigationBar), findsNothing);
-    expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+    expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+        findsOneWidget);
     expect(find.byTooltip('Minha conta'), findsOneWidget);
     expect(find.text('Nova apresentação'), findsOneWidget);
     expect(find.text('Nenhuma apresentação ainda'), findsOneWidget);
@@ -235,7 +237,8 @@ void main() {
     expect(find.text('Conquistas'), findsOneWidget);
     await tester.tap(find.byTooltip('Voltar ao início'));
     await tester.pumpAndSettle();
-    expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+    expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+        findsOneWidget);
   });
 
   testWidgets('show ao vivo aparece em destaque e abre direto na fila',
@@ -907,7 +910,8 @@ void main() {
       await recarregar(tester, showDeHoje(status: 'Encerrada'));
 
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+      expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+          findsOneWidget);
     });
 
     testWidgets('depois de voltar ao início, abre o início', (tester) async {
@@ -918,7 +922,8 @@ void main() {
       await recarregar(tester, showDeHoje());
 
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('Olá, Duo Aurora'), findsOneWidget);
+      expect(find.text('${saudacaoDoMomento(DateTime.now())}, Duo Aurora'),
+          findsOneWidget);
     });
   });
 
