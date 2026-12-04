@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../tema/tema_toca_essa.dart';
+import 'capa_gerada.dart';
 
 /// Barra fixa no rodapé: um toque abre a cifra da próxima música, para não
 /// haver silêncio entre uma música e outra no palco. Depois do Tocar, mostra
@@ -29,41 +30,46 @@ class BarraProximaMusica extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
-    // Translúcida e desfocada, como as barras do iPhone: a lista aparece
-    // por trás.
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: _conteudo(texto),
-      ),
-    );
-  }
-
-  Widget _conteudo(TextTheme texto) {
-    return Material(
-      color: CoresTocaEssa.superficie.withValues(alpha: .78),
-      shape: const Border(
-          top: BorderSide(color: CoresTocaEssa.borda, width: .5)),
-      child: SafeArea(
-        top: false,
-        child: Align(
-          alignment: Alignment.topCenter,
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                20,
-                EspacoTocaEssa.pequeno,
-                20,
-                EspacoTocaEssa.medio,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (comecou != null) _comecou(texto),
-                  if (titulo != null) _proxima(texto),
+    // Cápsula de vidro que flutua sobre a lista, longe das bordas, como a
+    // navegação de baixo: translúcida e desfocada, a lista passa por trás.
+    return SafeArea(
+      top: false,
+      child: Align(
+        alignment: Alignment.topCenter,
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: CoresTocaEssa.bordaVidro),
+                boxShadow: const [
+                  BoxShadow(
+                      color: Color(0x99000000),
+                      blurRadius: 28,
+                      offset: Offset(0, 10)),
                 ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                  child: Material(
+                    color: const Color(0xE6141418),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 8, 10, 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (comecou != null) _comecou(texto),
+                          if (titulo != null) _proxima(texto),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -98,7 +104,7 @@ class BarraProximaMusica extends StatelessWidget {
         padding: const EdgeInsets.only(top: EspacoTocaEssa.mini),
         child: Row(
           children: [
-            const Icon(Icons.skip_next_rounded, color: CoresTocaEssa.roxoClaro),
+            CapaGerada(semente: titulo!, tamanho: 40),
             const SizedBox(width: EspacoTocaEssa.pequeno),
             Expanded(
               child: Column(

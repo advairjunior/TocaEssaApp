@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/barra_segmentada.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
 import 'package:toca_essa_app/telas/componentes_palco.dart';
 import 'package:toca_essa_app/telas/setlist_do_artista.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
@@ -454,6 +455,22 @@ void main() {
         find.ancestor(of: barra, matching: find.byType(Stack)),
         findsWidgets,
       );
+    });
+
+    testWidgets('barra Próxima é uma cápsula flutuante com a capa da música',
+        (tester) async {
+      await _abrir(tester);
+
+      final barra = find.byType(BarraProximaMusica);
+      expect(find.descendant(of: barra, matching: find.byType(CapaGerada)),
+          findsOneWidget);
+      final recorte = tester.widget<ClipRRect>(
+          find.descendant(of: barra, matching: find.byType(ClipRRect)).first);
+      expect(recorte.borderRadius, BorderRadius.circular(28));
+      // Longe das bordas, como a navegação de baixo.
+      final caixa = tester.getRect(
+          find.descendant(of: barra, matching: find.byType(ClipRRect)).first);
+      expect(caixa.left, greaterThanOrEqualTo(12));
     });
 
     testWidgets('a próxima se destaca pelo rótulo, sem fundo colorido',
