@@ -9,6 +9,7 @@ import '../tema/tema_toca_essa.dart';
 import 'cartao_do_karaoke.dart';
 import 'componentes.dart';
 import 'componentes_lista.dart';
+import 'componentes_vidro.dart';
 import 'componentes_memoria.dart';
 import 'entrar_para_guardar.dart';
 import 'escolher_musica_do_karaoke.dart';
@@ -177,15 +178,22 @@ class _NoiteDeKaraokeDaGaleraState extends State<NoiteDeKaraokeDaGalera> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(_apresentacao?.nome ?? 'Karaokê')),
-        body: _carregando
-            ? const Center(child: CircularProgressIndicator())
-            : ConteudoMobile(
-                filho: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: _token == null ? _semConta() : _naGalera(),
+        // O fundo noturno sobe por trás do topo, como na área do público.
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: Text(_apresentacao?.nome ?? 'Karaokê'),
+        ),
+        body: FundoNoturno(
+          child: _carregando
+              ? const Center(child: CircularProgressIndicator())
+              : ConteudoMobile(
+                  filho: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: _token == null ? _semConta() : _naGalera(),
+                  ),
                 ),
-              ),
+        ),
       );
 
   List<Widget> _semConta() => [

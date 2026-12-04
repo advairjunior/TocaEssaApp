@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/noite_de_karaoke_galera.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
@@ -113,6 +114,17 @@ void main() {
     expect(requisicoes.where((r) => r.url.path.endsWith('/participacoes')),
         isEmpty);
   });
+  testWidgets('a noite usa o fundo noturno, com o topo transparente',
+      (tester) async {
+    await _abrir(tester, token: null);
+
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    final andaime = tester.widget<Scaffold>(find.byType(Scaffold).first);
+    expect(andaime.extendBodyBehindAppBar, isTrue);
+    final topo = tester.widget<AppBar>(find.byType(AppBar));
+    expect(topo.backgroundColor, Colors.transparent);
+  });
+
   testWidgets('quem já cantou ganha o cartão para compartilhar',
       (tester) async {
     await _abrir(tester, placar: _placar, status: 'Encerrada');
