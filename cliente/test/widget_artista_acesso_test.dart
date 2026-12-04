@@ -10,9 +10,10 @@ import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
+import 'apoio/topo_transparente.dart';
+
 const _contaArtistaJson =
     '{"id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","nome":"Ana","email":"ana@artista.com","criadoEm":"2026-09-03T20:00:00Z"}';
-
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets('exibe as entradas pública e do artista', (tester) async {
@@ -62,6 +63,7 @@ void main() {
     // Mesma linguagem do perfil do público: vidro, serifa e criar conta
     // como ação média, fora do cartão.
     expect(find.byType(Card), findsNothing);
+    esperarTopoTransparente(tester);
     final cartao = find.ancestor(
         of: find.widgetWithText(FilledButton, 'Entrar'),
         matching: find.byType(CartaoVidro));

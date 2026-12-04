@@ -4,6 +4,7 @@ import 'package:toca_essa_app/dominio/modelos.dart';
 import 'package:toca_essa_app/telas/perfil_participante.dart';
 import 'package:toca_essa_app/telas/componentes.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
+import 'apoio/topo_transparente.dart';
 
 void main() {
   testWidgets('perfil detalhado cabe no celular e abre a foto', (tester) async {
@@ -37,6 +38,7 @@ void main() {
           ]),
       enderecoFoto: 'https://example.com/foto.png',
     )));
+    esperarTopoTransparente(tester);
     await tester.pumpAndSettle();
     expect(
       find.byType(FundoNoturno),

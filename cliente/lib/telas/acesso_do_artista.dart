@@ -140,7 +140,12 @@ class _AcessoDoArtistaState extends State<AcessoDoArtista> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Acesso do Artista')),
+      // O fundo de palco sobe por trás do topo: sem faixa preta.
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: const Text('Acesso do Artista'),
+      ),
       body: FundoTocaEssa(
         variante: VarianteFundoTocaEssa.bastidores,
         intensidade: IntensidadeFundoTocaEssa.imersiva,

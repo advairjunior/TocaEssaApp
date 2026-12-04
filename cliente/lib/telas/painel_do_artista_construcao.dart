@@ -39,7 +39,10 @@ extension _ConstrucaoPainelDoArtista on _PainelDoArtistaState {
   }
 
   Widget _construirPerfil(BuildContext context) => Scaffold(
+        // O fundo de palco sobe por trás do topo: sem faixa preta.
+        extendBodyBehindAppBar: true,
         appBar: AppBar(
+          backgroundColor: Colors.transparent,
           title: const Text('Perfil artístico'),
           leading: IconButton(
             tooltip: 'Voltar ao início',

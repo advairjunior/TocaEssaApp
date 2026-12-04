@@ -54,7 +54,12 @@ class _PerfilParticipanteState extends State<PerfilParticipante> {
     final secundario =
         texto.bodyMedium?.copyWith(color: CoresTocaEssa.textoSecundario);
     return Scaffold(
-      appBar: AppBar(title: const Text('Perfil do participante')),
+      // O fundo de palco sobe por trás do topo: sem faixa preta.
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: const Text('Perfil do participante'),
+      ),
       body: FundoTocaEssa(
         variante: VarianteFundoTocaEssa.atmosfera,
         intensidade: IntensidadeFundoTocaEssa.suave,

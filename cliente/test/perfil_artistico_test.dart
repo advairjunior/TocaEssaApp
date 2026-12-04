@@ -9,6 +9,8 @@ import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
+import 'apoio/topo_transparente.dart';
+
 const _contaArtistaJson =
     '{"id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa","nome":"Ana","email":"ana@artista.com","criadoEm":"2026-09-03T20:00:00Z"}';
 const _configuracaoJson =
@@ -56,6 +58,7 @@ void main() {
   testWidgets('salvar só habilita com alteração e a prévia acompanha',
       (tester) async {
     await _abrirPerfil(tester);
+    esperarTopoTransparente(tester);
 
     expect(_podeSalvar(tester), isFalse);
     expect(find.text('Como o público vê'), findsOneWidget);
