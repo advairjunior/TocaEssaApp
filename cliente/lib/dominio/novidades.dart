@@ -29,6 +29,13 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Seu perfil como cartão de visita',
+    texto: 'No perfil artístico, a prévia de como o público vê virou um '
+        'cartão com luz de palco, com a sua foto, o nome e a apresentação.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.correcao,
     titulo: 'Tipos de apresentação sem palavras cortadas',
     texto: 'Ao criar ou editar uma apresentação, os quatro tipos ficam em '
