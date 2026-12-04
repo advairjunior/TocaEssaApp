@@ -32,6 +32,13 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.correcao,
+    titulo: 'Linhas longas da cifra inteiras',
+    texto: 'A linha comprida não perde mais a última letra no leitor nem '
+        'quebra no editor: o acorde fica em cima da sílaba certa.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'Escolher cifra no visual novo',
     texto: 'A tela de escolher a cifra mostra a capa da música e o link num '
