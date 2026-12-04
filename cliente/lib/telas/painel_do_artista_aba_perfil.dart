@@ -77,106 +77,110 @@ extension _ConstrucaoPerfilDoArtista on _PainelDoArtistaState {
         trocarFoto: _selecionarFoto,
       ),
       entreSecoes,
-      const TituloGrupo('Identidade artística'),
-      CampoTexto(
-        rotulo: 'Nome artístico',
-        controlador: _nomeArtistico,
-        dica: 'Como o público te conhece',
-        capitalizacao: TextCapitalization.words,
-        acaoTeclado: TextInputAction.next,
-      ),
-      entreCampos,
-      CampoTexto(
-        rotulo: 'Apresentação breve',
-        controlador: _bio,
-        dica: 'Opcional. Ex.: Voz e violão, MPB e pop rock',
-        capitalizacao: TextCapitalization.sentences,
-        linhas: 3,
-      ),
+      _SecaoDoPerfil(titulo: 'Identidade artística', filhos: [
+        CampoTexto(
+          rotulo: 'Nome artístico',
+          controlador: _nomeArtistico,
+          dica: 'Como o público te conhece',
+          capitalizacao: TextCapitalization.words,
+          acaoTeclado: TextInputAction.next,
+        ),
+        entreCampos,
+        CampoTexto(
+          rotulo: 'Apresentação breve',
+          controlador: _bio,
+          dica: 'Opcional. Ex.: Voz e violão, MPB e pop rock',
+          capitalizacao: TextCapitalization.sentences,
+          linhas: 3,
+        ),
+      ]),
       entreSecoes,
-      const TituloGrupo('Contatos públicos'),
-      CampoTexto(
-        rotulo: 'Instagram',
-        controlador: _instagram,
-        dica: '@seuperfil',
-        acaoTeclado: TextInputAction.next,
-      ),
-      _InterruptorDoPerfil(
-        titulo: 'Exibir Instagram ao público',
-        valor: _exibirInstagram,
-        alterar: (valor) => _mudarEstado(() => _exibirInstagram = valor),
-      ),
-      const SizedBox(height: EspacoTocaEssa.pequeno),
-      CampoTexto(
-        rotulo: 'WhatsApp profissional',
-        controlador: _whatsapp,
-        dica: '5511999999999',
-        teclado: TextInputType.phone,
-      ),
-      _InterruptorDoPerfil(
-        titulo: 'Exibir WhatsApp ao público',
-        valor: _exibirWhatsapp,
-        alterar: (valor) => _mudarEstado(() => _exibirWhatsapp = valor),
-      ),
+      _SecaoDoPerfil(titulo: 'Contatos públicos', filhos: [
+        CampoTexto(
+          rotulo: 'Instagram',
+          controlador: _instagram,
+          dica: '@seuperfil',
+          acaoTeclado: TextInputAction.next,
+        ),
+        _InterruptorDoPerfil(
+          titulo: 'Exibir Instagram ao público',
+          valor: _exibirInstagram,
+          alterar: (valor) => _mudarEstado(() => _exibirInstagram = valor),
+        ),
+        const SizedBox(height: EspacoTocaEssa.pequeno),
+        CampoTexto(
+          rotulo: 'WhatsApp profissional',
+          controlador: _whatsapp,
+          dica: '5511999999999',
+          teclado: TextInputType.phone,
+        ),
+        _InterruptorDoPerfil(
+          titulo: 'Exibir WhatsApp ao público',
+          valor: _exibirWhatsapp,
+          alterar: (valor) => _mudarEstado(() => _exibirWhatsapp = valor),
+        ),
+      ]),
       entreSecoes,
-      const TituloGrupo('Apoio via Pix'),
-      _InterruptorDoPerfil(
-        titulo: 'Aceitar contribuições',
-        descricao: 'Voluntária, sem confirmação automática.',
-        valor: _pixAtivo,
-        alterar: (valor) => _mudarEstado(() => _pixAtivo = valor),
-      ),
-      AnimatedSize(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeInOut,
-        alignment: Alignment.topCenter,
-        child: _pixAtivo
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: EspacoTocaEssa.medio),
-                  CampoTexto(
-                    rotulo: 'Chave Pix',
-                    controlador: _pixChave,
-                    ajuda: 'Prefira uma chave aleatória. Celular com +55 e DDD',
-                  ),
-                  entreCampos,
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: CampoTexto(
-                          rotulo: 'Beneficiário',
-                          controlador: _pixNomeBeneficiario,
-                          comprimentoMaximo: 25,
-                          capitalizacao: TextCapitalization.characters,
+      _SecaoDoPerfil(titulo: 'Apoio via Pix', filhos: [
+        _InterruptorDoPerfil(
+          titulo: 'Aceitar contribuições',
+          descricao: 'Voluntária, sem confirmação automática.',
+          valor: _pixAtivo,
+          alterar: (valor) => _mudarEstado(() => _pixAtivo = valor),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeInOut,
+          alignment: Alignment.topCenter,
+          child: _pixAtivo
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: EspacoTocaEssa.medio),
+                    CampoTexto(
+                      rotulo: 'Chave Pix',
+                      controlador: _pixChave,
+                      ajuda:
+                          'Prefira uma chave aleatória. Celular com +55 e DDD',
+                    ),
+                    entreCampos,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: CampoTexto(
+                            rotulo: 'Beneficiário',
+                            controlador: _pixNomeBeneficiario,
+                            comprimentoMaximo: 25,
+                            capitalizacao: TextCapitalization.characters,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: EspacoTocaEssa.medio),
-                      Expanded(
-                        flex: 2,
-                        child: CampoTexto(
-                          rotulo: 'Cidade',
-                          controlador: _pixCidadeBeneficiario,
-                          comprimentoMaximo: 15,
-                          capitalizacao: TextCapitalization.characters,
+                        const SizedBox(width: EspacoTocaEssa.medio),
+                        Expanded(
+                          flex: 2,
+                          child: CampoTexto(
+                            rotulo: 'Cidade',
+                            controlador: _pixCidadeBeneficiario,
+                            comprimentoMaximo: 15,
+                            capitalizacao: TextCapitalization.characters,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  entreCampos,
-                  CampoTexto(
-                    rotulo: 'Mensagem de agradecimento',
-                    controlador: _pixMensagem,
-                    dica: 'Opcional',
-                    ajuda: 'Exibida ao público depois de gerar o Pix',
-                    comprimentoMaximo: 72,
-                  ),
-                ],
-              )
-            : const SizedBox(width: double.infinity),
-      ),
+                      ],
+                    ),
+                    entreCampos,
+                    CampoTexto(
+                      rotulo: 'Mensagem de agradecimento',
+                      controlador: _pixMensagem,
+                      dica: 'Opcional',
+                      ajuda: 'Exibida ao público depois de gerar o Pix',
+                      comprimentoMaximo: 72,
+                    ),
+                  ],
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ]),
       entreSecoes,
       _ProgressoDoArtista(apresentacoes: _apresentacoes),
       entreSecoes,
@@ -222,4 +226,27 @@ extension _ConstrucaoPerfilDoArtista on _PainelDoArtistaState {
       ),
     ];
   }
+}
+
+/// Seção do perfil: o título por fora e os campos dentro de um cartão de
+/// vidro, para o título não se confundir com o rótulo de cada campo.
+class _SecaoDoPerfil extends StatelessWidget {
+  const _SecaoDoPerfil({required this.titulo, required this.filhos});
+
+  final String titulo;
+  final List<Widget> filhos;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TituloGrupo(titulo),
+          CartaoVidro(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: filhos,
+            ),
+          ),
+        ],
+      );
 }

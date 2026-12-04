@@ -71,6 +71,30 @@ void main() {
     expect(find.text('Trio Aurora'), findsNWidgets(2));
   });
 
+  testWidgets('cada seção é um cartão de vidro, com o título fora dele',
+      (tester) async {
+    await _abrirPerfil(tester);
+
+    for (final campo in [
+      'Nome artístico',
+      'Instagram',
+      'Aceitar contribuições'
+    ]) {
+      expect(
+          find.ancestor(
+              of: find.text(campo).first, matching: find.byType(CartaoVidro)),
+          findsOneWidget,
+          reason: campo);
+    }
+    for (final titulo in ['Identidade artística', 'Contatos públicos']) {
+      expect(
+          find.ancestor(
+              of: find.text(titulo), matching: find.byType(CartaoVidro)),
+          findsNothing,
+          reason: titulo);
+    }
+  });
+
   testWidgets('a prévia é um cartão de vidro com luz; a câmera não compete',
       (tester) async {
     await _abrirPerfil(tester);
