@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/componentes_ao_vivo.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
@@ -154,12 +155,49 @@ void main() {
     expect(campo('Música'), findsNothing);
   });
 
+  testWidgets('enviar é o botão redondo de lavanda dentro do campo da música',
+      (tester) async {
+    await _abrirArea(tester);
+
+    final enviar = find.byTooltip('Enviar pedido');
+    expect(
+        find.descendant(
+            of: find.widgetWithText(CampoTexto, 'Música'), matching: enviar),
+        findsOneWidget);
+    expect(find.text('Enviar pedido'), findsNothing,
+        reason: 'sem o botão largo no fim do formulário');
+    final tamanho = tester.getSize(enviar);
+    expect(tamanho.width, tamanho.height);
+    expect(tamanho.width, greaterThanOrEqualTo(40));
+    // O nome vem antes do pedido: enviar é o último passo.
+    expect(tester.getTopLeft(campo('Seu nome')).dy,
+        lessThan(tester.getTopLeft(campo('Música')).dy));
+    // O campo do pedido é uma pílula.
+    final borda = tester
+        .widget<TextField>(campo('Música'))
+        .decoration
+        ?.enabledBorder as OutlineInputBorder?;
+    expect(borda?.borderRadius, BorderRadius.circular(RaioTocaEssa.pilula));
+  });
+
+  testWidgets('no alô, o envio fica no campo de quem recebe', (tester) async {
+    await _abrirArea(tester);
+    await tester.tap(find.text('Alô'));
+    await tester.pumpAndSettle();
+
+    expect(
+        find.descendant(
+            of: find.widgetWithText(CampoTexto, 'Para quem é o alô?'),
+            matching: find.byTooltip('Enviar alô')),
+        findsOneWidget);
+  });
+
   testWidgets('pedido digitado é enviado ao artista', (tester) async {
     final requisicoes = await _abrirArea(tester);
 
     await tester.enterText(campo('Música'), 'Evidências');
     await tester.enterText(campo('Seu nome'), 'Rui');
-    final enviar = find.text('Enviar pedido');
+    final enviar = find.byTooltip('Enviar pedido');
     await tester.ensureVisible(enviar);
     await tester.tap(enviar);
     await tester.pumpAndSettle();
@@ -175,7 +213,7 @@ void main() {
   Future<void> enviarPedido(WidgetTester tester) async {
     await tester.enterText(campo('Música'), 'Evidências');
     await tester.enterText(campo('Seu nome'), 'Rui');
-    final enviar = find.text('Enviar pedido');
+    final enviar = find.byTooltip('Enviar pedido');
     await tester.ensureVisible(enviar);
     await tester.tap(enviar);
     await tester.pumpAndSettle();
@@ -211,7 +249,7 @@ void main() {
         isNot('Opcional'));
     await tester.enterText(campo('Música'), 'Evidências');
     await tester.enterText(campo('Seu nome'), 'a');
-    final enviar = find.text('Enviar pedido');
+    final enviar = find.byTooltip('Enviar pedido');
     await tester.ensureVisible(enviar);
     await tester.tap(enviar);
     await tester.pumpAndSettle();
@@ -229,7 +267,7 @@ void main() {
     await tester.tap(find.text('Alô'));
     await tester.pumpAndSettle();
     await tester.enterText(campo('Para quem é o alô?'), 'Bia');
-    final enviar = find.text('Enviar alô');
+    final enviar = find.byTooltip('Enviar alô');
     await tester.ensureVisible(enviar);
     await tester.tap(enviar);
     await tester.pumpAndSettle();

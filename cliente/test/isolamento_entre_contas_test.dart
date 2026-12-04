@@ -134,7 +134,7 @@ void main() {
           matching: find.byType(TextField),
         ),
         'Nova da Bia');
-    final enviar = find.text('Enviar pedido');
+    final enviar = find.byTooltip('Enviar pedido');
     await tester.ensureVisible(enviar);
     await tester.tap(enviar);
     await tester.pumpAndSettle();

@@ -59,6 +59,9 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
           ],
         ),
         const SizedBox(height: EspacoTocaEssa.grande - 4),
+        // Quem pede vem antes: o envio, dentro do campo, é o último passo.
+        _construirIdentificacao(apresentacao),
+        const SizedBox(height: EspacoTocaEssa.base + 4),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           child: Column(
@@ -69,23 +72,29 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
                 : _construirCamposMusica(ehResenha),
           ),
         ),
-        const SizedBox(height: EspacoTocaEssa.base + 4),
-        _construirIdentificacao(apresentacao),
-        const SizedBox(height: EspacoTocaEssa.grande),
-        FilledButton.icon(
-          onPressed: _enviando ? null : _pedirMusica,
-          icon: Icon(ehAlo ? Icons.campaign_rounded : Icons.send_rounded),
-          label: Text(
-            _enviando
-                ? 'Enviando...'
-                : ehAlo
-                    ? 'Enviar alô'
-                    : 'Enviar pedido',
-          ),
-        ),
       ],
     );
   }
+
+  /// O único botão de lavanda da tela: redondo, dentro do campo do pedido.
+  Widget _botaoEnviar(String dica) => Padding(
+        padding: const EdgeInsets.only(right: 6),
+        child: IconButton.filled(
+          tooltip: _enviando ? 'Enviando...' : dica,
+          onPressed: _enviando ? null : _pedirMusica,
+          style: IconButton.styleFrom(
+            fixedSize: const Size.square(48),
+            backgroundColor: CoresTocaEssa.roxoClaro,
+            foregroundColor: CoresTocaEssa.sobreLavanda,
+          ),
+          icon: _enviando
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: CoresTocaEssa.sobreLavanda))
+              : const Icon(Icons.arrow_upward_rounded),
+        ),
+      );
 
   Widget _alternarDetalhes(String mostrar, String ocultar) => Align(
         alignment: Alignment.centerLeft,
@@ -110,6 +119,8 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
           dica: 'Nome da música',
           capitalizacao: TextCapitalization.sentences,
           acaoTeclado: TextInputAction.next,
+          pilula: true,
+          sufixo: _botaoEnviar('Enviar pedido'),
         ),
         const SizedBox(height: EspacoTocaEssa.base),
         CampoTexto(
@@ -157,6 +168,8 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
           controlador: _destinatarioAlo,
           dica: 'Ex.: João, mesa 8 ou aniversariante',
           capitalizacao: TextCapitalization.words,
+          pilula: true,
+          sufixo: _botaoEnviar('Enviar alô'),
         ),
         const SizedBox(height: EspacoTocaEssa.pequeno),
         _alternarDetalhes('Adicionar mensagem', 'Ocultar mensagem'),

@@ -22,6 +22,7 @@ class CampoTexto extends StatelessWidget {
     this.oculto = false,
     this.focoAutomatico = false,
     this.sufixo,
+    this.pilula = false,
   });
 
   final String rotulo;
@@ -44,6 +45,9 @@ class CampoTexto extends StatelessWidget {
   /// Ação ao fim do campo, como colar ou limpar.
   final Widget? sufixo;
 
+  /// Campo arredondado nas pontas, para o pedido com o envio dentro.
+  final bool pilula;
+
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,17 +66,20 @@ class CampoTexto extends StatelessWidget {
             autocorrect: !oculto,
             enableSuggestions: !oculto,
             maxLength: comprimentoMaximo,
-            decoration: decoracaoCampoTocaEssa(dica: dica, ajuda: ajuda)
-                .copyWith(suffixIcon: sufixo),
+            decoration:
+                decoracaoCampoTocaEssa(dica: dica, ajuda: ajuda, pilula: pilula)
+                    .copyWith(suffixIcon: sufixo),
           ),
         ],
       );
 }
 
-InputDecoration decoracaoCampoTocaEssa({String? dica, String? ajuda}) {
+InputDecoration decoracaoCampoTocaEssa(
+    {String? dica, String? ajuda, bool pilula = false}) {
   OutlineInputBorder borda(Color cor, [double largura = 1]) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RaioTocaEssa.campo),
+        borderRadius: BorderRadius.circular(
+            pilula ? RaioTocaEssa.pilula : RaioTocaEssa.campo),
         borderSide: BorderSide(color: cor, width: largura),
       );
   return InputDecoration(
@@ -87,6 +94,7 @@ InputDecoration decoracaoCampoTocaEssa({String? dica, String? ajuda}) {
     border: borda(CoresTocaEssa.bordaVidro),
     enabledBorder: borda(CoresTocaEssa.bordaVidro),
     focusedBorder: borda(CoresTocaEssa.roxoClaro, 1.2),
+    contentPadding: pilula ? const EdgeInsets.fromLTRB(22, 16, 8, 16) : null,
   );
 }
 
