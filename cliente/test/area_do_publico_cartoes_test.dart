@@ -4,7 +4,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
+import 'package:toca_essa_app/telas/capa_gerada.dart';
 
 String _apresentacao(String tipo) =>
     '{"id":"22222222-2222-2222-2222-222222222222","nome":"Noite Acústica","data":"2026-09-03","local":"Café Central","codigo":"A1B2C3","perfilArtistico":{"id":"11111111-1111-1111-1111-111111111111","nomeArtistico":"Duo Aurora","bio":null},"pedidosAbertos":true,"status":"EmAndamento","tipo":"$tipo"}';
@@ -48,6 +50,14 @@ void main() {
     expect(find.text('Posição 2 na fila · ≈ 6 min'), findsOneWidget);
     expect(find.text('Eu canto · Tom G'), findsNWidgets(2));
     expect(find.text('Cancelar'), findsOneWidget);
+    // Mesmo vocabulário da fila: capa no lugar da bolinha, posição em mono.
+    expect(find.byType(CapaGerada), findsNWidgets(2));
+    expect(
+        tester
+            .widget<Text>(find.text('Posição 2 na fila · ≈ 6 min'))
+            .style
+            ?.fontFamily,
+        TipografiaTocaEssa.numeros.fontFamily);
   });
 
   testWidgets('galera aparece em lista agrupada destacando você',

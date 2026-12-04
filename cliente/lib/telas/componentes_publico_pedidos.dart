@@ -41,14 +41,20 @@ class _LinhaMeuPedido extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 7),
-            child: Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(color: _cor, shape: BoxShape.circle),
-            ),
-          ),
+          // A capa da música, como na fila; o alô ganha um disco de vidro.
+          if (pedido.tipo == TipoPedido.alo)
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: CoresTocaEssa.bordaForte),
+              ),
+              child: const Icon(Icons.campaign_rounded,
+                  size: 20, color: CoresTocaEssa.roxoClaro),
+            )
+          else
+            CapaGerada(semente: pedido.musica, tamanho: 40),
           const SizedBox(width: EspacoTocaEssa.medio),
           Expanded(
             child: Column(
@@ -73,8 +79,8 @@ class _LinhaMeuPedido extends StatelessWidget {
                         ? 'É a próxima da fila!'
                         : 'Posição ${pedido.posicao} na fila · '
                             '≈ ${pedido.posicao! * 3} min',
-                    style: texto.labelMedium
-                        ?.copyWith(color: CoresTocaEssa.roxoClaro),
+                    style: TipografiaTocaEssa.numeros
+                        .copyWith(fontSize: 12, color: CoresTocaEssa.roxoClaro),
                   ),
                 if (detalhes.isNotEmpty)
                   Text(detalhes, style: texto.labelMedium),
