@@ -30,6 +30,8 @@ class BarraSegmentada extends StatelessWidget {
     return SizedBox(
       height: 6,
       child: Row(
+        // Os traços ocupam a altura toda; sem isto, ficavam com 0.
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < total; i++) ...[
             if (i > 0) const SizedBox(width: 3),

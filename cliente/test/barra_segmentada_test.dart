@@ -30,6 +30,9 @@ void main() {
     // Os que faltam aparecem no fundo escuro (antes sumiam: 9% de branco).
     final falta = _cor(tester, find.byKey(BarraSegmentada.chaveFalta).first)!;
     expect(falta.a, greaterThanOrEqualTo(.15));
+    // Cada traço tem altura de verdade (antes, 0: sumia na tela).
+    expect(tester.getSize(feitos.first).height, 6);
+    expect(tester.getSize(feitos.first).width, greaterThan(10));
   });
 
   testWidgets('completa, os traços ficam verdes', (tester) async {
