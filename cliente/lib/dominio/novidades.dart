@@ -33,6 +33,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Escolher cifra no visual novo',
+    texto: 'A tela de escolher a cifra mostra a capa da música e o link num '
+        'cartão, com o fundo de palco.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 4),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Perfil artístico organizado em cartões',
     texto: 'Identidade, contatos e Pix ficaram cada um no seu cartão, e a TV '
         'conectada espera a música com a luz de palco.',
