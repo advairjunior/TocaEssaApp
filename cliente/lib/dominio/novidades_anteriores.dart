@@ -3,6 +3,90 @@ import 'novidades.dart';
 /// Novidades de antes de dezembro de 2026, da mais nova para a mais velha.
 final novidadesAnteriores = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Show com mais cara de ao vivo',
+    texto: 'A música tocando ganha barra de progresso e equalizador, para '
+        'você e para o público, e o Ao vivo pulsa. Os pedidos pendentes '
+        'ficam compactos (as recusas estão no ⋯), os números das '
+        'estatísticas sobem ao abrir e, na aba Pedir, o público vê o que '
+        'está tocando antes de pedir.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Resumo no fim do show',
+    texto: 'Ao encerrar o show, o celular avisa como foi a noite: músicas '
+        'tocadas, pedidos e a nota do público. Vale também para o show '
+        'esquecido aberto que encerra sozinho.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Relógio do show avisa com a tela apagada',
+    texto: 'Com "Avisar pedidos novos" ligado, o celular também avisa quando '
+        'faltam 30 e 10 minutos do tempo contratado e quando ele acaba, '
+        'mesmo no bolso.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Músicas esquecidas',
+    texto: 'No Montar setlist, o chip "Esquecidas" junta as músicas do seu '
+        'acervo que você não toca há mais de 3 meses, com quando foi a '
+        'última vez. Bom para variar o show.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Aviso de salto de tom',
+    texto: 'Ao editar a setlist, a música cujo tom fica longe do da anterior '
+        '(como G e depois C#) mostra "Salto de tom". Arraste para uma ordem '
+        'mais suave, se quiser.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Show esquecido aberto encerra sozinho',
+    texto: 'Se o show ficar aberto 3 horas depois das horas contratadas (ou '
+        'de 4 horas, sem contrato) sem nenhum pedido, ele encerra sozinho. '
+        'O fim fica na hora do contrato, para não estragar o seu ritmo médio.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Rolagem no ritmo da música',
+    texto: 'Na música em que você ainda não escolheu velocidade, a rolagem '
+        'automática mostra "auto" e passa a cifra inteira no tempo que as '
+        'suas músicas costumam durar. Mexeu na velocidade, vale a sua.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Aviso de pedido novo no celular',
+    texto: 'Em Perfil, ligue "Avisar pedidos novos": o celular avisa cada '
+        'pedido mesmo com o app fechado. No iPhone, o app precisa estar '
+        'instalado na Tela de Início. E quem pede pode tocar em "Me avisar '
+        'quando tocar".',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Completar a setlist até as horas contratadas',
+    texto: 'No Montar setlist de um show com horas contratadas, "Completar '
+        'até 3h" marca as músicas que faltam: primeiro as pedidas para este '
+        'show, depois os seus repertórios na ordem, no seu ritmo médio. '
+        'Confira e toque em Adicionar.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 3),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'O app abre mesmo sem internet',
+    texto: 'Depois de abrir o TocaEssa uma vez com internet, ele abre de novo '
+        'mesmo se a rede cair no show, inclusive ao recarregar a página, com '
+        'as suas setlists e cifras guardadas.',
+  ),
+  Novidade(
     data: DateTime(2026, 11, 3),
     tipo: TipoDeNovidade.novo,
     titulo: 'QR fixo e pedidos antes do show',
