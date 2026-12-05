@@ -9,6 +9,8 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/area_do_publico.dart';
 import 'package:toca_essa_app/telas/artista_pelo_qr.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
 
@@ -73,6 +75,17 @@ void main() {
     expect(find.text('Nenhum show agendado agora'), findsOneWidget);
     expect(find.text('Instagram'), findsOneWidget);
     expect(find.text('WhatsApp'), findsNothing);
+
+    // No palco: o artista num cartão de vidro com luz; contatos em vidro.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    final cartao = find.ancestor(
+        of: find.text('Advair'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
+    final instagram = tester.widget<OutlinedButton>(find.ancestor(
+        of: find.text('Instagram'), matching: find.byType(OutlinedButton)));
+    expect(instagram.style, EstiloDeBotao.vidroComLuz);
   });
 
   testWidgets('código desconhecido avisa', (tester) async {

@@ -5,6 +5,7 @@ import '../infraestrutura/api_toca_essa.dart';
 import '../tema/tema_toca_essa.dart';
 import 'area_do_publico.dart';
 import 'componentes.dart';
+import 'componentes_vidro.dart';
 import 'fundo_toca_essa.dart';
 
 /// O link `#/a/<código>` do QR fixo do artista (plaquinha, adesivo, bio).
@@ -100,26 +101,42 @@ class _SemShow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: CircleAvatar(
-            radius: 48,
-            backgroundColor: CoresTocaEssa.superficieElevada,
-            foregroundImage: foto == null ? null : NetworkImage(foto!),
-            child: const Icon(Icons.mic_rounded,
-                size: 40, color: CoresTocaEssa.roxoClaro),
+        // O artista num cartão com luz de palco; os contatos ficam abaixo.
+        CartaoVidro(
+          raio: 28,
+          atras: const FeixesDeLuz(),
+          preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(3),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0x66BCB1F1),
+                ),
+                child: CircleAvatar(
+                  radius: 48,
+                  backgroundColor: CoresTocaEssa.superficieElevada,
+                  foregroundImage: foto == null ? null : NetworkImage(foto!),
+                  child: const Icon(Icons.mic_rounded,
+                      size: 40, color: CoresTocaEssa.roxoClaro),
+                ),
+              ),
+              const SizedBox(height: EspacoTocaEssa.medio),
+              Text(artista.nomeArtistico,
+                  textAlign: TextAlign.center, style: tema.headlineSmall),
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              Text('Nenhum show agendado agora',
+                  textAlign: TextAlign.center,
+                  style: tema.bodyMedium
+                      ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+            ],
           ),
         ),
-        const SizedBox(height: EspacoTocaEssa.medio),
-        Text(artista.nomeArtistico,
-            textAlign: TextAlign.center, style: tema.headlineSmall),
-        const SizedBox(height: EspacoTocaEssa.pequeno),
-        Text('Nenhum show agendado agora',
-            textAlign: TextAlign.center,
-            style: tema.bodyMedium
-                ?.copyWith(color: CoresTocaEssa.textoSecundario)),
         const SizedBox(height: EspacoTocaEssa.grande),
         if (instagram != null)
           OutlinedButton.icon(
+            style: EstiloDeBotao.vidroComLuz,
             onPressed: () => abrirUrlExterna(Uri.https(
                 'instagram.com', '/${usuarioDoInstagram(instagram)}')),
             icon: const Icon(Icons.camera_alt_outlined),
@@ -129,6 +146,7 @@ class _SemShow extends StatelessWidget {
           const SizedBox(height: EspacoTocaEssa.pequeno),
         if (whatsapp != null)
           OutlinedButton.icon(
+            style: EstiloDeBotao.vidroComLuz,
             onPressed: () => abrirUrlExterna(Uri.https(
                 'wa.me', '/${whatsapp.replaceAll(RegExp(r'\D'), '')}')),
             icon: const Icon(Icons.chat_outlined),
