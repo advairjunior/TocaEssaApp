@@ -43,12 +43,16 @@
       text-align: center; font-family: 'Geist', system-ui, sans-serif; color: #A1A1AA;
     }
     #carregando-toca-essa b { font-size: 18px; color: #FFFFFF; font-weight: 600; }
-    #carregando-toca-essa .roda {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 3px solid #27272A; border-top-color: #B781FF;
-      animation: gira 0.9s linear infinite;
+    /* Barra fina que anda com o que já chegou: no 4G fraco do bar a espera
+       é de uns 14 s, e ver andar segura a pessoa até o app abrir. */
+    #barra-do-carregamento {
+      width: 220px; height: 4px; border-radius: 4px; background: #27272A;
+      overflow: hidden;
     }
-    @keyframes gira { to { transform: rotate(360deg); } }
+    #barra-do-carregamento > div {
+      width: 0; height: 100%; border-radius: 4px; background: #BCB1F1;
+      transition: width 0.25s linear;
+    }
     /* O editor de cifra usa um campo do navegador por baixo do Flutter, e no
        iPhone é ele que põe o cursor: com a mesma fonte, o toque cai na letra
        certa. */
@@ -68,15 +72,57 @@
 <body>
   <!-- Enquanto o Flutter carrega (e o servidor acorda, se estava dormindo). -->
   <div id="carregando-toca-essa">
-    <div class="roda"></div>
     <b>Carregando o aplicativo TocaEssa, aguarde…</b>
+    <div id="barra-do-carregamento" role="progressbar" aria-label="Carregando"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
     <span>Na primeira vez do dia pode levar até 1 minuto.</span>
   </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var aviso = document.getElementById('carregando-toca-essa');
-      if (aviso) aviso.remove();
-    });
+    (function () {
+      var barra = document.getElementById('barra-do-carregamento');
+      var cheio = barra.firstElementChild;
+      // Peso de cada parte grande no download: o motor do Flutter é a maior.
+      var partes = [
+        { trecho: 'main.dart.js', peso: 35, chegou: false },
+        { trecho: 'canvaskit.wasm', peso: 55, chegou: false }
+      ];
+      var inicio = 5; // a página já chegou
+      var teto = 95;  // o resto fica para a primeira tela desenhada
+      var mostrado = inicio;
+      function piso() {
+        return partes.reduce(function (soma, parte) {
+          return soma + (parte.chegou ? parte.peso : 0);
+        }, inicio);
+      }
+      function desenhar(valor) {
+        mostrado = valor;
+        cheio.style.width = valor + '%';
+        barra.setAttribute('aria-valuenow', String(Math.round(valor)));
+      }
+      desenhar(inicio);
+      // Entre uma chegada e outra, anda devagar rumo ao teto sem chegar lá.
+      var relogio = setInterval(function () {
+        desenhar(Math.min(teto, Math.max(piso(), mostrado + (teto - mostrado) * 0.025)));
+      }, 250);
+      // Cada parte grande que termina de baixar empurra a barra até o seu piso.
+      if ('PerformanceObserver' in window) {
+        new PerformanceObserver(function (lista) {
+          lista.getEntries().forEach(function (recurso) {
+            partes.forEach(function (parte) {
+              if (recurso.name.indexOf(parte.trecho) !== -1) parte.chegou = true;
+            });
+          });
+        }).observe({ type: 'resource', buffered: true });
+      }
+      window.addEventListener('flutter-first-frame', function () {
+        clearInterval(relogio);
+        desenhar(100);
+        setTimeout(function () {
+          var aviso = document.getElementById('carregando-toca-essa');
+          if (aviso) aviso.remove();
+        }, 150);
+      });
+    })();
   </script>
   <!-- Chrome e Android avisam que dá para instalar antes de o Flutter abrir:
        o pedido fica guardado para o "Instalar no celular" dos perfis. -->
