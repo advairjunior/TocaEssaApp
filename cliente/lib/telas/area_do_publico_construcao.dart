@@ -117,7 +117,10 @@ extension _ConstrucaoAreaDoPublico on _AreaDoPublicoState {
                 return _MensagemPublica(
                   icone: Icons.wifi_off_rounded,
                   titulo: 'Não foi possível conectar',
-                  descricao: snapshot.error.toString(),
+                  // Mensagem do servidor, sim; erro técnico da rede, não.
+                  descricao: snapshot.error is FalhaNaApi
+                      ? snapshot.error.toString()
+                      : 'Confira a internet e tente de novo.',
                 );
               }
               final apresentacao = snapshot.data;

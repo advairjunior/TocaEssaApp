@@ -67,6 +67,19 @@ class _AreaDoPublicoState extends State<AreaDoPublico> {
     return null;
   }
 
+  /// A fila do show, buscada depois da consulta. Sem servidor, ela falha junto
+  /// com a consulta e a tela mostra o aviso da consulta: o erro da fila não
+  /// fica solto.
+  Future<List<PedidoMusical>> _filaDepoisDaConsulta() {
+    final fila = _consulta.then<List<PedidoMusical>>((apresentacao) =>
+        apresentacao == null
+            ? <PedidoMusical>[]
+            : widget.api.listarFilaPublica(widget.codigoInicial,
+                identificadorAvaliador: _identificadorAvaliador));
+    fila.then((_) {}, onError: (_) {});
+    return fila;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -84,10 +97,7 @@ class _AreaDoPublicoState extends State<AreaDoPublico> {
       }
       return apresentacao;
     });
-    _fila = _consulta.then((apresentacao) => apresentacao == null
-        ? <PedidoMusical>[]
-        : widget.api.listarFilaPublica(widget.codigoInicial,
-            identificadorAvaliador: _identificadorAvaliador));
+    _fila = _filaDepoisDaConsulta();
     // Reserva do tempo real (que avisa na hora): confere a cada minuto.
     // Com o salão cheio, metade das requisições no servidor grátis.
     _atualizacaoAutomatica = Timer.periodic(

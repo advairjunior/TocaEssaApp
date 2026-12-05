@@ -240,3 +240,85 @@ class FundoNoturno extends StatelessWidget {
         ],
       );
 }
+
+/// Aviso de tela vazia ou de erro, no palco: ícone num círculo lavanda,
+/// título e texto num cartão de vidro com luz, tudo no meio.
+class AvisoNoPalco extends StatelessWidget {
+  const AvisoNoPalco({
+    super.key,
+    required this.icone,
+    required this.titulo,
+    required this.descricao,
+  });
+
+  final IconData icone;
+  final String titulo;
+  final String descricao;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = Theme.of(context).textTheme;
+    return CartaoVidro(
+      raio: 28,
+      atras: const FeixesDeLuz(),
+      preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0x26BCB1F1),
+              ),
+              child: Icon(icone, size: 30, color: CoresTocaEssa.roxoClaro),
+            ),
+          ),
+          const SizedBox(height: EspacoTocaEssa.medio),
+          Text(titulo, textAlign: TextAlign.center, style: texto.titleLarge),
+          const SizedBox(height: EspacoTocaEssa.pequeno),
+          Text(descricao,
+              textAlign: TextAlign.center,
+              style: texto.bodyMedium
+                  ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Tela inteira de aviso: fundo noturno, o aviso no meio e, se houver, a
+/// ação logo abaixo dele.
+class TelaDeAvisoNoPalco extends StatelessWidget {
+  const TelaDeAvisoNoPalco({super.key, required this.aviso, this.acao});
+
+  final AvisoNoPalco aviso;
+  final Widget? acao;
+
+  @override
+  Widget build(BuildContext context) => FundoNoturno(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(EspacoTocaEssa.grande),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    aviso,
+                    if (acao case final acao?) ...[
+                      const SizedBox(height: EspacoTocaEssa.grande),
+                      acao,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+}

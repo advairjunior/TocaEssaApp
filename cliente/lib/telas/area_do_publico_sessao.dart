@@ -12,12 +12,7 @@ extension _SessaoAreaDoPublico on _AreaDoPublicoState {
           'identificador_avaliador', _identificadorAvaliador);
       if (_montado) {
         _mudarEstado(() {
-          _fila = _consulta.then((item) => item == null
-              ? <PedidoMusical>[]
-              : _api.listarFilaPublica(
-                  _codigoInicial,
-                  identificadorAvaliador: _identificadorAvaliador,
-                ));
+          _fila = _filaDepoisDaConsulta();
         });
       }
       if (_nome.text.isEmpty && nomeSalvo.isNotEmpty) {
