@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'componentes_vidro.dart';
 
 import '../dominio/musicos_da_noite.dart';
 import '../infraestrutura/api_toca_essa.dart';
@@ -167,15 +168,38 @@ class _Cartao extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.music_note_rounded,
-            size: 48, color: CoresTocaEssa.roxoClaro),
-        const SizedBox(height: EspacoTocaEssa.medio),
-        Text(titulo, textAlign: TextAlign.center, style: tema.headlineSmall),
-        const SizedBox(height: EspacoTocaEssa.pequeno),
-        Text(texto,
-            textAlign: TextAlign.center,
-            style: tema.bodyMedium
-                ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+        // O convite num cartão com luz de palco; o botão fica fora dele.
+        CartaoVidro(
+          raio: 28,
+          atras: const FeixesDeLuz(),
+          preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
+          child: Column(
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0x26BCB1F1),
+                ),
+                child: const Icon(Icons.music_note_rounded,
+                    size: 32, color: CoresTocaEssa.roxoClaro),
+              ),
+              const SizedBox(height: EspacoTocaEssa.medio),
+              Text('CONVITE PARA TOCAR',
+                  style: tema.labelSmall?.copyWith(
+                      color: CoresTocaEssa.roxoClaro, letterSpacing: 1.2)),
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              Text(titulo,
+                  textAlign: TextAlign.center, style: tema.headlineSmall),
+              const SizedBox(height: EspacoTocaEssa.pequeno),
+              Text(texto,
+                  textAlign: TextAlign.center,
+                  style: tema.bodyMedium
+                      ?.copyWith(color: CoresTocaEssa.textoSecundario)),
+            ],
+          ),
+        ),
         const SizedBox(height: EspacoTocaEssa.grande),
         FilledButton(onPressed: aoTocar, child: Text(botao)),
       ],

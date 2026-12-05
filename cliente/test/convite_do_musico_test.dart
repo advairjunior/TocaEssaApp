@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/convite_do_musico.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 
@@ -58,6 +59,15 @@ void main() {
 
     expect(find.text('Resenha House'), findsOneWidget);
     expect(find.textContaining('Advair convidou você'), findsOneWidget);
+    // No palco: o convite num cartão de vidro com luz, o botão fora dele.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    final cartao = find.ancestor(
+        of: find.text('Resenha House'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.byType(FeixesDeLuz)),
+        findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.text('Entrar no evento')),
+        findsNothing);
     expect(_pedidos.first.headers['Authorization'], 'Bearer tk');
 
     await tester.tap(find.text('Entrar no evento'));
