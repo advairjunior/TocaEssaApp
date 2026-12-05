@@ -60,5 +60,12 @@ void main() {
     expect(find.text('Não foi possível conectar'), findsOneWidget);
     expect(find.textContaining('ClientException'), findsNothing);
     expect(find.text('Confira a internet e tente de novo.'), findsOneWidget);
+    // Mesmo aviso no palco das outras telas, com o Voltar abaixo.
+    expect(
+        find.ancestor(
+            of: find.text('Não foi possível conectar'),
+            matching: find.byType(AvisoNoPalco)),
+        findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, 'Voltar'), findsOneWidget);
   });
 }

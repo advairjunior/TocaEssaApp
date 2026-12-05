@@ -157,18 +157,18 @@ class _MensagemPublica extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 64),
+        padding: const EdgeInsets.only(top: 48),
+        // O mesmo aviso no palco das outras telas, com o Voltar abaixo.
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(icone, size: 56),
-            const SizedBox(height: 16),
-            Text(titulo, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(descricao, textAlign: TextAlign.center),
-            const SizedBox(height: 24),
-            OutlinedButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Voltar')),
+            AvisoNoPalco(icone: icone, titulo: titulo, descricao: descricao),
+            const SizedBox(height: EspacoTocaEssa.grande),
+            Center(
+              child: OutlinedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Voltar')),
+            ),
           ],
         ),
       );
