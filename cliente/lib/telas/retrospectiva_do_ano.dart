@@ -4,6 +4,7 @@ import '../dominio/modelos.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
 import 'componentes_memoria.dart';
+import 'componentes_vidro.dart';
 import 'fundo_toca_essa.dart';
 
 /// Números e destaques de um ano de encontros do público.
@@ -128,9 +129,8 @@ class _RetrospectivaDoAnoState extends State<RetrospectivaDoAno> {
               FilledButton.icon(
                 onPressed: _gerando ? null : _salvar,
                 icon: const Icon(Icons.ios_share_rounded),
-                label: Text(_gerando
-                    ? 'Gerando imagem...'
-                    : 'Compartilhar imagem'),
+                label: Text(
+                    _gerando ? 'Gerando imagem...' : 'Compartilhar imagem'),
               ),
             ],
           ),
@@ -171,12 +171,8 @@ class _CartaoDoAno extends StatelessWidget {
             ),
             child: Stack(
               children: [
-                const Positioned(
-                  right: -40,
-                  top: 120,
-                  child: Icon(Icons.graphic_eq_rounded,
-                      size: 260, color: Color(0x14FFFFFF)),
-                ),
+                // Luz de palco caindo sobre o cartão, no lugar das ondas.
+                const Positioned.fill(child: FeixesDeLuz()),
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: Column(
@@ -193,7 +189,14 @@ class _CartaoDoAno extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 28),
-                      Text('Meu $ano',
+                      Text.rich(
+                          TextSpan(children: [
+                            const TextSpan(text: 'Meu '),
+                            TextSpan(
+                                text: '$ano',
+                                style: TipografiaTocaEssa.serifa
+                                    .copyWith(fontSize: 50)),
+                          ]),
                           style: const TextStyle(
                               fontSize: 40,
                               fontWeight: FontWeight.w700,
@@ -297,8 +300,8 @@ class _Numero extends StatelessWidget {
         child: Column(
           children: [
             Text('$valor',
-                style:
-                    const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                style: TipografiaTocaEssa.numeros
+                    .copyWith(fontSize: 22, fontWeight: FontWeight.w700)),
             Text(rotulo,
                 style: const TextStyle(
                     fontSize: 11, color: CoresTocaEssa.textoSecundario)),

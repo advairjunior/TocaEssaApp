@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:toca_essa_app/dominio/modelos.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/retrospectiva_do_ano.dart';
 
 EncontroDoPublico _encontro(
@@ -91,5 +92,29 @@ void main() {
     expect(find.text('Bia'), findsOneWidget);
     expect(find.text('Duo · Léo'), findsOneWidget);
     expect(find.text('Compartilhar imagem'), findsOneWidget);
+
+    // No palco: fundo noturno, luz no cartão, ano em serifa e números em mono.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    expect(find.byType(FeixesDeLuz), findsOneWidget);
+    expect(find.byIcon(Icons.graphic_eq_rounded), findsNothing);
+    final titulo = tester.widget<RichText>(find
+        .descendant(
+            of: find.byWidgetPredicate(
+                (w) => w is Text && w.textSpan?.toPlainText() == 'Meu 2026'),
+            matching: find.byType(RichText))
+        .first);
+    String? familiaDoAno;
+    titulo.text.visitChildren((span) {
+      if (span is TextSpan && span.text == '2026') {
+        familiaDoAno = span.style?.fontFamily;
+      }
+      return true;
+    });
+    expect(familiaDoAno, 'InstrumentSerif');
+    final numero = tester.widget<Text>(find
+        .descendant(
+            of: find.byType(RetrospectivaDoAno), matching: find.text('5'))
+        .first);
+    expect(numero.style?.fontFamily, 'GeistMono');
   });
 }
