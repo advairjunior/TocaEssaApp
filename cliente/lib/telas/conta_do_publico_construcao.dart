@@ -91,8 +91,14 @@ extension _ConstrucaoContaPublico on _ContaDoPublicoState {
         semanticLabel: 'TocaEssa',
       ),
       const SizedBox(height: EspacoTocaEssa.grande),
-      Text(
-        'Suas noites, guardadas.',
+      Text.rich(
+        TextSpan(children: [
+          const TextSpan(text: 'Suas noites, '),
+          TextSpan(
+              text: 'guardadas',
+              style: TipografiaTocaEssa.serifa.copyWith(fontSize: 32)),
+          const TextSpan(text: '.'),
+        ]),
         textAlign: TextAlign.center,
         style: texto.headlineMedium?.copyWith(fontSize: 28, letterSpacing: -.4),
       ),
@@ -144,21 +150,14 @@ extension _ConstrucaoContaPublico on _ContaDoPublicoState {
           ],
         ),
       ),
-      const SizedBox(height: EspacoTocaEssa.base),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            _cadastro ? 'Já tem conta?' : 'Primeira vez aqui?',
-            style: texto.bodyMedium
-                ?.copyWith(color: CoresTocaEssa.textoSecundario),
-          ),
-          TextButton(
-            onPressed: () => _alterar(() => _cadastro = !_cadastro),
-            child: Text(_cadastro ? 'Já tenho conta' : 'Criar meu perfil'),
-          ),
-        ],
+      const SizedBox(height: EspacoTocaEssa.medio),
+      // Ação média, como nos outros acessos: vidro com aro, fora do cartão.
+      OutlinedButton(
+        style: EstiloDeBotao.vidroComLuz,
+        onPressed: () => _alterar(() => _cadastro = !_cadastro),
+        child: Text(_cadastro ? 'Já tenho conta' : 'Criar meu perfil'),
       ),
+      const SizedBox(height: EspacoTocaEssa.pequeno),
       TextButton.icon(
         style: TextButton.styleFrom(
           foregroundColor: CoresTocaEssa.textoSecundario,
@@ -201,9 +200,14 @@ extension _ConstrucaoContaPublico on _ContaDoPublicoState {
         ],
       ),
       const SizedBox(height: EspacoTocaEssa.grande),
-      const Text(
-        'Meus encontros',
-        style: TextStyle(
+      Text.rich(
+        TextSpan(children: [
+          const TextSpan(text: 'Meus '),
+          TextSpan(
+              text: 'encontros',
+              style: TipografiaTocaEssa.serifa.copyWith(fontSize: 40)),
+        ]),
+        style: const TextStyle(
           fontSize: 34,
           fontWeight: FontWeight.w600,
           height: 1.1,

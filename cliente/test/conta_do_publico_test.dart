@@ -11,6 +11,7 @@ import 'package:toca_essa_app/telas/conta_do_publico.dart';
 import 'package:toca_essa_app/telas/memoria_da_resenha.dart';
 import 'package:toca_essa_app/telas/retrospectiva_do_ano.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
+import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 
 void main() {
   testWidgets('conta recupera histórico sem código e separa perfil geral',
@@ -115,6 +116,29 @@ void main() {
     expect(find.widgetWithText(CampoTexto, 'E-mail'), findsOneWidget);
     expect(find.widgetWithText(CampoTexto, 'Senha'), findsOneWidget);
     expect(find.text('Entrar com um código'), findsOneWidget);
+  });
+
+  testWidgets('a entrada fala como as outras: serifa e criar perfil em vidro',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final api = ApiTocaEssa(
+      enderecoBase: 'http://teste',
+      cliente: MockClient((_) async => http.Response('{}', 404)),
+    );
+    await tester.pumpWidget(MaterialApp(
+        theme: TemaTocaEssa.escuro, home: ContaDoPublico(api: api)));
+    await tester.pumpAndSettle();
+
+    expect(_familiaDaPalavra(tester, 'Suas noites, guardadas.', 'guardadas'),
+        'InstrumentSerif');
+    final criar = find.widgetWithText(OutlinedButton, 'Criar meu perfil');
+    expect(
+        tester.widget<OutlinedButton>(criar).style, EstiloDeBotao.vidroComLuz);
+    await tester.ensureVisible(criar);
+    await tester.tap(criar);
+    await tester.pumpAndSettle();
+    expect(
+        find.widgetWithText(OutlinedButton, 'Já tenho conta'), findsOneWidget);
   });
 
   ApiTocaEssa apiComApresentacoes(List<Map<String, Object?>> encontros) =>
@@ -352,7 +376,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Seu primeiro encontro te espera'), findsOneWidget);
+    expect(_familiaDaPalavra(tester, 'Meus encontros', 'encontros'),
+        'InstrumentSerif');
     expect(find.text('Entrar com um código'), findsOneWidget);
     expect(find.text('Histórico vazio'), findsNothing);
   });
+}
+
+/// Família da fonte de uma palavra dentro de um título em Text.rich.
+String? _familiaDaPalavra(WidgetTester tester, String titulo, String palavra) {
+  final texto = tester.widget<RichText>(find.descendant(
+      of: find.byWidgetPredicate(
+          (w) => w is Text && w.textSpan?.toPlainText() == titulo),
+      matching: find.byType(RichText)));
+  String? familia;
+  texto.text.visitChildren((span) {
+    if (span is TextSpan && span.text == palavra) {
+      familia = span.style?.fontFamily;
+    }
+    return true;
+  });
+  return familia;
 }
