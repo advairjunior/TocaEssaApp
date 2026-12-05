@@ -5,8 +5,8 @@ import '../dominio/transpor_cifra.dart';
 import '../infraestrutura/api_toca_essa.dart';
 import '../tema/tema_toca_essa.dart';
 import 'cifra_do_palco.dart';
-import 'componentes_lista.dart';
 import 'controle_do_tom.dart';
+import 'componentes_vidro.dart';
 
 /// Cifra aberta pelo link que o artista compartilhou ("#/cifra/codigo"),
 /// sem conta: o mesmo visual do leitor, com pinça, rolagem e o tom para
@@ -63,15 +63,20 @@ class _CifraCompartilhadaTelaState extends State<CifraCompartilhadaTela> {
     final cifra = _cifra;
     final texto = Theme.of(context).textTheme;
     return Scaffold(
+      // Sem a cifra, o aviso fica no palco, sem faixa preta no topo.
+      extendBodyBehindAppBar: _naoEncontrada,
       appBar: AppBar(
+        backgroundColor: _naoEncontrada ? Colors.transparent : null,
         title: Text(cifra?.musica ?? 'Cifra',
             maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: switch ((cifra, _naoEncontrada)) {
-        (_, true) => const EstadoVazio(
-            icone: Icons.link_off_rounded,
-            titulo: 'Cifra não encontrada',
-            descricao: 'Peça o link de novo a quem compartilhou.',
+        (_, true) => const TelaDeAvisoNoPalco(
+            aviso: AvisoNoPalco(
+              icone: Icons.link_off_rounded,
+              titulo: 'Cifra não encontrada',
+              descricao: 'Peça o link de novo a quem compartilhou.',
+            ),
           ),
         (null, _) => const Center(child: CircularProgressIndicator()),
         (final cifra?, _) => CifraDoPalco(

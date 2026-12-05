@@ -24,7 +24,7 @@ class ArtistaPeloQr extends StatefulWidget {
 class _ArtistaPeloQrState extends State<ArtistaPeloQr> {
   bool _carregando = true;
   PerfilPeloQr? _artista;
-  String? _aviso;
+  bool _semConexao = false;
 
   @override
   void initState() {
@@ -34,15 +34,18 @@ class _ArtistaPeloQrState extends State<ArtistaPeloQr> {
   }
 
   Future<void> _carregar() async {
+    _semConexao = false;
     try {
       _artista = await widget.api.consultarPerfilPeloQr(widget.codigo);
-      if (_artista == null) {
-        _aviso = 'QR não encontrado. Confira o código com o artista.';
-      }
     } catch (_) {
-      _aviso = 'Não deu para abrir. Confira a internet e tente de novo.';
+      _semConexao = true;
     }
     if (mounted) setState(() => _carregando = false);
+  }
+
+  void _tentarDeNovo() {
+    setState(() => _carregando = true);
+    _carregar();
   }
 
   @override
@@ -78,12 +81,40 @@ class _ArtistaPeloQrState extends State<ArtistaPeloQr> {
       ]);
     }
     final artista = _artista;
-    if (artista == null) return _Texto(_aviso ?? '');
+    if (artista == null) return _avisoSemArtista();
     return _SemShow(
       artista: artista,
       foto: widget.api.enderecoArquivo(artista.fotoUrl),
     );
   }
+}
+
+extension on _ArtistaPeloQrState {
+  Widget _avisoSemArtista() => _semConexao
+      ? Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const AvisoNoPalco(
+              icone: Icons.wifi_off_rounded,
+              titulo: 'Sem conexão',
+              descricao:
+                  'Não deu para abrir. Confira a internet e tente de novo.',
+            ),
+            const SizedBox(height: EspacoTocaEssa.grande),
+            OutlinedButton.icon(
+              style: EstiloDeBotao.vidroComLuz,
+              onPressed: _tentarDeNovo,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Tentar de novo'),
+            ),
+          ],
+        )
+      : const AvisoNoPalco(
+          icone: Icons.qr_code_2_rounded,
+          titulo: 'QR não encontrado',
+          descricao: 'Confira o código com o artista.',
+        );
 }
 
 class _SemShow extends StatelessWidget {
@@ -158,17 +189,6 @@ class _SemShow extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Texto extends StatelessWidget {
-  const _Texto(this.texto);
-
-  final String texto;
-
-  @override
-  Widget build(BuildContext context) => Text(texto,
-      textAlign: TextAlign.center,
-      style: Theme.of(context).textTheme.bodyLarge);
 }
 
 /// "@advair" ou o link do perfil viram só "advair".

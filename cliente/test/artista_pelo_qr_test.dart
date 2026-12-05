@@ -99,5 +99,35 @@ void main() {
     await _abrirPeloLink(tester, _api());
 
     expect(find.textContaining('QR não encontrado'), findsOneWidget);
+    // No palco: fundo noturno e o aviso num cartão com luz.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.textContaining('QR não encontrado'),
+            matching: find.byType(AvisoNoPalco)),
+        findsOneWidget);
+  });
+
+  testWidgets('sem internet, avisa e deixa tentar de novo', (tester) async {
+    var falhar = true;
+    await _abrirPeloLink(
+        tester,
+        ApiTocaEssa(
+          enderecoBase: 'http://teste',
+          cliente: MockClient((pedido) async {
+            if (falhar) throw http.ClientException('Failed to fetch');
+            return http.Response(
+                jsonEncode({'nomeArtistico': 'Advair', 'codigoDoShow': null}),
+                200,
+                headers: _json);
+          }),
+        ));
+
+    expect(find.text('Sem conexão'), findsOneWidget);
+    expect(find.byType(AvisoNoPalco), findsOneWidget);
+    falhar = false;
+    await tester.tap(find.text('Tentar de novo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Advair'), findsOneWidget);
   });
 }

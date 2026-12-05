@@ -6,6 +6,7 @@ import '../infraestrutura/api_toca_essa.dart';
 import '../infraestrutura/tela_acesa.dart';
 import '../tema/tema_toca_essa.dart';
 import 'controle_da_tv.dart';
+import 'componentes_vidro.dart';
 import 'tela_da_tv.dart' show assinarNoNavegador;
 
 /// O link `#/comando/<token>` que o dono passa a quem vai cuidar da TV:
@@ -98,16 +99,32 @@ class _ComandoDoAjudanteState extends State<ComandoDoAjudante> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+        // Nos avisos, o palco sobe por trás do topo: sem faixa preta.
+        extendBodyBehindAppBar: _encerrado || _conteudo == null,
         appBar: AppBar(
+          backgroundColor:
+              _encerrado || _conteudo == null ? Colors.transparent : null,
           automaticallyImplyLeading: false,
           title: Text(_conteudo?.titulo ?? 'Comando da TV'),
         ),
         body: switch ((_carregando, _encerrado, _conteudo)) {
           (true, _, _) => const Center(child: CircularProgressIndicator()),
-          (_, true, _) => const _Aviso(
-              'O comando voltou para quem toca. Obrigado pela ajuda!'),
-          (_, _, null) => const _Aviso(
-              'TV com você · esperando a música no celular de quem toca'),
+          (_, true, _) => const TelaDeAvisoNoPalco(
+              aviso: AvisoNoPalco(
+                icone: Icons.check_circle_outline_rounded,
+                titulo: 'Comando devolvido',
+                descricao:
+                    'O comando voltou para quem toca. Obrigado pela ajuda!',
+              ),
+            ),
+          (_, _, null) => const TelaDeAvisoNoPalco(
+              aviso: AvisoNoPalco(
+                icone: Icons.tv_rounded,
+                titulo: 'TV com você',
+                descricao: 'A TV está com você, esperando a música no '
+                    'celular de quem toca.',
+              ),
+            ),
           (_, _, final conteudo?) =>
             _LetraParaTocar(conteudo: conteudo, irPara: _irPara),
         },
@@ -164,20 +181,4 @@ class _LetraParaTocar extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Aviso extends StatelessWidget {
-  const _Aviso(this.texto);
-
-  final String texto;
-
-  @override
-  Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(EspacoTocaEssa.grande),
-          child: Text(texto,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium),
-        ),
-      );
 }

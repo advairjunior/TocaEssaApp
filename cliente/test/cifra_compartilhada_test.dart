@@ -7,6 +7,9 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
+
+import 'apoio/topo_transparente.dart';
 
 const _codigo = '7b1f7d2e-1a2b-4c3d-9e8f-0a1b2c3d4e5f';
 
@@ -68,5 +71,13 @@ void main() {
     await _abrir(tester, existe: false);
 
     expect(find.text('Cifra não encontrada'), findsOneWidget);
+    // No palco: fundo noturno e o aviso num cartão com luz.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.textContaining('Cifra não encontrada'),
+            matching: find.byType(AvisoNoPalco)),
+        findsOneWidget);
+    esperarTopoTransparente(tester);
   });
 }

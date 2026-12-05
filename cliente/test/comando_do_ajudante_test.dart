@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/main.dart';
 import 'package:toca_essa_app/telas/comando_do_ajudante.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
 
 const _json = {'content-type': 'application/json; charset=utf-8'};
@@ -128,6 +129,13 @@ void main() {
 
     expect(
         find.textContaining('O comando voltou para quem toca'), findsOneWidget);
+    // No palco: fundo noturno e o aviso num cartão com luz.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.textContaining('O comando voltou'),
+            matching: find.byType(AvisoNoPalco)),
+        findsOneWidget);
   });
 
   testWidgets('sem música na TV, espera o dono abrir uma', (tester) async {
@@ -150,6 +158,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('esperando a música'), findsOneWidget);
+    // No palco: fundo noturno e o aviso num cartão com luz.
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    expect(
+        find.ancestor(
+            of: find.textContaining('esperando a música'),
+            matching: find.byType(AvisoNoPalco)),
+        findsOneWidget);
   });
 
   testWidgets('o link #/comando/ abre a tela do ajudante sem o início embaixo',
