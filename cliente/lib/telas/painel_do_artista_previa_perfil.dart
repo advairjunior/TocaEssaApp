@@ -32,16 +32,21 @@ class _PreviaDoPerfil extends StatelessWidget {
       atras: const FeixesDeLuz(),
       preenchimento: const EdgeInsets.fromLTRB(20, 20, 20, 24),
       child: Column(
+        // Ocupa o cartão todo: foto e nome ficam no meio dele, mesmo com a
+        // bio curta.
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             'Como o público vê',
+            textAlign: TextAlign.center,
             style: texto.labelMedium?.copyWith(
               color: CoresTocaEssa.textoSecundario,
               letterSpacing: .4,
             ),
           ),
           const SizedBox(height: EspacoTocaEssa.base),
-          SizedBox.square(
+          Center(
+              child: SizedBox.square(
             dimension: 112,
             child: Stack(
               children: [
@@ -74,7 +79,7 @@ class _PreviaDoPerfil extends StatelessWidget {
                   ),
               ],
             ),
-          ),
+          )),
           const SizedBox(height: EspacoTocaEssa.base),
           Text(
             nome.isEmpty ? 'Seu nome artístico' : nome,

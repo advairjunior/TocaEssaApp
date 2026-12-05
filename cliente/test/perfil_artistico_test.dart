@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/saudacao_do_painel.dart';
 import 'package:toca_essa_app/main.dart';
+import 'package:toca_essa_app/telas/componentes.dart';
 import 'package:toca_essa_app/telas/componentes_formulario.dart';
 import 'package:toca_essa_app/telas/componentes_vidro.dart';
 
@@ -69,6 +70,25 @@ void main() {
     expect(_podeSalvar(tester), isTrue);
     // Campo e prévia mostram o novo nome.
     expect(find.text('Trio Aurora'), findsNWidgets(2));
+  });
+
+  testWidgets('na prévia, foto e nome ficam no meio do cartão', (tester) async {
+    // Texto miúdo, como no navegador: a bio curta não enche o cartão.
+    tester.platformDispatcher.textScaleFactorTestValue = .5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _abrirPerfil(tester);
+
+    final cartao = find.ancestor(
+        of: find.text('Como o público vê'), matching: find.byType(CartaoVidro));
+    final meio = tester.getCenter(cartao).dx;
+    expect(tester.getCenter(find.byType(FotoPerfilArtistico)).dx,
+        closeTo(meio, 1));
+    expect(
+        tester
+            .getCenter(
+                find.descendant(of: cartao, matching: find.text('Duo Aurora')))
+            .dx,
+        closeTo(meio, 1));
   });
 
   testWidgets('cada seção é um cartão de vidro, com o título fora dele',
