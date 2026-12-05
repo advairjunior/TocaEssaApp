@@ -85,6 +85,9 @@ void main() {
     await _abrir(tester, _api(), guardado: const {});
 
     expect(_pedidos, isEmpty);
+    // Sem o nome do evento, o título já diz que é convite: sem rótulo repetido.
+    expect(find.text('Convite para tocar'), findsOneWidget);
+    expect(find.text('CONVITE PARA TOCAR'), findsNothing);
     await tester.tap(find.text('Entrar na conta de artista'));
     await tester.pump();
 

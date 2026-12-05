@@ -186,10 +186,13 @@ class _Cartao extends StatelessWidget {
                     size: 32, color: CoresTocaEssa.roxoClaro),
               ),
               const SizedBox(height: EspacoTocaEssa.medio),
-              Text('CONVITE PARA TOCAR',
-                  style: tema.labelSmall?.copyWith(
-                      color: CoresTocaEssa.roxoClaro, letterSpacing: 1.2)),
-              const SizedBox(height: EspacoTocaEssa.pequeno),
+              // O rótulo só aparece quando o título é o nome do evento.
+              if (titulo != 'Convite para tocar') ...[
+                Text('CONVITE PARA TOCAR',
+                    style: tema.labelSmall?.copyWith(
+                        color: CoresTocaEssa.roxoClaro, letterSpacing: 1.2)),
+                const SizedBox(height: EspacoTocaEssa.pequeno),
+              ],
               Text(titulo,
                   textAlign: TextAlign.center, style: tema.headlineSmall),
               const SizedBox(height: EspacoTocaEssa.pequeno),
