@@ -32,6 +32,13 @@ class Novidade {
 final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 5),
+    tipo: TipoDeNovidade.correcao,
+    titulo: 'Foto do perfil centralizada',
+    texto: 'Na prévia do perfil artístico, a foto e o nome ficam no meio do '
+        'cartão, mesmo com uma apresentação curta.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 5),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'QR do artista sem show no visual novo',
     texto: 'Quem lê o seu QR fixo num dia sem show vê sua foto e seu nome num '
