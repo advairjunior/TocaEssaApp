@@ -63,6 +63,7 @@ var app = builder.Build();
 app.UseMiddleware<TocaEssaApp.Api.TratamentoDeErros>();
 app.UseCors();
 app.UseDefaultFiles();
+app.UsarArquivosJaComprimidos(app.Environment);
 app.UseStaticFiles(CacheDosArquivosDoApp.Opcoes());
 app.Use(async (contexto, proximo) =>
 {

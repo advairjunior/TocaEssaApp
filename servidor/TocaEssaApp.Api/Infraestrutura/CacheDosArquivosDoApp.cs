@@ -12,8 +12,10 @@ public static class CacheDosArquivosDoApp
 
     public static StaticFileOptions Opcoes() => new()
     {
+        ContentTypeProvider = new ArquivosJaComprimidos.TipoDoOriginal(),
         OnPrepareResponse = contexto =>
         {
+            ArquivosJaComprimidos.MarcarCompressao(contexto.Context);
             var caminho = contexto.Context.Request.Path;
             var mudaPouco = caminho.Equals("/favicon.png", StringComparison.OrdinalIgnoreCase) ||
                 PastasQueMudamPouco.Any(pasta => caminho.StartsWithSegments(pasta));
