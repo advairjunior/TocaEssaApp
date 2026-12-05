@@ -14,6 +14,28 @@ Future<void> _mostrar(WidgetTester tester, Widget filho) =>
     ));
 
 void main() {
+  test('dica dos campos legível no bar escuro: contraste de pelo menos 4,5',
+      () {
+    double contraste(Color a, Color b) {
+      final x = a.computeLuminance(), y = b.computeLuminance();
+      return (x > y ? x + .05 : y + .05) / (x > y ? y + .05 : x + .05);
+    }
+
+    final campos = TemaTocaEssa.escuro.inputDecorationTheme;
+    final dica = campos.hintStyle!.color!;
+    for (final fundo in [
+      campos.fillColor!,
+      CoresTocaEssa.fundo,
+      const Color(0xFF18181C), // cartão de vidro
+    ]) {
+      expect(contraste(dica, fundo), greaterThanOrEqualTo(4.5),
+          reason: 'dica sobre $fundo');
+    }
+    // Continua mais apagada que o rótulo, para não parecer texto digitado.
+    expect(dica.computeLuminance(),
+        lessThan(CoresTocaEssa.textoSecundario.computeLuminance()));
+  });
+
   group('tipografia', () {
     test('o app escreve em Geist, com títulos de letras apertadas', () {
       final tema = TemaTocaEssa.escuro;

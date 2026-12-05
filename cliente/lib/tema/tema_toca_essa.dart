@@ -198,7 +198,8 @@ abstract final class TemaTocaEssa {
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
         labelStyle: const TextStyle(color: CoresTocaEssa.textoSecundario),
-        hintStyle: const TextStyle(color: Color(0xFF71717A)),
+        // Dica legível no bar escuro (contraste 4,5+), mais apagada que o rótulo.
+        hintStyle: const TextStyle(color: Color(0xFF85858F)),
         border: _borda(CoresTocaEssa.borda),
         enabledBorder: _borda(CoresTocaEssa.borda),
         focusedBorder: _borda(CoresTocaEssa.roxoClaro, largura: 1.2),
