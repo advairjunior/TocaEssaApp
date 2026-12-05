@@ -33,6 +33,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 5),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Retrospectiva com luz de palco',
+    texto: 'O cartão do seu ano ganhou feixes de luz, o ano em letra '
+        'elegante e os números na fonte de números, pronto para o story.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 5),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Números de Meus encontros',
     texto: 'O ano e a contagem de encontros, pedidos e tocadas aparecem na '
         'fonte de números, como no resto do app.',
