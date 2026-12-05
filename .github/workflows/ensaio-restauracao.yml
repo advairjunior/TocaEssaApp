@@ -1,0 +1,72 @@
+# Ensaio da restauração: baixa o backup mais recente do R2 e restaura num
+# PostgreSQL descartável dentro desta máquina do GitHub, para saber que o
+# backup volta de verdade. Não toca no banco do Neon. Roda todo dia 1º, pelo
+# botão "Run workflow" e quando este arquivo muda.
+name: Ensaio da restauração do backup
+
+on:
+  schedule:
+    - cron: '0 10 1 * *' # dia 1º, às 7h de Brasília (depois do backup das 6h)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ensaio-restauracao.yml']
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18 # a mesma versão do pg_dump do backup
+        env:
+          POSTGRES_PASSWORD: ensaio
+          POSTGRES_DB: ensaio
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 12
+    steps:
+      - name: Baixa o backup mais recente do R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+        run: |
+          export AWS_ACCESS_KEY_ID=$(printf %s "$R2_ACCESS_KEY_ID" | tr -d '\r\n\t ')
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$R2_SECRET_ACCESS_KEY" | tr -d '\r\n\t ')
+          export AWS_DEFAULT_REGION=auto
+          ENDPOINT=$(printf %s "$R2_ENDPOINT" | tr -d '\r\n\t ')
+          ULTIMO=$(aws s3 ls s3://tocaessa-backups/ --endpoint-url "$ENDPOINT" \
+            | awk '{print $4}' | grep -E '^banco-.*\.dump$' | sort | tail -1)
+          if [ -z "$ULTIMO" ]; then echo "Nenhum backup no bucket."; exit 1; fi
+          aws s3 cp "s3://tocaessa-backups/$ULTIMO" banco.dump --endpoint-url "$ENDPOINT"
+          echo "Backup ensaiado: $ULTIMO ($(du -h banco.dump | cut -f1))" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Restaura num banco descartável
+        run: |
+          # Sem dono nem permissões: os usuários do Neon não existem aqui.
+          docker run --rm --network host -v "$PWD:/b" -e PGPASSWORD=ensaio postgres:18 \
+            pg_restore --no-owner --no-privileges --exit-on-error \
+            -h localhost -U postgres -d ensaio /b/banco.dump
+
+      - name: Confere se os dados voltaram
+        run: |
+          consultar() {
+            docker run --rm --network host -e PGPASSWORD=ensaio postgres:18 \
+              psql -h localhost -U postgres -d ensaio -v ON_ERROR_STOP=1 -At -c "$1"
+          }
+          {
+            echo ''
+            echo '| Tabela | Linhas |'
+            echo '|---|---|'
+            for tabela in ContasArtistas Apresentacoes PedidosMusicais Repertorios \
+                          MusicasDoRepertorio CifrasEmTexto PerfisPublicos; do
+              echo "| $tabela | $(consultar "SELECT count(*) FROM \"$tabela\"") |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          # Backup sem contas ou sem apresentações não serve: deixa o ensaio vermelho.
+          consultar 'DO $$ BEGIN
+            IF (SELECT count(*) FROM "ContasArtistas") = 0
+               OR (SELECT count(*) FROM "Apresentacoes") = 0 THEN
+              RAISE EXCEPTION $m$Backup restaurado sem contas ou sem apresentações.$m$;
+            END IF;
+          END $$;'

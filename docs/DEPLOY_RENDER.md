@@ -55,3 +55,33 @@ A parte com conta continua à mão:
 
 Se qualquer etapa falhar, não remova dados. Consulte os logs do deploy e restaure
 o snapshot do banco antes de uma intervenção manual.
+
+## Backup e restauração
+
+Todo dia às 6h (Brasília) o workflow **Backup do banco** copia o Neon para o
+bucket privado `tocaessa-backups` no R2 (`banco-AAAA-MM-DD.dump`, formato do
+`pg_dump -Fc`). O bucket apaga sozinho os arquivos com mais de 30 dias.
+
+Todo dia 1º o workflow **Ensaio da restauração do backup** baixa o arquivo mais
+recente, restaura num PostgreSQL 18 descartável dentro do GitHub e confere se
+contas e apresentações voltaram. O resumo do run mostra o arquivo e as linhas de
+cada tabela. Ele não toca no Neon. Para ensaiar na hora: Actions → Ensaio da
+restauração do backup → Run workflow.
+
+Se um dia for preciso voltar um backup de verdade:
+
+1. Não apague nada no Neon antes de ter a cópia nova pronta.
+2. No painel do Neon, crie um **branch** novo (ou um banco vazio) para receber
+   a cópia; assim o banco atual continua lá para comparar.
+3. Baixe do R2 o `banco-AAAA-MM-DD.dump` do dia desejado (painel do Cloudflare
+   → R2 → `tocaessa-backups`).
+4. Restaure no banco novo, com a mesma versão do `pg_dump` (18):
+
+   ```bash
+   docker run --rm -v "$PWD:/b" postgres:18 pg_restore --no-owner \
+     --no-privileges --exit-on-error -d "<endereço do banco novo>" /b/banco.dump
+   ```
+
+5. Confira no app, apontado para o banco novo, que contas, apresentações,
+   repertórios e cifras estão lá.
+6. Só então troque a variável de conexão do Render para o banco novo.
