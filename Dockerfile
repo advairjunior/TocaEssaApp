@@ -5,6 +5,12 @@ COPY cliente/pubspec.yaml cliente/pubspec.lock ./
 RUN flutter pub get
 COPY cliente/ ./
 RUN flutter build web --release
+# Cópias já comprimidas no máximo (.br) dos arquivos grandes: o servidor as
+# entrega a quem aceita brotli e a primeira abertura fica ~1 MB menor no iPhone.
+RUN apt-get update && apt-get install -y --no-install-recommends brotli \
+    && rm -rf /var/lib/apt/lists/* \
+    && find build/web -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.ttf' -o -name '*.otf' \) \
+       -size +10k -exec brotli --best --keep {} +
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS compilacao
 WORKDIR /src
