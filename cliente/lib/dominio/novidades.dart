@@ -31,6 +31,13 @@ class Novidade {
 /// em novidades_anteriores.dart.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 5),
+    tipo: TipoDeNovidade.melhoria,
+    titulo: 'Novidades no visual novo',
+    texto: 'Esta tela ganhou o fundo de palco e junta as novidades de cada '
+        'dia num cartão.',
+  ),
+  Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.melhoria,
     titulo: 'QR fixo no visual novo',
