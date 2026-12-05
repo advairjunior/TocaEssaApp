@@ -334,6 +334,10 @@ void main() {
     expect(find.text('Próximas'), findsOneWidget);
     expect(find.text('encontros'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
+    // Ano e números na fonte de números, como no resto do app.
+    expect(tester.widget<Text>(find.text('7')).style?.fontFamily, 'GeistMono');
+    expect(
+        tester.widget<Text>(find.text('2026')).style?.fontFamily, 'GeistMono');
     expect(find.text('3'), findsOneWidget);
 
     double topo(String texto) => tester.getTopLeft(find.text(texto)).dy;

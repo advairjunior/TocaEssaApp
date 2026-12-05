@@ -12,7 +12,7 @@ class _CabecalhoDoAno extends StatelessWidget {
           Expanded(
             child: Text(
               '$ano',
-              style: const TextStyle(
+              style: TipografiaTocaEssa.numeros.copyWith(
                 fontSize: 28,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -.4,

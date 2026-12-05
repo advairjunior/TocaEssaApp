@@ -44,7 +44,8 @@ class _NumeroDoResumo extends StatelessWidget {
         children: [
           Text(
             '$valor',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+            style: TipografiaTocaEssa.numeros
+                .copyWith(fontSize: 17, fontWeight: FontWeight.w600),
           ),
           const SizedBox(width: 5),
           Text(
