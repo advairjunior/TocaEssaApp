@@ -107,8 +107,11 @@ class _SemShow extends StatelessWidget {
           atras: const FeixesDeLuz(),
           preenchimento: const EdgeInsets.all(EspacoTocaEssa.grande),
           child: Column(
+            // Ocupa o cartão todo: foto e nome ficam no meio dele.
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
+              Center(
+                  child: Container(
                 padding: const EdgeInsets.all(3),
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
@@ -121,7 +124,7 @@ class _SemShow extends StatelessWidget {
                   child: const Icon(Icons.mic_rounded,
                       size: 40, color: CoresTocaEssa.roxoClaro),
                 ),
-              ),
+              )),
               const SizedBox(height: EspacoTocaEssa.medio),
               Text(artista.nomeArtistico,
                   textAlign: TextAlign.center, style: tema.headlineSmall),

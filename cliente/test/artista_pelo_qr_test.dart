@@ -61,6 +61,9 @@ void main() {
 
   testWidgets('sem show, mostra o artista e que não há show agora',
       (tester) async {
+    // Texto miúdo, como no navegador: o subtítulo não enche o cartão.
+    tester.platformDispatcher.textScaleFactorTestValue = .5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await _abrirPeloLink(
         tester,
         _api(artista: {
@@ -86,6 +89,10 @@ void main() {
     final instagram = tester.widget<OutlinedButton>(find.ancestor(
         of: find.text('Instagram'), matching: find.byType(OutlinedButton)));
     expect(instagram.style, EstiloDeBotao.vidroComLuz);
+    // Foto e nome no meio do cartão.
+    final meio = tester.getCenter(cartao).dx;
+    expect(tester.getCenter(find.byType(CircleAvatar)).dx, closeTo(meio, 1));
+    expect(tester.getCenter(find.text('Advair')).dx, closeTo(meio, 1));
   });
 
   testWidgets('código desconhecido avisa', (tester) async {
