@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toca_essa_app/dominio/novidades.dart';
+import 'package:toca_essa_app/telas/componentes_vidro.dart';
 import 'package:toca_essa_app/telas/novidades_do_app.dart';
 import 'package:toca_essa_app/tema/tema_toca_essa.dart';
+
+import 'apoio/topo_transparente.dart';
 
 final _lista = [
   Novidade(
@@ -53,6 +56,26 @@ void main() {
     expect(
         novidadesDoApp.every((n) => n.titulo.isNotEmpty && n.texto.isNotEmpty),
         isTrue);
+  });
+
+  testWidgets('no palco: dia em mono e as novidades do dia num cartão de vidro',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+        theme: TemaTocaEssa.escuro, home: NovidadesDoApp(novidades: _lista)));
+
+    expect(find.byType(FundoNoturno), findsOneWidget);
+    esperarTopoTransparente(tester);
+    expect(find.text('O que há de novo'), findsOneWidget);
+    final dia = tester.widget<Text>(find.text('29/10/2026'));
+    expect(dia.style?.fontFamily, 'GeistMono');
+    // As duas do dia 29 dividem um cartão; a do dia 21 fica noutro.
+    final cartao = find.ancestor(
+        of: find.text('Letra na TV'), matching: find.byType(CartaoVidro));
+    expect(cartao, findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.text('Link do louvor')),
+        findsOneWidget);
+    expect(find.descendant(of: cartao, matching: find.text('Busca na setlist')),
+        findsNothing);
   });
 
   testWidgets('aviso aparece enquanto há novidade que a pessoa não viu',

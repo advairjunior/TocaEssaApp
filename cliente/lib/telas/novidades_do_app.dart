@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../dominio/novidades.dart';
 import '../tema/tema_toca_essa.dart';
 import 'componentes.dart';
+import 'componentes_vidro.dart';
 
 const _chaveDasVistas = 'novidades_vistas_ate';
 
@@ -133,23 +134,66 @@ class NovidadesDoApp extends StatelessWidget {
     for (final novidade in novidades) {
       dias.putIfAbsent(novidade.data, () => []).add(novidade);
     }
+    final textos = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Novidades')),
-      body: ListView(
-        padding: const EdgeInsets.all(EspacoTocaEssa.base),
-        children: [
-          for (final MapEntry(key: dia, value: doDia) in dias.entries) ...[
-            Padding(
-              padding: const EdgeInsets.only(
-                  top: EspacoTocaEssa.base, bottom: EspacoTocaEssa.pequeno),
-              child: Text(formatarData(dia),
-                  style: const TextStyle(
-                      color: CoresTocaEssa.textoSecundario,
-                      fontWeight: FontWeight.w600)),
-            ),
-            for (final novidade in doDia) _CartaoDaNovidade(novidade),
-          ],
-        ],
+      // O fundo de palco sobe por trás do topo: sem faixa preta.
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: const Text('Novidades'),
+      ),
+      body: FundoNoturno(
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+                EspacoTocaEssa.base,
+                EspacoTocaEssa.pequeno,
+                EspacoTocaEssa.base,
+                EspacoTocaEssa.enorme),
+            children: [
+              Text.rich(
+                TextSpan(children: [
+                  const TextSpan(text: 'O que há de '),
+                  TextSpan(
+                      text: 'novo',
+                      style: TipografiaTocaEssa.serifa.copyWith(
+                          fontSize:
+                              (textos.headlineSmall?.fontSize ?? 24) + 4)),
+                ]),
+                style: textos.headlineSmall,
+              ),
+              for (final MapEntry(key: dia, value: doDia) in dias.entries) ...[
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: EspacoTocaEssa.grande,
+                      bottom: EspacoTocaEssa.pequeno),
+                  child: Text(formatarData(dia),
+                      style: TipografiaTocaEssa.numeros.copyWith(
+                          fontSize: 13,
+                          letterSpacing: 1,
+                          color: CoresTocaEssa.textoSecundario)),
+                ),
+                // As novidades do dia dividem um cartão, com linha fina entre
+                // elas.
+                CartaoVidro(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, novidade) in doDia.indexed) ...[
+                        if (i > 0)
+                          const Divider(
+                              height: EspacoTocaEssa.grande,
+                              color: CoresTocaEssa.bordaVidro),
+                        _CartaoDaNovidade(novidade),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -167,32 +211,29 @@ class _CartaoDaNovidade extends StatelessWidget {
       };
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: EspacoTocaEssa.medio),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: EspacoTocaEssa.pequeno, vertical: 2),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
-                  border: Border.all(color: _cor.withValues(alpha: .6)),
-                ),
-                child: Text(novidade.tipo.rotulo,
-                    style: TextStyle(color: _cor, fontSize: 12)),
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: EspacoTocaEssa.pequeno, vertical: 2),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(RaioTocaEssa.pilula),
+                border: Border.all(color: _cor.withValues(alpha: .6)),
               ),
-              const SizedBox(width: EspacoTocaEssa.pequeno),
-              Expanded(
-                child: Text(novidade.titulo,
-                    style: Theme.of(context).textTheme.titleMedium),
-              ),
-            ]),
-            const SizedBox(height: EspacoTocaEssa.mini),
-            Text(novidade.texto,
-                style: const TextStyle(color: CoresTocaEssa.textoSecundario)),
-          ],
-        ),
+              child: Text(novidade.tipo.rotulo,
+                  style: TextStyle(color: _cor, fontSize: 12)),
+            ),
+            const SizedBox(width: EspacoTocaEssa.pequeno),
+            Expanded(
+              child: Text(novidade.titulo,
+                  style: Theme.of(context).textTheme.titleMedium),
+            ),
+          ]),
+          const SizedBox(height: EspacoTocaEssa.mini),
+          Text(novidade.texto,
+              style: const TextStyle(color: CoresTocaEssa.textoSecundario)),
+        ],
       );
 }
