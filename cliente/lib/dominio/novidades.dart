@@ -33,6 +33,13 @@ final novidadesDoApp = <Novidade>[
   Novidade(
     data: DateTime(2026, 12, 5),
     tipo: TipoDeNovidade.melhoria,
+    titulo: 'Meus encontros no visual novo',
+    texto: 'A conta do público ganhou os títulos com a palavra de efeito e o '
+        'criar perfil virou um botão logo abaixo do Entrar.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 5),
+    tipo: TipoDeNovidade.melhoria,
     titulo: 'Novidades no visual novo',
     texto: 'Esta tela ganhou o fundo de palco e junta as novidades de cada '
         'dia num cartão.',
