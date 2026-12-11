@@ -68,7 +68,7 @@ public sealed partial class RepositorioTocaEssa
             var pedido = new PedidoMusical(
                 Guid.NewGuid(), apresentacao.Id, musica, artista,
                 perfilPublico?.Nome ?? nomeSolicitante,
-                statusInicial, null, DateTimeOffset.UtcNow,
+                statusInicial, null, Agora(),
                 perfilPublico?.Id, null, formaParticipacao,
                 Limitar(tomPreferido, 30), Limitar(recado, 240), tipo,
                 destinatarioAlo);

@@ -40,10 +40,11 @@ public class ShowsEsquecidosTestes
     [Fact]
     public void PedidoDepoisDoContratoAdiaEMarcaOFim()
     {
-        // O pedido leva a hora real: o show começa 4 h antes dela.
-        var pedidoEm = DateTimeOffset.UtcNow;
-        var cenario = CriarCenario(contratadaMinutos: 180, inicio: pedidoEm.AddHours(-4));
+        // O pedido leva a hora do relógio do repositório: 4 h depois do início.
+        var cenario = CriarCenario(contratadaMinutos: 180);
+        cenario.Agora = Inicio.AddHours(4);
         var pedido = cenario.Repo.CriarPedido(cenario.Show.Codigo, "Evidências", null, "Bia");
+        Assert.Equal(Inicio.AddHours(4), pedido.CriadoEm);
 
         cenario.Agora = pedido.CriadoEm.AddHours(2).AddMinutes(30);
         Assert.Equal(0, cenario.Repo.EncerrarShowsEsquecidos());

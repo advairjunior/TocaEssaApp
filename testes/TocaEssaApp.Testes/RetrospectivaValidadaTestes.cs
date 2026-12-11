@@ -28,6 +28,8 @@ public class RetrospectivaValidadaTestes
     {
         var cenario = CriarCenario();
         var rui = cenario.Repo.CriarPedido(cenario.Show.Codigo, "Evidências", null, "Rui");
+        // A favorita leva o nome do primeiro pedido: a Bia pede depois.
+        cenario.Agora = cenario.Agora.AddMinutes(1);
         cenario.Repo.CriarPedido(cenario.Show.Codigo, "evidencias", null, "Bia");
 
         Assert.Null(Retrospectiva(cenario).Favorita);
