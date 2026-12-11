@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../dominio/ajustar_cifra.dart';
+import '../dominio/limpar_cifra.dart';
 import '../dominio/transpor_cifra.dart';
 import '../tema/tema_toca_essa.dart';
 import 'como_marcar_hinos.dart';
@@ -74,7 +74,7 @@ class _EditorDeCifraState extends State<_EditorDeCifra> {
               padding: const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
               child: FilledButton(
                 onPressed: () =>
-                    Navigator.pop(context, ajustarCifraColada(_texto.text)),
+                    Navigator.pop(context, limparCifraColada(_texto.text)),
                 child: const Text('Salvar'),
               ),
             ),
@@ -108,7 +108,7 @@ class _EditorDeCifraState extends State<_EditorDeCifra> {
               ),
               Expanded(
                 child: _conferindo
-                    ? _Conferencia(texto: ajustarCifraColada(_texto.text))
+                    ? _Conferencia(texto: limparCifraColada(_texto.text))
                     : _CampoSemQuebra(controlador: _texto),
               ),
             ],

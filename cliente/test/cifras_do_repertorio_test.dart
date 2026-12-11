@@ -261,6 +261,20 @@ void main() {
         'C7M     D11\nFecho os olhos');
   });
 
+  testWidgets('colar e próxima tira tablatura e rodapé do site',
+      (tester) async {
+    final acervo = await _abrir(tester);
+    await tester.tap(find.text('Colar agora'));
+    await tester.pumpAndSettle();
+
+    acervo.areaDeTransferencia =
+        'C  G\nLetra\n\nE|---3---|\n\nComposição de Fulano.';
+    await tester.tap(find.text('Colar e próxima'));
+    await tester.pumpAndSettle();
+
+    expect(jsonDecode(_salvas(acervo).single.body)['texto'], 'C  G\nLetra');
+  });
+
   testWidgets('repertório com cifras cabe em celular de 360px', (tester) async {
     addTearDown(tester.view.reset);
     tester.view.devicePixelRatio = 3;

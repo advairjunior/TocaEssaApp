@@ -124,6 +124,18 @@ void main() {
     expect(respostas, ['C7M     D11\nFecho os olhos']);
   });
 
+  testWidgets('salvar tira tablatura e linhas em branco a mais',
+      (tester) async {
+    final respostas = await _abrir(tester);
+
+    await tester.enterText(
+        find.byType(TextField), '\n\nG  D\nLetra\n\n\nB|--3--|\nFim\n');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+
+    expect(respostas, ['G  D\nLetra\n\nFim']);
+  });
+
   testWidgets('conferir mostra os acordes como no leitor, e o que não entendeu',
       (tester) async {
     _celular(tester);
