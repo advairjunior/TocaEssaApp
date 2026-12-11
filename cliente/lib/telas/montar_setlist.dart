@@ -9,6 +9,7 @@ import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
 
 part 'montar_setlist_acervo.dart';
+part 'montar_setlist_anteriores.dart';
 part 'montar_setlist_completar.dart';
 part 'montar_setlist_esquecidas.dart';
 part 'montar_setlist_pedidas.dart';
@@ -46,6 +47,9 @@ class _MontarSetlistState extends State<MontarSetlist> {
   final _selecionadas = <MusicaDoRepertorio>[];
   List<PedidoMusical> _pedidas = const [];
   List<MusicaEsquecida> _esquecidas = const [];
+  List<Apresentacao> _anteriores = const [];
+  String? _anteriorId;
+  final _setlistsAnteriores = <String, List<ItemDoSetlist>>{};
   bool _salvando = false;
   bool _mudou = false;
 
@@ -79,6 +83,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
     }
     await _carregarPedidas();
     await _carregarEsquecidas();
+    await _carregarAnteriores();
     try {
       final relogio = await widget.api.obterRelogio(widget.apresentacaoId);
       if (mounted) setState(() => _relogio = relogio);
@@ -116,6 +121,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
     }
     if (_vendoPedidas) return _pedidasNoAcervo();
     if (_vendoEsquecidas) return _esquecidasNoAcervo();
+    if (_vendoAnteriores) return _anterioresNoAcervo();
     final atual = repertorios.where((r) => r.id == _repertorioId).firstOrNull;
     return [for (final musica in atual?.musicas ?? const []) (musica, null)];
   }
@@ -225,6 +231,7 @@ class _MontarSetlistState extends State<MontarSetlist> {
           )
         else if (!buscando) ...[
           _chipsDoAcervo(repertorios),
+          if (_vendoAnteriores) _seletorDoAnterior(),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
@@ -256,15 +263,20 @@ class _MontarSetlistState extends State<MontarSetlist> {
       rodape: [
         if (repertorios.isNotEmpty && _vendoPedidas && !buscando)
           ..._linhasDasPedidasFora(),
+        if (repertorios.isNotEmpty && _vendoAnteriores && !buscando)
+          ..._linhasDosAnterioresFora(),
         if (repertorios.isNotEmpty &&
             visiveis.isEmpty &&
-            !(_vendoPedidas && !buscando))
+            !(_vendoPedidas && !buscando) &&
+            !(_vendoAnteriores && !buscando && _itensDoAnterior.isNotEmpty))
           Padding(
             padding: const EdgeInsets.all(EspacoTocaEssa.grande),
             child: Text(
               buscando
                   ? 'Nenhuma música encontrada no acervo.'
-                  : 'Este repertório ainda não tem músicas.',
+                  : _vendoAnteriores
+                      ? _v.setlistVazia
+                      : 'Este repertório ainda não tem músicas.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: CoresTocaEssa.textoSecundario),
             ),

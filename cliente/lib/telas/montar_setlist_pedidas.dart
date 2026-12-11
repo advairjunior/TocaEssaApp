@@ -95,6 +95,15 @@ extension _PedidasDoShow on _MontarSetlistState {
         if (_pedidas.isNotEmpty)
           chip(_idDasPedidas, 'Pedidas para este show (${_pedidas.length})'),
         if (esquecidas > 0) chip(_idDasEsquecidas, 'Esquecidas ($esquecidas)'),
+        if (_anteriores.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
+            child: ChoiceChip(
+              label: Text(_v.eventosAnteriores),
+              selected: _vendoAnteriores,
+              onSelected: (_) => _mostrarAnteriores(),
+            ),
+          ),
         for (final repertorio in repertorios)
           chip(repertorio.id, repertorio.nome),
       ]),

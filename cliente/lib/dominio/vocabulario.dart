@@ -18,6 +18,7 @@ class Vocabulario {
     required this.buscar,
     required this.nenhuma,
     required this.todas,
+    required this.eventosAnteriores,
   });
 
   static const musical = Vocabulario._(
@@ -37,6 +38,7 @@ class Vocabulario {
     buscar: 'Buscar música',
     nenhuma: 'Nenhuma música',
     todas: 'Todas',
+    eventosAnteriores: 'Shows anteriores',
   );
 
   static const louvor = Vocabulario._(
@@ -56,6 +58,7 @@ class Vocabulario {
     buscar: 'Buscar hino',
     nenhuma: 'Nenhum hino',
     todas: 'Todos',
+    eventosAnteriores: 'Louvores anteriores',
   );
 
   final String musica;
@@ -74,6 +77,8 @@ class Vocabulario {
   final String nenhuma;
   // "Todas" ou "Todos", para marcar a lista inteira.
   final String todas;
+  // De onde puxar a setlist de um evento que já passou.
+  final String eventosAnteriores;
 
   /// "Cifra" ou "Letra", para começo de frase.
   String get cifraMaiuscula => cifra[0].toUpperCase() + cifra.substring(1);

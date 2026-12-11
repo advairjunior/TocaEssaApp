@@ -31,6 +31,15 @@ class Novidade {
 /// novidades_anteriores.dart.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 11),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Setlist de um show que já passou',
+    texto: 'Em Montar setlist, o chip Shows anteriores traz a setlist do '
+        'último show, já toda marcada e na mesma ordem: desmarque o que não '
+        'quer e adicione. Dá para escolher qualquer outro show que já '
+        'passou. No louvor, puxa dos louvores anteriores.',
+  ),
+  Novidade(
     data: DateTime(2026, 12, 4),
     tipo: TipoDeNovidade.novo,
     titulo: 'Visual novo: Palco Noturno',
