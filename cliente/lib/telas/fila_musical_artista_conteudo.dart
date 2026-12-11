@@ -136,12 +136,22 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
               icone: Icons.check_circle_outline_rounded,
             );
     }
-    // Um por vez, como cartas: o do topo inteiro, o resto espera atrás.
-    final pedido = pendentes.first;
-    return PilhaDePendentes(
-      naPilha: pendentes.length - 1,
-      topo: _PendenteDeslizavel(
-        key: ValueKey(pedido.pedidoRepresentativoId),
+    // Todos à vista: dá para aceitar ou recusar qualquer um, em qualquer
+    // ordem.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final pedido in pendentes)
+          Padding(
+            key: ValueKey(pedido.pedidoRepresentativoId),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _pendente(pedido),
+          ),
+      ],
+    );
+  }
+
+  Widget _pendente(GrupoPedidoMusical pedido) => _PendenteDeslizavel(
         pedido: pedido,
         onAceitar: () => _alterar(pedido, StatusPedidoMusical.aceito),
         onRecusar: () => _alterar(
@@ -158,9 +168,7 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
           escolherCifra: () => _escolherCifra(pedido),
           alterar: (status) => _alterar(pedido, status),
         ),
-      ),
-    );
-  }
+      );
 
   Widget _secaoFila() {
     final fila = _filaFiltrada;
@@ -246,7 +254,6 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
 
 class _PendenteDeslizavel extends StatelessWidget {
   const _PendenteDeslizavel({
-    super.key,
     required this.pedido,
     required this.child,
     required this.onAceitar,

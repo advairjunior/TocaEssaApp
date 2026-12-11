@@ -17,7 +17,6 @@ import 'estatisticas_da_apresentacao.dart';
 import 'lista_reordenavel.dart';
 import 'navegacao_flutuante.dart';
 import 'palco_do_show.dart';
-import 'pilha_de_pendentes.dart';
 import 'publico_no_app.dart';
 import 'escolher_cifra.dart';
 

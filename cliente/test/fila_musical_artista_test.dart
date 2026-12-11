@@ -7,7 +7,6 @@ import 'package:toca_essa_app/infraestrutura/api_toca_essa.dart';
 import 'package:toca_essa_app/telas/fila_musical_artista.dart';
 import 'package:toca_essa_app/telas/componentes_trilho.dart';
 import 'package:toca_essa_app/telas/palco_do_show.dart';
-import 'package:toca_essa_app/telas/pilha_de_pendentes.dart';
 
 import 'apoio/pedidos_a_seguir_falsos.dart';
 
@@ -32,7 +31,7 @@ Future<void> _abrirComSequencia(
 }
 
 void main() {
-  testWidgets('pendentes em pilha: um por vez, o resto espera atrás',
+  testWidgets('pendentes em lista: todos à vista, qualquer um desliza',
       (tester) async {
     String pendente(int n) =>
         '{"pedidoRepresentativoId":"20000000-0000-0000-0000-00000000000$n",'
@@ -58,16 +57,17 @@ void main() {
     await tester.tap(find.text('Pendentes'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(PilhaDePendentes), findsOneWidget);
+    expect(find.text('Pendente 1'), findsOneWidget);
+    expect(find.text('Pendente 2'), findsOneWidget);
+    expect(find.text('Pendente 3'), findsOneWidget);
+    expect(find.textContaining('na pilha'), findsNothing);
+
+    // Aceita o do meio direto, sem passar pelo primeiro.
+    await tester.drag(find.text('Pendente 2'), const Offset(500, 0));
+    await tester.pumpAndSettle();
     expect(find.text('Pendente 1'), findsOneWidget);
     expect(find.text('Pendente 2'), findsNothing);
-    expect(find.textContaining('+2 na pilha'), findsOneWidget);
-
-    await tester.drag(find.text('Pendente 1'), const Offset(500, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Pendente 1'), findsNothing);
-    expect(find.text('Pendente 2'), findsOneWidget);
-    expect(find.textContaining('+1 na pilha'), findsOneWidget);
+    expect(find.text('Pendente 3'), findsOneWidget);
   });
 
   testWidgets('a música tocando vira o palco, com a próxima da fila',
