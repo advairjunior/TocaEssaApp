@@ -122,6 +122,14 @@ extension _FormularioPedidoPublico on _AreaDoPublicoState {
           pilula: true,
           sufixo: _botaoEnviar('Enviar pedido'),
         ),
+        FutureBuilder<List<SugestaoDePedido>>(
+          future: _sugestoes,
+          builder: (context, acervo) => SugestoesDoAcervo(
+            musica: _musica,
+            artista: _artista,
+            acervo: acervo.data ?? const [],
+          ),
+        ),
         const SizedBox(height: EspacoTocaEssa.base),
         CampoTexto(
           rotulo: 'Cantor ou banda',

@@ -18,6 +18,7 @@ import 'componentes.dart';
 import 'componentes_ao_vivo.dart';
 import 'capa_gerada.dart';
 import 'mais_pedidas.dart';
+import 'sugestoes_do_acervo.dart';
 import 'navegacao_flutuante.dart';
 import 'componentes_vidro.dart';
 import 'componentes_formulario.dart';

@@ -7,6 +7,7 @@ part 'modelos_louvor.dart';
 part 'vocabulario.dart';
 part 'modelos_pedidos.dart';
 part 'modelos_karaoke.dart';
+part 'modelos_sugestoes.dart';
 
 class PerfilArtistico {
   const PerfilArtistico(

@@ -181,3 +181,6 @@ public sealed record ArtistaPeloCodigoFixo(
     string? Whatsapp,
     string? CodigoDoShow,
     DateOnly? DataDoShow);
+
+/// Música do acervo sugerida ao público ao digitar o pedido.
+public sealed record SugestaoDePedido(string Titulo, string? Artista);

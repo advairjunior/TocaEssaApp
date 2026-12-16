@@ -30,6 +30,17 @@ mixin _ApiPedidos on _ApiTocaEssaBase {
         jsonDecode(resposta.body) as Map<String, dynamic>);
   }
 
+  /// Acervo do artista do show, para sugerir enquanto o público digita.
+  Future<List<SugestaoDePedido>> listarSugestoesDoPedido(String codigo) async {
+    final resposta = await _cliente.get(Uri.parse(
+        '$_enderecoBase/api/publico/apresentacoes/${codigo.trim().toUpperCase()}/sugestoes'));
+    _validar(resposta);
+    return [
+      for (final item in jsonDecode(resposta.body) as List<dynamic>)
+        SugestaoDePedido.deJson(item as Map<String, dynamic>),
+    ];
+  }
+
   Future<List<PedidoMusical>> listarFilaPublica(
     String codigo, {
     String? token,

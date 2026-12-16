@@ -113,6 +113,10 @@ public static class RotasDoPublico
             Results.Ok(repositorio.ListarFilaPublica(
                 codigo, http.Headers["X-Identificador-Publico"].FirstOrDefault(), ObterToken(http))));
 
+        app.MapGet("/api/publico/apresentacoes/{codigo}/sugestoes", (
+            string codigo, RepositorioTocaEssa repositorio) =>
+            Results.Ok(repositorio.ListarSugestoesDoPedido(codigo)));
+
         app.MapGet("/api/publico/apresentacoes/{codigo}/roteiro", (
             string codigo, RepositorioTocaEssa repositorio) =>
             Results.Ok(repositorio.ObterRoteiroDoLouvor(codigo)));

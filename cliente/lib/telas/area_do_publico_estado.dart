@@ -3,6 +3,10 @@ part of 'area_do_publico.dart';
 class _AreaDoPublicoState extends State<AreaDoPublico> {
   late Future<Apresentacao?> _consulta;
   late Future<List<PedidoMusical>> _fila;
+  // Acervo do artista para sugerir ao digitar; sem ele, o campo segue livre.
+  late final Future<List<SugestaoDePedido>> _sugestoes = widget.api
+      .listarSugestoesDoPedido(widget.codigoInicial)
+      .catchError((Object _) => <SugestaoDePedido>[]);
   late final AvisosDoNavegador _avisos = widget.avisos ?? avisosDoNavegador();
   final _musica = TextEditingController();
   final _artista = TextEditingController();
