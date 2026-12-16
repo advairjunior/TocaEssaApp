@@ -215,3 +215,26 @@ MusicaDoRepertorio? musicaNoAcervo(
           .firstOrNull ??
       (cantores.length == 1 ? mesmoTitulo.first : null);
 }
+
+/// Cifra colada que nenhuma música usa mais (o nome mudou, o cantor foi
+/// escrito diferente); o começo dela ajuda a reconhecer qual é.
+class CifraSemMusica {
+  const CifraSemMusica({
+    required this.id,
+    required this.musica,
+    this.artista,
+    required this.inicio,
+  });
+
+  final String id;
+  final String musica;
+  final String? artista;
+  final String inicio;
+
+  factory CifraSemMusica.deJson(Map<String, dynamic> json) => CifraSemMusica(
+        id: json['id'] as String,
+        musica: json['musica'] as String,
+        artista: json['artista'] as String?,
+        inicio: json['inicio'] as String,
+      );
+}

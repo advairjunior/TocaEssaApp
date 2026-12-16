@@ -67,6 +67,18 @@ public static class RotasDeCifrasERepertorios
                     ObterToken(http) ?? string.Empty, requisicao.Musica,
                     requisicao.Artista, requisicao.Texto)));
 
+        app.MapGet("/api/artista/cifras/sem-musica", (
+            HttpRequest http, RepositorioTocaEssa repositorio) =>
+            Results.Ok(repositorio.ListarCifrasSemMusica(ObterToken(http) ?? string.Empty)));
+
+        app.MapPut("/api/artista/cifras/{id:guid}/musica", (
+            Guid id, LigarCifraAMusica requisicao, HttpRequest http,
+            RepositorioTocaEssa repositorio) =>
+        {
+            repositorio.LigarCifraAMusica(ObterToken(http) ?? string.Empty, id, requisicao.MusicaId);
+            return Results.NoContent();
+        });
+
         app.MapDelete("/api/artista/cifras/{id:guid}", (
             Guid id, HttpRequest http, RepositorioTocaEssa repositorio) =>
         {

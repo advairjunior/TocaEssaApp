@@ -77,6 +77,11 @@ public sealed class TratamentoDeErros(RequestDelegate proximo)
             contexto.Response.StatusCode = StatusCodes.Status400BadRequest;
             await contexto.Response.WriteAsJsonAsync(new { mensagem = "Escolha de 1 a 5 estrelas." });
         }
+        catch (CifraJaExisteNaMusicaException)
+        {
+            contexto.Response.StatusCode = StatusCodes.Status409Conflict;
+            await contexto.Response.WriteAsJsonAsync(new { mensagem = "Essa música já tem cifra colada." });
+        }
         catch (MusicaJaNaSetlistException)
         {
             contexto.Response.StatusCode = StatusCodes.Status409Conflict;

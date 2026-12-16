@@ -120,6 +120,8 @@ public sealed class DadosDeCifraInvalidosException : Exception { }
 
 public sealed class CifraDoArtistaNaoEncontradaException : Exception { }
 
+public sealed class CifraJaExisteNaMusicaException : Exception { }
+
 public sealed class RepertorioNaoEncontradoException : Exception { }
 
 public sealed class MusicaDoRepertorioNaoEncontradaException : Exception { }

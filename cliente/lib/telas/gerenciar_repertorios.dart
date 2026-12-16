@@ -11,6 +11,7 @@ import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
 import 'componentes_movimento.dart';
 import 'componentes_vidro.dart';
+import 'estilo_da_cifra.dart';
 import 'escolher_para_repertorio.dart';
 import 'leitor_de_cifras.dart';
 import 'lista_reordenavel.dart';
@@ -21,6 +22,7 @@ part 'gerenciar_repertorios_acoes.dart';
 part 'gerenciar_repertorios_musicas.dart';
 part 'gerenciar_repertorios_formularios.dart';
 part 'gerenciar_repertorios_lista.dart';
+part 'gerenciar_repertorios_cifras.dart';
 
 class GerenciarRepertorios extends StatefulWidget {
   const GerenciarRepertorios({
@@ -39,6 +41,7 @@ class _GerenciarRepertoriosState extends State<GerenciarRepertorios> {
   List<Repertorio> _repertorios = [];
   // Pedidas pelo público nos shows e ainda fora de todos os repertórios.
   List<PedidaForaDoRepertorio> _pedidas = [];
+  List<CifraSemMusica> _semMusica = [];
   bool _carregando = true;
 
   @override
@@ -46,6 +49,30 @@ class _GerenciarRepertoriosState extends State<GerenciarRepertorios> {
     super.initState();
     _carregar();
     _carregarPedidas();
+    _carregarSemMusica();
+  }
+
+  Future<void> _carregarSemMusica() async {
+    try {
+      final cifras = await widget.api.listarCifrasSemMusica();
+      if (mounted) setState(() => _semMusica = cifras);
+    } catch (_) {
+      // Sem a lista, a tela segue só com os repertórios.
+    }
+  }
+
+  Future<void> _ligarCifra(CifraSemMusica cifra) async {
+    final musica = await _escolherMusicaDoAcervo(context, _repertorios);
+    if (musica == null || !mounted) return;
+    try {
+      await widget.api.ligarCifraAMusica(cifra.id, musica.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Cifra ligada a ${musica.titulo}.')));
+      await _carregarSemMusica();
+    } catch (erro) {
+      if (mounted) mostrarErro(context, erro);
+    }
   }
 
   Future<void> _carregarPedidas() async {
@@ -158,6 +185,11 @@ class _GerenciarRepertoriosState extends State<GerenciarRepertorios> {
                       children: [
                         if (_pedidas.isNotEmpty) ...[
                           _CartaoPedidas(pedidas: _pedidas, ver: _levarPedidas),
+                          const SizedBox(height: EspacoTocaEssa.base),
+                        ],
+                        if (_semMusica.isNotEmpty) ...[
+                          _CartaoCifrasSemMusica(
+                              cifras: _semMusica, ligar: _ligarCifra),
                           const SizedBox(height: EspacoTocaEssa.base),
                         ],
                         for (final rep in _repertorios)

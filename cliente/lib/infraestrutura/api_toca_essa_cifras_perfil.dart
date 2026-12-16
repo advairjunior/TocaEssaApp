@@ -97,6 +97,28 @@ mixin _ApiCifrasPerfil on _ApiTocaEssaBase {
         jsonDecode(resposta.body) as Map<String, dynamic>);
   }
 
+  /// Cifras coladas que nenhuma música do artista usa mais.
+  Future<List<CifraSemMusica>> listarCifrasSemMusica() async {
+    final resposta = await _cliente.get(
+      Uri.parse('$_enderecoBase/api/artista/cifras/sem-musica'),
+      headers: _cabecalhos(token: _tokenArtista),
+    );
+    _validar(resposta);
+    return (jsonDecode(resposta.body) as List<dynamic>)
+        .map((item) => CifraSemMusica.deJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// Leva a cifra para o nome da música do acervo.
+  Future<void> ligarCifraAMusica(String cifraId, String musicaId) async {
+    final resposta = await _cliente.put(
+      Uri.parse('$_enderecoBase/api/artista/cifras/$cifraId/musica'),
+      headers: _cabecalhos(token: _tokenArtista, json: true),
+      body: jsonEncode({'musicaId': musicaId}),
+    );
+    _validar(resposta);
+  }
+
   Future<void> removerCifra(String id) async {
     final resposta = await _cliente.delete(
       Uri.parse('$_enderecoBase/api/artista/cifras/$id'),

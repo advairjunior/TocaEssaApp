@@ -185,3 +185,10 @@ public sealed record ConfigurarRelogioDoShow(
     int? DuracaoContratadaMinutos, bool IntervaloPausaRelogio = false);
 
 public sealed record ApresentacaoCriada(Apresentacao Apresentacao, string LinkPublico);
+
+/// Cifra colada que nenhuma música usa mais (o nome mudou, o cantor foi
+/// escrito diferente): o começo dela ajuda a reconhecer qual é.
+public sealed record CifraSemMusica(
+    Guid Id, string Musica, string? Artista, string Inicio, DateTimeOffset AtualizadaEm);
+
+public sealed record LigarCifraAMusica(Guid MusicaId);
