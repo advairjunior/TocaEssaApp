@@ -5,20 +5,8 @@ import '../infraestrutura/api_toca_essa.dart';
 
 part 'sequencia_do_palco_convidado.dart';
 part 'sequencia_do_palco_ensaio.dart';
+part 'sequencia_do_palco_musica.dart';
 part 'sequencia_do_palco_pedidos.dart';
-
-/// Uma música que pode tocar no show: item do setlist ou pedido do público.
-class MusicaDoPalco {
-  MusicaDoPalco.doSetlist(ItemDoSetlist this.item) : pedido = null;
-  MusicaDoPalco.doPedido(GrupoPedidoMusical this.pedido) : item = null;
-
-  final ItemDoSetlist? item;
-  final GrupoPedidoMusical? pedido;
-
-  String get titulo => item?.titulo ?? pedido!.musica;
-  String? get artista => item != null ? item!.artista : pedido!.artista;
-  String? get tom => item != null ? item!.tom : pedido!.tomPreferido;
-}
 
 /// Sequência de músicas do show: setlist, pedidos do público e a cifra de cada
 /// música, buscada antes para abrir na hora no palco. Compartilhada pela
@@ -43,6 +31,8 @@ class SequenciaDoPalco extends ChangeNotifier {
   // ids dos pedidos marcados para tocar a seguir, em ordem
   List<String> aSeguir = const [];
   bool salvando = false;
+  // Pedido aberto pela fila: vira página do leitor mesmo fora da sequência.
+  MusicaDoPalco? pedidoAberto;
   // título e artista normalizados → cifra consultada
   Map<String, ResultadoCifraDoArtista> _cifras = {};
   bool _descartada = false;
@@ -186,11 +176,8 @@ class SequenciaDoPalco extends ChangeNotifier {
   List<MusicaDoPalco> get paginasDoLeitor {
     final setlist = itens.map(MusicaDoPalco.doSetlist).toList();
     final primeiraQueFalta = itens.indexWhere((i) => !i.tocada);
-    setlist
-        .insertAll(primeiraQueFalta < 0 ? setlist.length : primeiraQueFalta, [
-      ...tocandoAgora.map(MusicaDoPalco.doPedido),
-      ...pedidosASeguir.map(MusicaDoPalco.doPedido),
-    ]);
+    setlist.insertAll(primeiraQueFalta < 0 ? setlist.length : primeiraQueFalta,
+        _paginasDePedido());
     return setlist;
   }
 

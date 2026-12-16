@@ -62,6 +62,22 @@ extension PedidosDaSequencia on SequenciaDoPalco {
     }
   }
 
+  /// Páginas de pedido do leitor: o tocando agora, o pedido aberto pela fila
+  /// (se ainda não estiver na sequência) e os pedidos a seguir. O aberto
+  /// toma o lugar do mesmo pedido, com o nome que está no acervo.
+  List<MusicaDoPalco> _paginasDePedido() {
+    final tocando = tocandoAgora.map(MusicaDoPalco.doPedido).toList();
+    final seguintes = pedidosASeguir.map(MusicaDoPalco.doPedido).toList();
+    final aberto = pedidoAberto;
+    if (aberto == null) return [...tocando, ...seguintes];
+    final doShow = [...tocando, ...seguintes];
+    final lugar =
+        doShow.indexWhere((p) => SequenciaDoPalco.mesmaPagina(p, aberto));
+    return lugar < 0
+        ? [...tocando, aberto, ...seguintes]
+        : (doShow..[lugar] = aberto);
+  }
+
   List<GrupoPedidoMusical> get tocandoAgora => pedidos
       .where((p) =>
           p.tipo == TipoPedido.musica &&
@@ -95,10 +111,20 @@ extension CifrasDaSequencia on SequenciaDoPalco {
       .where((i) => !i.tocada && estaSemCifra(MusicaDoPalco.doSetlist(i)))
       .toList();
 
+  /// Cifra já consultada por quem abriu o leitor, para abrir sem esperar.
+  void guardarCifra(MusicaDoPalco musica, ResultadoCifraDoArtista resultado) {
+    _cifras = {
+      ..._cifras,
+      SequenciaDoPalco._chave(musica.titulo, musica.artista): resultado
+    };
+    _avisar();
+  }
+
   Future<void> buscarCifras() async {
     final musicas = [
       ...itens.map(MusicaDoPalco.doSetlist),
       ...pedidosASeguir.map(MusicaDoPalco.doPedido),
+      if (pedidoAberto case final aberto?) aberto,
     ];
     final resultados = await Future.wait(musicas.map(_consultarCifraSemErro));
     _cifras = {
