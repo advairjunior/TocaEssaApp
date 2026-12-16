@@ -125,6 +125,21 @@ extension CifrasDaSequencia on SequenciaDoPalco {
       .where((i) => !i.tocada && estaSemCifra(MusicaDoPalco.doSetlist(i)))
       .toList();
 
+  /// Músicas que ainda vão tocar: a setlist que falta e os pedidos
+  /// aguardando ou aceitos, com o nome do acervo, sem repetir a mesma
+  /// música (o pedido que já está na setlist fica só nela).
+  List<MusicaDoPalco> get _queVaoTocar {
+    final vistas = <String>{};
+    return [
+      ...itens.where((i) => !i.tocada).map(MusicaDoPalco.doSetlist),
+      ...[...pedidosAceitos, ...pedidosNovos].map(paginaDoPedido),
+    ].where((musica) => vistas.add(normalizarMusica(musica.titulo))).toList();
+  }
+
+  /// O que falta colar antes do show, na setlist e nos pedidos.
+  List<MusicaDoPalco> get faltaColar =>
+      _queVaoTocar.where(estaSemCifra).toList();
+
   /// Cifra já consultada por quem abriu o leitor, para abrir sem esperar.
   void guardarCifra(MusicaDoPalco musica, ResultadoCifraDoArtista resultado) {
     _cifras = {
@@ -135,8 +150,10 @@ extension CifrasDaSequencia on SequenciaDoPalco {
   }
 
   Future<void> buscarCifras() async {
+    // Os pedidos que vão tocar também: o aviso "sem cifra" conta com eles.
     final musicas = [
       ...itens.map(MusicaDoPalco.doSetlist),
+      ..._queVaoTocar.where((musica) => musica.pedido != null),
       ...pedidosASeguir.map(paginaDoPedido),
       if (pedidoAberto case final aberto?) aberto,
     ];
@@ -147,6 +164,13 @@ extension CifrasDaSequencia on SequenciaDoPalco {
           SequenciaDoPalco._chave(musica.titulo, musica.artista): resultado,
     };
     _avisar();
+  }
+
+  /// Pedido novo que chegou depois de abrir: busca a cifra só dele.
+  void buscarCifrasQueFaltam() {
+    for (final musica in _queVaoTocar.where((m) => cifraDe(m) == null)) {
+      atualizarCifra(musica);
+    }
   }
 
   Future<void> atualizarCifra(MusicaDoPalco musica) async {

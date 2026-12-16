@@ -121,7 +121,11 @@ class SequenciaDoPalco extends ChangeNotifier {
       _atual = null;
     }
     _avisar();
-    if (setlistMudou) buscarCifras();
+    if (setlistMudou) {
+      buscarCifras();
+    } else {
+      buscarCifrasQueFaltam();
+    }
   }
 
   static bool _mesmosItens(List<ItemDoSetlist> a, List<ItemDoSetlist> b) =>

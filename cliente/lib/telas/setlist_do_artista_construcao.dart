@@ -69,7 +69,7 @@ extension _ConstrucaoDaSetlist on _SetlistDoArtistaState {
   Widget _construirAvisos(List<ItemDoSetlist> foraDoRepertorio) {
     final abrirFila = widget.abrirFila;
     final novos = _sequencia.pedidosNovos.length;
-    final semCifra = _sequencia.semCifra.length;
+    final semCifra = _sequencia.faltaColar.length;
     final avisos = [
       if (abrirFila != null && novos > 0)
         _ChipDeAviso(

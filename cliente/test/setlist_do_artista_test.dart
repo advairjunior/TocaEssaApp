@@ -534,6 +534,26 @@ void main() {
 
       expect(find.textContaining('sem cifra'), findsNothing);
     });
+
+    testWidgets('pedidos sem cifra entram no aviso, sem repetir a da setlist',
+        (tester) async {
+      await _abrir(
+        tester,
+        musicasComTexto: {'Garota de Ipanema', 'Velha Infância'},
+        grupos: [
+          _grupo('p1', 'evidencias', 'Aceito'),
+          _grupo('p2', 'Garçom', 'Aguardando'),
+          _grupo('p3', 'Já foi', 'Finalizado'),
+        ],
+      );
+
+      expect(find.text('2 sem cifra'), findsOneWidget);
+      await tester.tap(find.text('2 sem cifra'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 de 2'), findsOneWidget);
+      expect(find.text('Evidências'), findsOneWidget);
+    });
   });
 
   testWidgets('barra mostra o tom da próxima e a música seguinte',
@@ -969,7 +989,8 @@ void main() {
       final faixa = find.byKey(const ValueKey('avisos-da-setlist'));
       for (final aviso in [
         '1 pedido novo',
-        '2 sem cifra',
+        // Duas da setlist e o pedido "Sozinho", que também vai tocar.
+        '3 sem cifra',
         '2 fora do repertório',
       ]) {
         expect(find.descendant(of: faixa, matching: find.text(aviso)),

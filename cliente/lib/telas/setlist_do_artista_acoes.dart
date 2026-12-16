@@ -9,19 +9,19 @@ extension _AcoesDaSetlist on _SetlistDoArtistaState {
     }
   }
 
-  /// Colar e próxima nas músicas que faltam tocar sem cifra no app.
+  /// Colar e próxima nas músicas que faltam tocar sem cifra no app: a
+  /// setlist e os pedidos, para deixar o show todo pronto antes.
   Future<void> _colarCifras() async {
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => ColarCifras(
         api: widget.api,
         abrirUrl: widget.abrirUrl,
         musicas: [
-          for (final item in _sequencia.semCifra)
-            if (_sequencia.cifraDe(MusicaDoPalco.doSetlist(item))
-                case final consulta?)
+          for (final musica in _sequencia.faltaColar)
+            if (_sequencia.cifraDe(musica) case final consulta?)
               (
-                titulo: item.titulo,
-                artista: item.artista,
+                titulo: musica.titulo,
+                artista: musica.artista,
                 url: consulta.cifra?.url,
                 urlPesquisa: consulta.urlPesquisa,
               ),
