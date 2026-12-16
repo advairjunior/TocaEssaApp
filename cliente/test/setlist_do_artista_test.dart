@@ -612,6 +612,24 @@ void main() {
     expect(find.text('Escolher cifra'), findsOneWidget);
   });
 
+  testWidgets('próxima sem cifra: dá para colar a cifra ali mesmo',
+      (tester) async {
+    final requisicoes = await _abrir(tester, comCifraSalva: false);
+
+    await tester.tap(find.text('Tocar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Colar cifra'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'C   G\nLetra colada');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+
+    final salva =
+        requisicoes.singleWhere((r) => r.url.path.endsWith('/cifras/texto'));
+    expect(jsonDecode(salva.body)['texto'], 'C   G\nLetra colada');
+    expect(find.text('Escolher cifra'), findsNothing);
+  });
+
   testWidgets('pedido marcado para tocar a seguir vira a próxima',
       (tester) async {
     await _abrir(tester, pedidosASeguir: ['p1']);

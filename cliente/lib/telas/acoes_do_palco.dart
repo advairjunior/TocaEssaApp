@@ -153,12 +153,13 @@ mixin AcoesDoPalco<T extends StatefulWidget> on State<T> {
       resultado: resultado,
       abrirUrl: abrirUrl,
       rotuloColarEProxima: rotuloColarEProxima,
+      // O convidado só lê as cifras do dono.
+      colarCifra: sequencia.colaCifra,
     );
     if (decisao == null || !mounted) return false;
     switch (decisao.tipo) {
-      // A setlist cola a cifra pelo leitor; não oferece o Colar aqui.
       case TipoDecisaoCifra.colar:
-        return false;
+        return colarCifra(musica, resultado.texto);
       case TipoDecisaoCifra.remover:
         final cifra = resultado.cifra;
         if (cifra == null) return false;
@@ -178,5 +179,22 @@ mixin AcoesDoPalco<T extends StatefulWidget> on State<T> {
     }
     await sequencia.atualizarCifra(musica);
     return true;
+  }
+
+  /// Cola a cifra no app; responde se colou. Vale na fila e nos próximos
+  /// shows, pela música.
+  Future<bool> colarCifra(MusicaDoPalco musica, String? textoAtual) async {
+    final texto = await pedirCifraEmTexto(context,
+        titulo: musica.titulo,
+        texto: textoAtual,
+        oQue: sequencia.vocabulario.cifraMaiuscula);
+    if (texto == null || !mounted) return false;
+    try {
+      await sequencia.salvarCifraEmTexto(musica, texto);
+      return true;
+    } catch (erro) {
+      if (mounted) mostrarErro(context, erro);
+      return false;
+    }
   }
 }
