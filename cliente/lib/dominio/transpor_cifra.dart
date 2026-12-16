@@ -120,6 +120,14 @@ String _transporAcorde(String acorde, int semitons) {
 String transporTom(String tom, int semitons) =>
     _ehAcorde(tom) ? _transporAcorde(tom, semitons) : tom;
 
+/// O "Tom: G" do cabeçalho da cifra em três partes, para o tom aparecer
+/// como acorde; nulo se a linha não é o tom ou o tom não é um acorde.
+({String antes, String tom, String depois})? tomNaLinha(String linha) {
+  final cabecalho = _tomDoCabecalho.firstMatch(linha);
+  if (cabecalho == null || !_ehAcorde(cabecalho[2]!)) return null;
+  return (antes: cabecalho[1]!, tom: cabecalho[2]!, depois: cabecalho[3]!);
+}
+
 /// Troca o tom da cifra. Só as linhas de acordes e o "Tom:" mudam; quando
 /// um acorde muda de tamanho, os espaços se ajustam para os acordes
 /// seguintes continuarem em cima da mesma sílaba.

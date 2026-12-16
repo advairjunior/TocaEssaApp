@@ -116,6 +116,9 @@ class _Cifra extends StatelessWidget {
 
   /// Linha de acordes: tocar num acorde mostra o desenho dele.
   Widget _linha(BuildContext context, String linha, double tamanho) {
+    if (tomNaLinha(linha) case final cabecalho?) {
+      return _linhaDoTom(context, cabecalho, tamanho);
+    }
     final acordes = linhaDeAcordes(linha);
     final estilo = estiloDaLinhaDaCifra(linha, tamanho: tamanho);
     final texto = Text(linha, softWrap: false, style: estilo);
@@ -139,6 +142,31 @@ class _Cifra extends StatelessWidget {
       child: texto,
     );
   }
+
+  /// "Tom: G": o tom na cor do acorde, e tocar nele mostra o desenho.
+  Widget _linhaDoTom(BuildContext context,
+          ({String antes, String tom, String depois}) cabecalho,
+          double tamanho) =>
+      GestureDetector(
+        onTap: () => mostrarDesenhoDoAcorde(context, cabecalho.tom),
+        child: Text.rich(
+          TextSpan(
+            style: estiloDaCifra(tamanho: tamanho),
+            children: [
+              TextSpan(text: cabecalho.antes),
+              TextSpan(
+                text: cabecalho.tom,
+                style: estiloDaCifra(
+                    tamanho: tamanho,
+                    cor: CoresTocaEssa.ouro,
+                    peso: FontWeight.w700),
+              ),
+              TextSpan(text: cabecalho.depois),
+            ],
+          ),
+          softWrap: false,
+        ),
+      );
 }
 
 /// Nome de quem canta, preso no topo enquanto a parte passa.

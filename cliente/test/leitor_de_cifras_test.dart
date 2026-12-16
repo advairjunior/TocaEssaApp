@@ -194,6 +194,23 @@ void main() {
     await tester.tap(find.byTooltip('Pausar rolagem'));
   });
 
+  testWidgets('o tom do cabeçalho tem a cor do acorde e mostra o desenho',
+      (tester) async {
+    await _abrir(tester, cifraDaVelha: 'Tom: G\n$_cifraVelha');
+
+    final linha = tester.widget<Text>(find.text('Tom: G'));
+    final partes = (linha.textSpan! as TextSpan).children!.cast<TextSpan>();
+    final tom = partes.singleWhere((parte) => parte.text == 'G');
+    final rotulo = partes.singleWhere((parte) => parte.text == 'Tom: ');
+    expect(tom.style?.color, CoresTocaEssa.ouro);
+    expect(tom.style?.fontWeight, FontWeight.w700);
+    expect(rotulo.style?.color, isNot(CoresTocaEssa.ouro));
+
+    await tester.tap(find.text('Tom: G'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FlutterGuitarChord), findsOneWidget);
+  });
+
   testWidgets('linhas de acordes aparecem em destaque', (tester) async {
     await _abrir(tester);
 
