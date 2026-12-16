@@ -177,6 +177,8 @@ void main() {
       home: FilaMusicalArtista(
         api: api,
         apresentacao: _apresentacao(),
+        // A cifra já buscada abre direto no toque, sem aba preparada.
+        abrirUrl: (url) async => aberta = url,
         prepararAbertura: () => (url) async => aberta = url,
       ),
     ));

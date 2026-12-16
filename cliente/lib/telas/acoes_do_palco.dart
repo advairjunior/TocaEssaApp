@@ -156,6 +156,9 @@ mixin AcoesDoPalco<T extends StatefulWidget> on State<T> {
     );
     if (decisao == null || !mounted) return false;
     switch (decisao.tipo) {
+      // A setlist cola a cifra pelo leitor; não oferece o Colar aqui.
+      case TipoDecisaoCifra.colar:
+        return false;
       case TipoDecisaoCifra.remover:
         final cifra = resultado.cifra;
         if (cifra == null) return false;

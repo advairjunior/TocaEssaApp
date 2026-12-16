@@ -21,6 +21,7 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
     this.aSeguir = false,
     this.alternarASeguir,
     this.foraDoAcervo,
+    this.semCifra,
     this.compacto = false,
   });
 
@@ -43,6 +44,9 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
   /// Música que não está em nenhum repertório: o selo leva a um deles.
   final VoidCallback? foraDoAcervo;
 
+  /// Pedido ainda sem cifra no app nem link: o selo leva a colar a cifra.
+  final VoidCallback? semCifra;
+
   /// Pendentes: uma linha de ações, com as recusas em Mais opções.
   final bool compacto;
 
@@ -60,6 +64,7 @@ class CartaoGrupoPedidoArtista extends StatelessWidget {
         aSeguir: aSeguir,
         alternarASeguir: alternarASeguir,
         foraDoAcervo: foraDoAcervo,
+        semCifra: semCifra,
         compacto: compacto,
       );
 }
@@ -79,6 +84,7 @@ class CartaoPedidoArtista extends StatelessWidget {
     this.aSeguir = false,
     this.alternarASeguir,
     this.foraDoAcervo,
+    this.semCifra,
     this.compacto = false,
   });
 
@@ -100,6 +106,9 @@ class CartaoPedidoArtista extends StatelessWidget {
 
   /// Música que não está em nenhum repertório: o selo leva a um deles.
   final VoidCallback? foraDoAcervo;
+
+  /// Pedido ainda sem cifra no app nem link: o selo leva a colar a cifra.
+  final VoidCallback? semCifra;
 
   /// Pendentes: uma linha de ações, com as recusas em Mais opções.
   final bool compacto;
@@ -176,14 +185,12 @@ class CartaoPedidoArtista extends StatelessWidget {
                     ?.copyWith(color: CoresTocaEssa.textoSecundario),
               ),
             ],
-            if (foraDoAcervo != null && pedido.tipo == TipoPedido.musica) ...[
+            if (_selos case final selos when selos.isNotEmpty) ...[
               const SizedBox(height: EspacoTocaEssa.pequeno),
-              ActionChip(
-                tooltip: 'Adicionar ao repertório',
-                visualDensity: VisualDensity.compact,
-                avatar: const Icon(Icons.library_add_rounded, size: 16),
-                label: const Text('Fora do acervo'),
-                onPressed: foraDoAcervo,
+              Wrap(
+                spacing: EspacoTocaEssa.pequeno,
+                runSpacing: EspacoTocaEssa.mini,
+                children: selos,
               ),
             ],
             if (_detalhesDaParticipacao != null) ...[

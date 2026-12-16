@@ -10,7 +10,7 @@ import 'componentes_formulario.dart';
 import 'componentes_lista.dart';
 import 'componentes_vidro.dart';
 
-enum TipoDecisaoCifra { salvar, remover }
+enum TipoDecisaoCifra { salvar, remover, colar }
 
 class DecisaoCifra {
   const DecisaoCifra(this.tipo, [this.url]);
@@ -24,6 +24,9 @@ class DecisaoCifra {
 ///
 /// Com [rotuloColarEProxima], a escolha faz parte de uma sequência: em cima
 /// ficam Pesquisar na web e um botão que cola o link copiado e já confirma.
+///
+/// Com [colarCifra], o primeiro botão leva a colar a cifra no app (decisão
+/// [TipoDecisaoCifra.colar]), que abre no leitor em vez do site.
 Future<DecisaoCifra?> mostrarEscolhaDeCifra(
   BuildContext context, {
   required String musica,
@@ -31,6 +34,7 @@ Future<DecisaoCifra?> mostrarEscolhaDeCifra(
   required ResultadoCifraDoArtista resultado,
   required Future<void> Function(Uri url) abrirUrl,
   String? rotuloColarEProxima,
+  bool colarCifra = false,
 }) =>
     Navigator.of(context).push<DecisaoCifra>(MaterialPageRoute(
       fullscreenDialog: true,
@@ -40,6 +44,7 @@ Future<DecisaoCifra?> mostrarEscolhaDeCifra(
         resultado: resultado,
         abrirUrl: abrirUrl,
         rotuloColarEProxima: rotuloColarEProxima,
+        colarCifra: colarCifra,
       ),
     ));
 
@@ -50,6 +55,7 @@ class _EscolherCifra extends StatefulWidget {
     required this.resultado,
     required this.abrirUrl,
     required this.rotuloColarEProxima,
+    required this.colarCifra,
   });
 
   final String musica;
@@ -57,6 +63,7 @@ class _EscolherCifra extends StatefulWidget {
   final ResultadoCifraDoArtista resultado;
   final Future<void> Function(Uri url) abrirUrl;
   final String? rotuloColarEProxima;
+  final bool colarCifra;
 
   @override
   State<_EscolherCifra> createState() => _EscolherCifraState();
@@ -153,6 +160,17 @@ class _EscolherCifraState extends State<_EscolherCifra> {
               children: [
                 _CabecalhoDaMusica(
                     musica: widget.musica, artista: widget.artista),
+                if (widget.colarCifra) ...[
+                  const SizedBox(height: EspacoTocaEssa.grande),
+                  FilledButton.icon(
+                    onPressed: () => Navigator.pop(
+                        context, const DecisaoCifra(TipoDecisaoCifra.colar)),
+                    icon: const Icon(Icons.content_paste_rounded),
+                    label: Text(widget.resultado.texto == null
+                        ? 'Colar cifra'
+                        : 'Corrigir cifra colada'),
+                  ),
+                ],
                 if (widget.rotuloColarEProxima case final rotulo?) ...[
                   const SizedBox(height: EspacoTocaEssa.grande),
                   OutlinedButton.icon(

@@ -14,10 +14,12 @@ import 'componentes_movimento.dart';
 import 'componentes_trilho.dart';
 import 'escolher_para_repertorio.dart';
 import 'estatisticas_da_apresentacao.dart';
+import 'leitor_de_cifras.dart';
 import 'lista_reordenavel.dart';
 import 'navegacao_flutuante.dart';
 import 'palco_do_show.dart';
 import 'publico_no_app.dart';
+import 'sequencia_do_palco.dart';
 import 'escolher_cifra.dart';
 
 part 'fila_musical_artista_cifras.dart';
@@ -64,6 +66,11 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
   // Acervo do artista, para saber quais pedidos estão fora dele; nulo
   // enquanto não chega (sem selo).
   List<Repertorio>? _repertorios;
+  bool _acervoLido = false;
+  // Cifra de cada pedido (pelo id), buscada antes para o selo "Sem cifra"
+  // e para abrir na hora, sem aba em branco no iPhone.
+  Map<String, ResultadoCifraDoArtista> _cifras = {};
+  final _cifrasABuscar = <String>{};
 
   bool _correspondeAoBusca(GrupoPedidoMusical p) =>
       combinaComBusca(_textoBusca, [p.musica, p.artista, p.destinatarioAlo]);
@@ -156,6 +163,7 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
       final pedidos = await widget.api
           .listarGruposDePedidosDoArtista(widget.apresentacao.id);
       if (mounted) setState(() => _pedidos = pedidos);
+      unawaited(_buscarCifrasDosPedidos());
     } catch (_) {
       // A próxima atualização tenta novamente sem interromper o artista.
     } finally {
@@ -173,6 +181,7 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
           _pedidos = pedidos;
           _carregando = false;
         });
+        unawaited(_buscarCifrasDosPedidos());
       }
     } catch (erro) {
       if (mounted) {
@@ -194,9 +203,18 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
   Future<void> _carregarRepertorios() async {
     try {
       final repertorios = await widget.api.listarRepertorios();
-      if (mounted) setState(() => _repertorios = repertorios);
+      // O nome no acervo muda a busca da cifra: busca de novo com ele.
+      if (mounted) {
+        setState(() {
+          _repertorios = repertorios;
+          _cifras = {};
+        });
+      }
     } catch (_) {
       // Sem o acervo, a fila segue sem o selo.
+    } finally {
+      _acervoLido = true;
+      if (mounted) unawaited(_buscarCifrasDosPedidos());
     }
   }
 
@@ -247,6 +265,10 @@ class _FilaMusicalArtistaState extends State<FilaMusicalArtista> {
   }
 
   void _selecionarVisaoFila(int indice) => setState(() => _visaoFila = indice);
+
+  void _trocarCifras(Map<String, ResultadoCifraDoArtista> cifras) {
+    if (mounted) setState(() => _cifras = cifras);
+  }
 
   void _removerPendente(String pedidoId) => setState(() => _pedidos =
       _pedidos.where((p) => p.pedidoRepresentativoId != pedidoId).toList());

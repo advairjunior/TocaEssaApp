@@ -87,6 +87,26 @@ extension _PartesDoCartao on CartaoPedidoArtista {
           ('Ainda não tocamos', StatusPedidoMusical.aindaNaoSabemosTocar),
       ];
 
+  /// "Fora do acervo" e "Sem cifra": cada um leva a resolver o que falta.
+  List<Widget> get _selos => [
+        if (pedido.tipo == TipoPedido.musica && foraDoAcervo != null)
+          ActionChip(
+            tooltip: 'Adicionar ao repertório',
+            visualDensity: VisualDensity.compact,
+            avatar: const Icon(Icons.library_add_rounded, size: 16),
+            label: const Text('Fora do acervo'),
+            onPressed: foraDoAcervo,
+          ),
+        if (pedido.tipo == TipoPedido.musica && semCifra != null)
+          ActionChip(
+            tooltip: 'Colar a cifra',
+            visualDensity: VisualDensity.compact,
+            avatar: const Icon(Icons.content_paste_rounded, size: 16),
+            label: const Text('Sem cifra'),
+            onPressed: semCifra,
+          ),
+      ];
+
   List<Widget> _atalhosDaCifra() => [
         IconButton.filledTonal(
           tooltip: 'Abrir cifra',

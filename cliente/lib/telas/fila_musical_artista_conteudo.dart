@@ -164,6 +164,7 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
           grupo: pedido,
           compacto: true,
           foraDoAcervo: _foraDoAcervo(pedido),
+          semCifra: _semCifra(pedido),
           abrirCifra: () => _abrirCifra(pedido),
           escolherCifra: () => _escolherCifra(pedido),
           alterar: (status) => _alterar(pedido, status),
@@ -200,6 +201,7 @@ extension _ConteudoFilaMusicalArtista on _FilaMusicalArtistaState {
               child: CartaoGrupoPedidoArtista(
                 grupo: pedido,
                 foraDoAcervo: _foraDoAcervo(pedido),
+                semCifra: _semCifra(pedido),
                 eoPrimeiroDaFila: indice == 0,
                 aSeguir: _aSeguir.contains(pedido.pedidoRepresentativoId),
                 alternarASeguir: () => _alternarASeguir(pedido),
