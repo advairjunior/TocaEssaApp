@@ -78,35 +78,31 @@ extension _PedidasDoShow on _MontarSetlistState {
   }
 
   /// Chips do acervo: as pedidas e as esquecidas (se houver) e os
-  /// repertórios.
+  /// repertórios. Quebram linha em vez de rolar para o lado: todos à vista,
+  /// também no computador, onde o mouse não arrasta a faixa.
   Widget _chipsDoAcervo(List<Repertorio> repertorios) {
     final esquecidas = _esquecidasNoAcervo().length;
-    Widget chip(String id, String rotulo) => Padding(
-          padding: const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
-          child: ChoiceChip(
-            label: Text(rotulo),
-            selected: id == _repertorioId,
-            onSelected: (_) => _atualizar(() => _repertorioId = id),
-          ),
+    Widget chip(String id, String rotulo) => ChoiceChip(
+          label: Text(rotulo),
+          selected: id == _repertorioId,
+          onSelected: (_) => _atualizar(() => _repertorioId = id),
         );
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(children: [
+    return Wrap(
+      spacing: EspacoTocaEssa.pequeno,
+      runSpacing: EspacoTocaEssa.pequeno,
+      children: [
         if (_pedidas.isNotEmpty)
           chip(_idDasPedidas, 'Pedidas para este show (${_pedidas.length})'),
         if (esquecidas > 0) chip(_idDasEsquecidas, 'Esquecidas ($esquecidas)'),
         if (_anteriores.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
-            child: ChoiceChip(
-              label: Text(_v.eventosAnteriores),
-              selected: _vendoAnteriores,
-              onSelected: (_) => _mostrarAnteriores(),
-            ),
+          ChoiceChip(
+            label: Text(_v.eventosAnteriores),
+            selected: _vendoAnteriores,
+            onSelected: (_) => _mostrarAnteriores(),
           ),
         for (final repertorio in repertorios)
           chip(repertorio.id, repertorio.nome),
-      ]),
+      ],
     );
   }
 

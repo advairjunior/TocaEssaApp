@@ -133,25 +133,24 @@ class _TocarMusicasState extends State<TocarMusicas> {
             dica: 'Buscar música',
             aoMudar: (_) => setState(() {}),
           ),
+          // Quebram linha em vez de rolar para o lado: todos à vista, também
+          // no computador, onde o mouse não arrasta a faixa.
           if (!buscando && repertorios.length > 1)
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            Padding(
               padding: const EdgeInsets.only(top: EspacoTocaEssa.medio),
-              child: Row(
+              child: Wrap(
+                spacing: EspacoTocaEssa.pequeno,
+                runSpacing: EspacoTocaEssa.pequeno,
                 children: [
                   for (final (id, nome) in [
                     (null, 'Todas'),
                     for (final repertorio in repertorios)
                       (repertorio.id, repertorio.nome),
                   ])
-                    Padding(
-                      padding:
-                          const EdgeInsets.only(right: EspacoTocaEssa.pequeno),
-                      child: ChoiceChip(
-                        label: Text(nome),
-                        selected: id == _repertorioId,
-                        onSelected: (_) => setState(() => _repertorioId = id),
-                      ),
+                    ChoiceChip(
+                      label: Text(nome),
+                      selected: id == _repertorioId,
+                      onSelected: (_) => setState(() => _repertorioId = id),
                     ),
                 ],
               ),

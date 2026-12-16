@@ -71,13 +71,14 @@ Future<List<http.Request>> _abrir(
   Vocabulario vocabulario = Vocabulario.musical,
   List<Map<String, Object?>> pedidos = const [],
   List<Map<String, Object?>> esquecidas = const [],
+  List<Map<String, Object?>>? repertorios,
 }) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
     requisicoes.add(requisicao);
     final caminho = requisicao.url.path;
     if (caminho.endsWith('/repertorios')) {
-      return http.Response(jsonEncode(_repertorios), 200,
+      return http.Response(jsonEncode(repertorios ?? _repertorios), 200,
           headers: {'content-type': 'application/json; charset=utf-8'});
     }
     if (requisicao.method == 'GET' && caminho.endsWith('/pedidos')) {
@@ -134,6 +135,42 @@ Map<String, Object?> _pedido(String id, String musica,
     };
 
 void main() {
+  testWidgets('todos os repertórios aparecem inteiros no celular de 360px',
+      (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 3;
+    tester.view.physicalSize = const Size(360, 740) * 3;
+    const nomes = [
+      'Românticas Suaves',
+      'Sertanejo Raiz',
+      'Pagode dos Anos 90',
+      'MPB de Barzinho',
+      'Animadas para Dançar',
+      'Rock Nacional',
+    ];
+    await _abrir(
+      tester,
+      pedidos: [for (var i = 1; i <= 7; i++) _pedido('p$i', 'Pedida $i')],
+      repertorios: [
+        for (final (i, nome) in nomes.indexed)
+          {
+            'id': 'r$i',
+            'artistaId': 'a',
+            'nome': nome,
+            'musicas': [_musica('m$i', 'r$i', 'Música $i')],
+          },
+      ],
+    );
+
+    // Antes, numa linha só que rola para o lado, os últimos ficavam fora da
+    // tela, e no computador não dá para arrastar com o mouse.
+    for (final nome in ['Pedidas para este show (7)', ...nomes]) {
+      final chip = tester.getRect(find.widgetWithText(ChoiceChip, nome));
+      expect(chip.left, greaterThanOrEqualTo(0), reason: nome);
+      expect(chip.right, lessThanOrEqualTo(360), reason: nome);
+    }
+  });
+
   group('músicas esquecidas', esquecidasNoMontar);
 
   group('pedidas para este show', () {

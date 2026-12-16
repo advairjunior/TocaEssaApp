@@ -51,13 +51,15 @@ final _repertorios = [
 ];
 
 Future<List<http.Request>> _abrir(WidgetTester tester,
-    {String? repertorioInicialId}) async {
+    {String? repertorioInicialId,
+    List<Map<String, Object?>>? repertorios}) async {
   final requisicoes = <http.Request>[];
   final cliente = MockClient((requisicao) async {
     requisicoes.add(requisicao);
     final caminho = requisicao.url.path;
     if (caminho == '/api/artista/repertorios') {
-      return http.Response(jsonEncode(_repertorios), 200, headers: _json);
+      return http.Response(jsonEncode(repertorios ?? _repertorios), 200,
+          headers: _json);
     }
     if (caminho.endsWith('/cifras/consulta')) {
       final musica = requisicao.url.queryParameters['musica'];
@@ -88,6 +90,36 @@ Future<List<http.Request>> _abrir(WidgetTester tester,
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('todos os repertórios aparecem inteiros no celular de 360px',
+      (tester) async {
+    addTearDown(tester.view.reset);
+    tester.view.devicePixelRatio = 3;
+    tester.view.physicalSize = const Size(360, 740) * 3;
+    const nomes = [
+      'Românticas Suaves',
+      'Sertanejo Raiz',
+      'Pagode dos Anos 90',
+      'MPB de Barzinho',
+      'Animadas para Dançar',
+      'Rock Nacional',
+    ];
+    await _abrir(tester, repertorios: [
+      for (final (i, nome) in nomes.indexed)
+        {
+          'id': 'r$i',
+          'artistaId': 'a1',
+          'nome': nome,
+          'musicas': [_musica('m$i', 'r$i', 'Música $i', 1)],
+        },
+    ]);
+
+    for (final nome in ['Todas', ...nomes]) {
+      final chip = tester.getRect(find.widgetWithText(ChoiceChip, nome));
+      expect(chip.left, greaterThanOrEqualTo(0), reason: nome);
+      expect(chip.right, lessThanOrEqualTo(360), reason: nome);
+    }
+  });
 
   testWidgets('tocar na música abre a cifra no leitor, sem show e sem Tocar',
       (tester) async {
