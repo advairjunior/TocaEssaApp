@@ -192,11 +192,12 @@ public sealed partial class RepositorioTocaEssa
             if (!_musicasDoRepertorio.TryGetValue(musicaId, out var musica) ||
                 musica.RepertorioId != repertorioId)
                 throw new MusicaDoRepertorioNaoEncontradaException();
-            var tituloAntigo = musica.Titulo;
+            var (tituloAntigo, artistaAntigo) = (musica.Titulo, musica.Artista);
             musica.Titulo = titulo.Trim();
             musica.Artista = string.IsNullOrWhiteSpace(artista) ? null : artista.Trim();
             musica.Tom = string.IsNullOrWhiteSpace(tom) ? null : tom.Trim();
             _musicasDoRepertorio[musicaId] = musica;
+            LevarCifrasParaONomeNovo(musica, tituloAntigo, artistaAntigo);
 
             // Propagar edição para setlists vinculados por ID ou por título (fallback
             // para itens importados antes de existir o campo MusicaDoRepertorioId).
