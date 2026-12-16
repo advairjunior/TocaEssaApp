@@ -31,6 +31,25 @@ class Novidade {
 /// novidades_anteriores.dart.
 final novidadesDoApp = <Novidade>[
   Novidade(
+    data: DateTime(2026, 12, 16),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'Cifra direto no pedido',
+    texto: 'Na fila, Abrir cifra abre a cifra que você colou no leitor, com '
+        'Tocar que já começa o pedido, mesmo fora da setlist. Pedido sem '
+        'cifra ganha o selo Sem cifra: toque e cole ali mesmo. O pedido '
+        'usa o nome da música do seu repertório, mesmo com o cantor escrito '
+        'errado. Na setlist, o aviso "sem cifra" agora junta os pedidos que '
+        'vão tocar, para deixar o show pronto de uma vez.',
+  ),
+  Novidade(
+    data: DateTime(2026, 12, 16),
+    tipo: TipoDeNovidade.novo,
+    titulo: 'O público acha a música no seu repertório',
+    texto: 'Enquanto o público digita o pedido, aparecem as músicas do seu '
+        'repertório que combinam: um toque completa a música e o cantor, e '
+        'o pedido chega com o nome que você cadastrou.',
+  ),
+  Novidade(
     data: DateTime(2026, 12, 11),
     tipo: TipoDeNovidade.novo,
     titulo: 'Setlist de um show que já passou',
