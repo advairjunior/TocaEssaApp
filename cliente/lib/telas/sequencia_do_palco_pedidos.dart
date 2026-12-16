@@ -2,17 +2,31 @@ part of 'sequencia_do_palco.dart';
 
 /// Pedidos do público vistos pela sequência do palco.
 extension PedidosDaSequencia on SequenciaDoPalco {
-  /// Título normalizado → quantidade de pedidos aguardando ou aceitos.
+  /// Título sem acento nem maiúscula → pedidos aguardando ou aceitos.
   Map<String, int> get pedidosNaFila {
     final mapa = <String, int>{};
     for (final g in pedidos) {
       if (g.status == StatusPedidoMusical.aguardando ||
           g.status == StatusPedidoMusical.aceito) {
-        final chave = g.musica.toLowerCase().trim();
+        final chave = normalizarMusica(g.musica);
         mapa[chave] = (mapa[chave] ?? 0) + g.quantidadePedidos;
       }
     }
     return mapa;
+  }
+
+  /// Quantos pedidos esperam a música da setlist, mesmo pedida sem acento.
+  int pedidosNaFilaDe(String titulo) =>
+      pedidosNaFila[normalizarMusica(titulo)] ?? 0;
+
+  /// O pedido como página do palco, com o nome que está no acervo: é por
+  /// ele que a cifra colada é achada e guardada.
+  MusicaDoPalco paginaDoPedido(GrupoPedidoMusical pedido) {
+    final musica = musicaNoAcervo(acervo, pedido.musica, pedido.artista);
+    return MusicaDoPalco.doPedido(pedido,
+        noAcervo: musica == null
+            ? null
+            : (titulo: musica.titulo, artista: musica.artista));
   }
 
   int get tocadas => itens.where((i) => i.tocada).length;
@@ -58,7 +72,7 @@ extension PedidosDaSequencia on SequenciaDoPalco {
     }
     _avisar();
     if (aSeguir.contains(id)) {
-      await atualizarCifra(MusicaDoPalco.doPedido(pedido));
+      await atualizarCifra(paginaDoPedido(pedido));
     }
   }
 
@@ -66,8 +80,8 @@ extension PedidosDaSequencia on SequenciaDoPalco {
   /// (se ainda não estiver na sequência) e os pedidos a seguir. O aberto
   /// toma o lugar do mesmo pedido, com o nome que está no acervo.
   List<MusicaDoPalco> _paginasDePedido() {
-    final tocando = tocandoAgora.map(MusicaDoPalco.doPedido).toList();
-    final seguintes = pedidosASeguir.map(MusicaDoPalco.doPedido).toList();
+    final tocando = tocandoAgora.map(paginaDoPedido).toList();
+    final seguintes = pedidosASeguir.map(paginaDoPedido).toList();
     final aberto = pedidoAberto;
     if (aberto == null) return [...tocando, ...seguintes];
     final doShow = [...tocando, ...seguintes];
@@ -123,7 +137,7 @@ extension CifrasDaSequencia on SequenciaDoPalco {
   Future<void> buscarCifras() async {
     final musicas = [
       ...itens.map(MusicaDoPalco.doSetlist),
-      ...pedidosASeguir.map(MusicaDoPalco.doPedido),
+      ...pedidosASeguir.map(paginaDoPedido),
       if (pedidoAberto case final aberto?) aberto,
     ];
     final resultados = await Future.wait(musicas.map(_consultarCifraSemErro));

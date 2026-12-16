@@ -33,6 +33,8 @@ class SequenciaDoPalco extends ChangeNotifier {
   bool salvando = false;
   // Pedido aberto pela fila: vira página do leitor mesmo fora da sequência.
   MusicaDoPalco? pedidoAberto;
+  // Acervo do artista: os pedidos usam o nome que ele cadastrou.
+  List<Repertorio> acervo = const [];
   // título e artista normalizados → cifra consultada
   Map<String, ResultadoCifraDoArtista> _cifras = {};
   bool _descartada = false;
@@ -57,9 +59,12 @@ class SequenciaDoPalco extends ChangeNotifier {
       api
           .listarGruposDePedidosDoArtista(apresentacaoId)
           .catchError((_) => <GrupoPedidoMusical>[]),
+      // O convidado não lê o acervo do dono; sem ele, vale o nome do pedido.
+      if (colaCifra) api.listarRepertorios().catchError((_) => <Repertorio>[]),
     ]);
     itens = resultados[0] as List<ItemDoSetlist>;
     pedidos = resultados[1] as List<GrupoPedidoMusical>;
+    if (colaCifra) acervo = resultados[2] as List<Repertorio>;
     aSeguir = await _lerASeguirSemErro() ?? const [];
     _avisar();
     buscarCifras();
@@ -109,7 +114,7 @@ class SequenciaDoPalco extends ChangeNotifier {
     final itemComecado =
         itens.where((i) => i.tocada && !jaTocadas.contains(i.id)).lastOrNull;
     if (pedidoComecado != null) {
-      _atual = MusicaDoPalco.doPedido(pedidoComecado);
+      _atual = paginaDoPedido(pedidoComecado);
     } else if (itemComecado != null) {
       _atual = MusicaDoPalco.doSetlist(itemComecado);
     } else if (_atual != null && !_continuaTocando(_atual!)) {
@@ -191,7 +196,7 @@ class SequenciaDoPalco extends ChangeNotifier {
       atual != null && mesmaPagina(atual!, musica);
 
   List<MusicaDoPalco> _sequenciaRestante() => [
-        ...pedidosASeguir.map(MusicaDoPalco.doPedido),
+        ...pedidosASeguir.map(paginaDoPedido),
         ...itens.where((i) => !i.tocada).map(MusicaDoPalco.doSetlist),
       ];
 
@@ -215,9 +220,7 @@ class SequenciaDoPalco extends ChangeNotifier {
   /// Música começada neste aparelho ou, ao abrir, o pedido tocando agora.
   MusicaDoPalco? get atual =>
       _atual ??
-      (tocandoAgora.isEmpty
-          ? null
-          : MusicaDoPalco.doPedido(tocandoAgora.first));
+      (tocandoAgora.isEmpty ? null : paginaDoPedido(tocandoAgora.first));
 
   /// Encerra o pedido que estava tocando e começa a música. Responde como
   /// desfazer o começo.
@@ -225,7 +228,7 @@ class SequenciaDoPalco extends ChangeNotifier {
     final anterior = _atual;
     await finalizarTocando();
     if (musica.pedido case final pedido?) {
-      final marcado = await tocarPedido(pedido);
+      final marcado = await tocarPedido(pedido, titulo: musica.titulo);
       _atual = musica;
       _avisar();
       return () async {
@@ -246,17 +249,22 @@ class SequenciaDoPalco extends ChangeNotifier {
   }
 
   /// Coloca o pedido em Tocando agora, tira da sequência e marca a mesma
-  /// música no setlist. Responde o item marcado, para poder desfazer.
-  Future<ItemDoSetlist?> tocarPedido(GrupoPedidoMusical pedido) async {
+  /// música no setlist (sem acento nem maiúscula; [titulo] é o do acervo).
+  /// Responde o item marcado, para poder desfazer.
+  Future<ItemDoSetlist?> tocarPedido(GrupoPedidoMusical pedido,
+      {String? titulo}) async {
     await alterarStatus(pedido, StatusPedidoMusical.tocandoAgora);
     aSeguir =
         aSeguir.where((id) => id != pedido.pedidoRepresentativoId).toList();
     _avisar();
     await _gravarASeguir(() =>
         api.tirarPedidoASeguir(apresentacaoId, pedido.pedidoRepresentativoId));
-    final titulo = pedido.musica.trim().toLowerCase();
+    final titulos = {
+      normalizarMusica(pedido.musica),
+      if (titulo != null) normalizarMusica(titulo),
+    };
     final noSetlist = itens
-        .where((i) => !i.tocada && i.titulo.trim().toLowerCase() == titulo)
+        .where((i) => !i.tocada && titulos.contains(normalizarMusica(i.titulo)))
         .firstOrNull;
     if (noSetlist != null) await marcar(noSetlist, true);
     return noSetlist;

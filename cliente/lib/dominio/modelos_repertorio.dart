@@ -195,3 +195,23 @@ bool mesmaMusica(
   final outro = normalizarMusica(outroArtista);
   return um.isEmpty || outro.isEmpty || um == outro;
 }
+
+/// A música do acervo que um pedido pediu, com o nome que o artista
+/// cadastrou. O público costuma errar o cantor ("Chitaozinho"): com uma
+/// música só daquele título no acervo, vale ela, como no servidor.
+MusicaDoRepertorio? musicaNoAcervo(
+    List<Repertorio> acervo, String titulo, String? artista) {
+  final procurado = normalizarMusica(titulo);
+  final mesmoTitulo = [
+    for (final repertorio in acervo)
+      ...repertorio.musicas
+          .where((musica) => normalizarMusica(musica.titulo) == procurado),
+  ];
+  final cantores =
+      mesmoTitulo.map((musica) => normalizarMusica(musica.artista)).toSet();
+  return mesmoTitulo
+          .where((musica) =>
+              mesmaMusica(musica.titulo, musica.artista, titulo, artista))
+          .firstOrNull ??
+      (cantores.length == 1 ? mesmoTitulo.first : null);
+}

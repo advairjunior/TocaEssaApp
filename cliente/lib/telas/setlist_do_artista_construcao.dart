@@ -47,8 +47,7 @@ extension _ConstrucaoDaSetlist on _SetlistDoArtistaState {
                         semCifra: _sequencia
                             .estaSemCifra(MusicaDoPalco.doSetlist(item)),
                         pedidosNaFila:
-                            pedidosNaFila[item.titulo.toLowerCase().trim()] ??
-                                0,
+                            pedidosNaFila[normalizarMusica(item.titulo)] ?? 0,
                         marcar: (tocada) => _marcar(item, tocada),
                         abrirLeitor: () =>
                             abrirLeitor(MusicaDoPalco.doSetlist(item)),

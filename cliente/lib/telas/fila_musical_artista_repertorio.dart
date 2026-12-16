@@ -11,24 +11,8 @@ extension _RepertorioDaFila on _FilaMusicalArtistaState {
         null => null,
       };
 
-  /// A música do acervo que o pedido pediu, com o nome que o artista
-  /// cadastrou. O público costuma errar o cantor ("Chitaozinho"): com uma
-  /// música só daquele título no acervo, vale ela, como no servidor.
-  MusicaDoRepertorio? _musicaNoAcervo(GrupoPedidoMusical pedido) {
-    final titulo = normalizarMusica(pedido.musica);
-    final mesmoTitulo = [
-      for (final repertorio in _repertorios ?? const <Repertorio>[])
-        ...repertorio.musicas
-            .where((musica) => normalizarMusica(musica.titulo) == titulo),
-    ];
-    final cantores =
-        mesmoTitulo.map((musica) => normalizarMusica(musica.artista)).toSet();
-    return mesmoTitulo
-            .where((musica) => mesmaMusica(
-                musica.titulo, musica.artista, pedido.musica, pedido.artista))
-            .firstOrNull ??
-        (cantores.length == 1 ? mesmoTitulo.first : null);
-  }
+  MusicaDoRepertorio? _musicaNoAcervo(GrupoPedidoMusical pedido) =>
+      musicaNoAcervo(_repertorios ?? const [], pedido.musica, pedido.artista);
 
   /// Ação do selo "Fora do acervo"; nula quando o selo não aparece.
   VoidCallback? _foraDoAcervo(GrupoPedidoMusical pedido) =>
